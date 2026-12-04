@@ -1,0 +1,170 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{lmodern}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+
+\definecolor{RamRed}{RGB}{190,40,45}
+\definecolor{RamBlue}{RGB}{30,90,180}
+\definecolor{SoftGray}{RGB}{245,245,245}
+\definecolor{DarkGray}{RGB}{70,70,70}
+\definecolor{MapGreen}{RGB}{48,150,95}
+\definecolor{MapGold}{RGB}{235,180,45}
+
+\setbeamercolor{title}{fg=DarkGray}
+\setbeamercolor{frametitle}{fg=white,bg=RamBlue}
+\setbeamercolor{structure}{fg=RamBlue}
+
+\tikzset{
+  v/.style={circle,draw=black,fill=white,inner sep=1.8pt},
+  edge/.style={draw=RamBlue,line width=1.25pt},
+  topic/.style={draw=black!30,fill=SoftGray,rounded corners=5pt,inner sep=7pt,
+    text width=5.8cm,minimum height=1.65cm,align=left},
+}
+
+
+\usepackage{booktabs}
+\tikzset{dot/.style={circle,fill=black,inner sep=2pt}, lab/.style={circle,draw=black,fill=white,inner sep=2pt,minimum size=6mm,font=\small},selected/.style={draw=RamRed,line width=2pt}}
+
+\newcommand{\Def}[2]{\begin{block}{#1}#2\end{block}}
+\newcommand{\Thm}[2]{\begin{block}{#1}#2\end{block}}
+\renewcommand{\Proof}[1]{\begin{block}{Proof}\normalsize #1\end{block}}
+\newcommand{\Question}[1]{\begin{block}{Question}#1\end{block}}
+\renewcommand{\Example}[1]{\begin{block}{Example}#1\end{block}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\rise}[2]{#1^{\overline{#2}}}
+\newcommand{\stir}[2]{\left\{\begin{matrix}#1\\#2\end{matrix}\right\}}
+\newcommand{\cyc}[2]{\left[\begin{matrix}#1\\#2\end{matrix}\right]}
+\newcommand{\eul}[2]{\left\langle\begin{matrix}#1\\#2\end{matrix}\right\rangle}
+\newcommand{\coef}[2]{[#1^{#2}]}
+\newcommand{\gap}{\par\medskip}
+\title{MAT344 Week 10: Permutation Groups}\author{Jeremy Quastel}\date{}
+\begin{document}
+
+\begin{frame}[plain]\begin{center}{\Huge\bfseries Permutation Groups}\par\vspace{.25cm}{\Large Section 2.7.1}\par\vspace{.15cm}{\large Harris--Hirst--Mossinghoff, \emph{Combinatorics and Graph Theory}}\par\vspace{.1cm}\resizebox{!}{2.7cm}{\begin{tikzpicture}[scale=1]
+\coordinate (v1) at (-1.300,1.300);
+\coordinate (v2) at (1.300,1.300);
+\coordinate (v3) at (1.300,-1.300);
+\coordinate (v4) at (-1.300,-1.300);
+\draw[edge] (v1)--(v2);
+\draw[edge] (v2)--(v3);
+\draw[edge] (v3)--(v4);
+\draw[edge] (v4)--(v1);
+\node[lab] at (v1) {1};
+\node[lab] at (v2) {2};
+\node[lab] at (v3) {3};
+\node[lab] at (v4) {4};
+\end{tikzpicture}}\par\vspace{.25cm}Jeremy Quastel\end{center}\end{frame}
+\begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Permutation Groups}};\node[topic,below=.38cm of a]{\textbf{3. Symmetries}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Group Actions and Orbits}};\node[topic,below=.38cm of a]{\textbf{4. Orbit--Stabilizer}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
+\begin{frame}{Section 2.7.1: Permutation groups}
+\large
+\Question{How many different colorings of a square are there when rotations or reflections may make two colorings equivalent?}
+\begin{center}\begin{tikzpicture}[scale=1]
+\coordinate (v1) at (-1.300,1.300);
+\coordinate (v2) at (1.300,1.300);
+\coordinate (v3) at (1.300,-1.300);
+\coordinate (v4) at (-1.300,-1.300);
+\draw[edge] (v1)--(v2);
+\draw[edge] (v2)--(v3);
+\draw[edge] (v3)--(v4);
+\draw[edge] (v4)--(v1);
+\node[lab] at (v1) {1};
+\node[lab] at (v2) {2};
+\node[lab] at (v3) {3};
+\node[lab] at (v4) {4};
+\end{tikzpicture}\end{center}
+\end{frame}
+\begin{frame}{Permutations as functions}
+\large
+\Def{Permutation}{A permutation of a finite set $X$ is a bijection from $X$ to itself. The permutations of $[n]$ form the symmetric group $S_n$.}
+\gap A permutation can be written in two-row notation or as a product of disjoint cycles.
+\end{frame}
+\begin{frame}{Cycle notation}
+\large
+\Example{The permutation
+\[\begin{pmatrix}1&2&3&4&5\\3&1&2&5&4\end{pmatrix}
+\]
+is $(1\ 3\ 2)(4\ 5)$.}
+\gap A cycle $(a_1\ a_2\ \cdots\ a_k)$ sends $a_i$ to $a_{i+1}$ and $a_k$ to $a_1$. Fixed points may be written as one-cycles or omitted.
+\end{frame}
+\begin{frame}{Composing permutations}
+\large
+\Def{Convention}{In a product $\sigma\tau$, apply $\tau$ first and then $\sigma$.}
+\Example{Let $\sigma=(1\ 2\ 3)$ and $\tau=(1\ 2)$. Then
+\[\sigma\tau=(1\ 3),\qquad\tau\sigma=(2\ 3).\]}
+\gap In general, permutation multiplication is not commutative.
+\end{frame}
+\begin{frame}{Groups}
+\large
+\Def{Group}{A set $G$ with a multiplication is a group if multiplication is associative, there is an identity element $e$, and each element has an inverse. The product of elements of $G$ must remain in $G$.}
+\gap Permutations form groups under composition. The identity fixes every point, and the inverse reverses the bijection.
+\end{frame}
+\begin{frame}{Permutation groups}
+\large
+\Def{Permutation group}{A subgroup of $S_n$ is a collection of permutations containing the identity and closed under composition and inverses.}
+\gap Geometric symmetries act by permuting vertices, edges, faces, or other positions.
+\end{frame}
+\begin{frame}{Rotations of a square}
+\large
+Let $r=(1\ 2\ 3\ 4)$. The rotation group is
+\[C_4=\{e,r,r^2,r^3\},\qquad r^4=e.\]
+\gap The rotations are by $0^\circ,90^\circ,180^\circ,270^\circ$ in the direction of the vertex labeling.
+\end{frame}
+\begin{frame}{All symmetries of a square}
+\large
+\Def{Dihedral group}{The group $D_4$ has eight elements: four rotations and four reflections. If $s$ is a reflection, then
+\[D_4=\{e,r,r^2,r^3,s,rs,r^2s,r^3s\},\]
+with $r^4=s^2=e$ and $srs=r^{-1}$.}
+\gap The allowed symmetry group is part of the counting problem.
+\end{frame}
+\begin{frame}{Group actions}
+\large
+\Def{Action}{An action of a group $G$ on a set $X$ assigns an element $g\cdot x\in X$ to every $g\in G,x\in X$, with
+\[e\cdot x=x,\qquad (gh)\cdot x=g\cdot(h\cdot x).\]}
+\gap For us, $X$ will often be a set of colorings and $G$ a geometric symmetry group.
+\end{frame}
+\begin{frame}{Acting on colorings}
+\large
+A coloring of a position set $V$ with $k$ colors is a function $f:V\to[k]$.
+\gap A permutation $g$ of $V$ acts by moving colors with their positions:
+\[(g\cdot f)(v)=f(g^{-1}v).\]
+\gap This convention ensures $(gh)\cdot f=g\cdot(h\cdot f)$.
+\end{frame}
+\begin{frame}{Orbits}
+\large
+\Def{Orbit}{The orbit of $x\in X$ is
+\[\operatorname{Orb}(x)=\{g\cdot x:g\in G\}.\]}
+\gap Two objects are equivalent under the allowed symmetries exactly when they lie in the same orbit.
+\gap Orbits partition $X$ into disjoint equivalence classes.
+\end{frame}
+\begin{frame}{Stabilizers}
+\large
+\Def{Stabilizer}{The stabilizer of $x$ is
+\[G_x=\{g\in G:g\cdot x=x\}.\]}
+\gap It is a subgroup of $G$. Its elements are the symmetries that preserve the particular object $x$.
+\end{frame}
+\begin{frame}{The orbit--stabilizer theorem}
+\large
+\Thm{Theorem}{For a finite group acting on a set,
+\[|\operatorname{Orb}(x)|=\frac{|G|}{|G_x|}.\]}
+\gap Objects with more symmetry have smaller orbits.
+\end{frame}
+\begin{frame}{Proof of orbit--stabilizer}
+\large
+\Proof{Map $G$ onto $\operatorname{Orb}(x)$ by $g\mapsto g\cdot x$.\gap If $g\cdot x=h\cdot x$, then $h^{-1}g\in G_x$, so the elements sending $x$ to $h\cdot x$ are precisely $hG_x$. Each fiber therefore has $|G_x|$ elements.\gap The $|G|$ elements of the group split into $|\operatorname{Orb}(x)|$ equal fibers.}
+\end{frame}
+\begin{frame}{Why dividing by the group size fails}
+\large
+\Example{Color the square's vertices red or blue and allow rotations. An all-red coloring has orbit size $1$. A coloring with just one red vertex has orbit size $4$. An alternating coloring has orbit size $2$.}
+\gap Since orbit sizes vary, dividing the $2^4$ labeled colorings by $4$ does not count the orbits.
+\end{frame}
+
+\end{document}
