@@ -52,16 +52,22 @@
 \begin{frame}[plain]\begin{center}{\Huge\bfseries Partitions and Special Numbers}\par\vspace{.25cm}{\Large Section 2.8.1--2.8.5}\par\vspace{.15cm}{\large Harris--Hirst--Mossinghoff, \emph{Combinatorics and Graph Theory}}\par\vspace{.1cm}\resizebox{!}{2.7cm}{\begin{tikzpicture}[scale=.42]\foreach \y/\n in {0/5,-1/3,-2/3,-3/1}{\foreach \x in {1,...,\n}{\fill[RamBlue](\x,\y)circle(.13);}}\end{tikzpicture}\qquad$12=5+3+3+1$}\par\vspace{.25cm}Jeremy Quastel\end{center}\end{frame}
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Partitions}};\node[topic,below=.38cm of a]{\textbf{3. Bell Numbers}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Stirling Cycle and Set Numbers}};\node[topic,below=.38cm of a]{\textbf{4. Eulerian Numbers}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
 \begin{frame}{Section 2.8.1: Integer partitions}
-\large
-\Def{Partition of an integer}{A partition of a nonnegative integer $n$ is a multiset of positive integers with sum $n$. Its members are called parts. Let $p(n)$ be the number of partitions of $n$.}
-\gap Order does not matter. We normally write the parts in decreasing order. The empty partition gives $p(0)=1$.
-\end{frame}
-\begin{frame}{The partitions of $5$}
-\large
-\begin{align*}
-5&=5\\&=4+1\\&=3+2\\&=3+1+1\\&=2+2+1\\&=2+1+1+1\\&=1+1+1+1+1.
-\end{align*}
-\begin{center}$p(5)=7$.\end{center}
+\normalsize
+How many ways can we stack $n$ identical poker chips in unlabeled piles?
+\Def{Partition of an integer}{A partition of $n$ is a sum of positive integers, its parts, listed in weakly decreasing order. Let $p(n)$ be the number of partitions. The empty partition gives $p(0)=1$.}
+\centering
+\begin{tikzpicture}[x=.24cm,y=.32cm]
+\foreach \offset/\parts/\label in {0/{5}/{5},1.6/{4,1}/{4+1},3.2/{3,2}/{3+2},4.8/{3,1,1}/{3+1+1},6.4/{2,2,1}/{2+2+1},8/{2,1,1,1}/{2+1+1+1},9.6/{1,1,1,1,1}/{1+1+1+1+1}} {
+  \begin{scope}[xshift=\offset cm]
+  \foreach \part [count=\col] in \parts {
+    \foreach \row in {1,...,\part}
+      \draw[fill=RamBlue!25,RamBlue] (\col-.38,\row-.17) rectangle (\col+.38,\row+.17);
+  }
+  \node[font=\scriptsize] at (2.5,.1) {$\label$};
+  \end{scope}
+}
+\end{tikzpicture}\par\smallskip
+The seven ways to stack five chips give $p(5)=7$.
 \end{frame}
 \begin{frame}{Partitions and compositions}
 \large
@@ -75,10 +81,22 @@
 \gap Draw one row of dots for each part, left aligned and ordered from longest to shortest. This represents $12=5+3+3+1$.
 \end{frame}
 \begin{frame}{Conjugate partitions}
-\large
-\Def{Conjugation}{Interchange rows and columns of a Ferrers diagram. The column lengths form the conjugate partition.}
-\Example{The conjugate of $(5,3,3,1)$ is $(4,3,3,1,1)$.}
-\gap Conjugating twice returns to the original partition, so conjugation is a bijection.
+\normalsize
+\Def{Conjugation}{Reflect a Ferrers diagram across its diagonal, interchanging rows and columns. The new row lengths form the conjugate partition.}
+\begin{center}
+\begin{tikzpicture}[x=.35cm,y=.35cm,>=Stealth]
+\foreach \xx/\parts/\label in {0/{5,3,3,1}/{(5,3,3,1)},14/{4,3,3,1,1}/{(4,3,3,1,1)}} {
+ \begin{scope}[shift={(\xx,0)}]
+ \foreach \n [count=\y] in \parts
+  \foreach \x in {1,...,\n} \fill[RamBlue] (\x,-\y) circle (.12);
+ \draw[RamRed,dashed] (.52,-.52)--(5.24,-5.24);
+ \node[below] at (3,-5.65) {$\label$};
+ \end{scope}
+}
+\draw[->] (6.4,-2.6)--node[above]{Transpose} (13.25,-2.6);
+\end{tikzpicture}
+\end{center}
+Conjugating twice returns to the original diagram.
 \end{frame}
 \begin{frame}{A consequence of conjugation}
 \large
@@ -93,8 +111,15 @@
 \[p_k(n)=p_{k-1}(n-1)+p_k(n-k).\]}
 \end{frame}
 \begin{frame}{Proof of the partition recurrence}
-\large
-\Proof{Separate partitions into two cases.\gap If a part equals $1$, remove one such part. This is a bijection with partitions of $n-1$ into $k-1$ parts.\gap If every part is at least $2$, subtract $1$ from each of the $k$ parts. This is a bijection with partitions of $n-k$ into $k$ positive parts.}
+\normalsize
+\Proof{If a part equals $1$, remove one such part to get a partition of $n-1$ with $k-1$ parts. Otherwise subtract $1$ from each part to get a partition of $n-k$ with $k$ positive parts. Both rules are reversible.}
+\Example{For $n=7$ and $k=3$,
+\[
+(4,2,1)\longmapsto(4,2),
+\qquad
+(3,2,2)\longmapsto(2,1,1).
+\]
+Thus $p_3(7)=p_2(6)+p_3(4)=3+1=4$.}
 \end{frame}
 \begin{frame}{The partition generating function}
 \large
@@ -106,6 +131,26 @@
 \gap To find the coefficient of $x^n$, only factors with $j\leq n$ can contribute a positive power.
 \gap Therefore each coefficient requires only finitely many factors and finitely many choices.
 \gap For largest part at most $k$, the generating function is the finite product $\prod_{j=1}^k(1-x^j)^{-1}$.
+\end{frame}
+\begin{frame}{Euler's Pentagonal Number Theorem}
+\normalsize
+Let $q_e(n)$ and $q_o(n)$ count partitions into distinct parts with even and odd numbers of parts, respectively.
+\Thm{Theorem 2.14 (Euler's pentagonal number theorem)}{The empty partition gives $q_e(0)-q_o(0)=1$. For $k\ge1$ and $n=k(3k\pm1)/2$, the difference is $(-1)^k$. At all other positive integers it is zero.}
+In the reciprocal partition product, choosing $-x^j$ includes the distinct part $j$:
+\[
+\frac1{P(x)}=\prod_{j\ge1}(1-x^j)
+=1-x-x^2+x^5+x^7-x^{12}-x^{15}+\cdots.
+\]
+The textbook proves the signed count using Franklin's pairing of partitions.
+\end{frame}
+\begin{frame}{Computing Partitions with Pentagonal Numbers}
+\normalsize
+Multiply $P(x)=\sum_{n\ge0}p(n)x^n$ by its reciprocal and compare the coefficient of $x^n$ for $n>0$.
+\Thm{Theorem 2.15}{With $p(0)=1$ and $p(n)=0$ for $n<0$,
+\[
+p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+p(n-12)+p(n-15)-\cdots.
+\]}
+\Example{$p(11)=p(10)+p(9)-p(6)-p(4)=42+30-11-5=56$.}
 \end{frame}
 \begin{frame}{Exactly $k$ parts: generating function}
 \large
@@ -169,8 +214,15 @@ Cycles & Count & Permutations\\\hline
 \gap Distinguish whether $n$ is a one-cycle or belongs to a longer cycle.
 \end{frame}
 \begin{frame}{Proof of the cycle recurrence}
-\large
-\Proof{If $(n)$ is a cycle by itself, the other elements form a permutation with $k-1$ cycles.\gap Otherwise remove $n$ from its cycle, leaving a permutation of $n-1$ elements with $k$ cycles. Conversely, insert $n$ immediately after any of the $n-1$ elements in its cycle notation.\gap These disjoint cases give the recurrence.}
+\normalsize
+\Proof{If $n$ sits alone, delete $(n)$ to leave $k-1$ cycles. Otherwise delete $n$ from its cycle, leaving $k$ cycles. To reverse this second case, choose one of the $n-1$ old elements and put $n$ immediately after it in its cycle.}
+\Example{From $(1\ 3)(2)$, the three insertion slots for $4$ give
+\[
+(1\ \mathbf{4}\ 3)(2),\quad
+(1\ 3\ \mathbf{4})(2),\quad
+(1\ 3)(2\ \mathbf{4}).
+\]
+The singleton case starts with just one old cycle, for example $(1\ 2\ 3)(4)$.}
 \end{frame}
 \begin{frame}{A small cycle-number table}
 \large
@@ -209,9 +261,16 @@ The partitions of $\{1,2,3\}$ into two blocks are
 \gap The order of the blocks and the order of elements within each block do not matter.
 \end{frame}
 \begin{frame}{The set-number recurrence}
-\large
-\Thm{Recurrence}{\[\stir nk=\stir{n-1}{k-1}+k\stir{n-1}k.\]}
-\Proof{If $\{n\}$ is a singleton block, partition the other elements into $k-1$ blocks. Otherwise partition the other elements into $k$ blocks and choose one of these $k$ blocks to receive $n$.}
+\normalsize
+\Thm{Recurrence}{$\displaystyle \stir nk=\stir{n-1}{k-1}+k\stir{n-1}k$.}
+\Proof{If $\{n\}$ is a block, remove it and leave $k-1$ blocks. Otherwise remove $n$ from its block, leaving $k$ blocks. To reverse this case, choose one of those $k$ blocks to receive $n$.}
+\Example{From $\{1,3\}\mid\{2\}$, there are two choices:
+\[
+\{1,3,\mathbf{4}\}\mid\{2\},
+\qquad
+\{1,3\}\mid\{2,\mathbf{4}\}.
+\]
+Inside a block the order of the entries has no effect.}
 \end{frame}
 \begin{frame}{A small set-number table}
 \large
@@ -296,10 +355,11 @@ B_4&=\binom30B_0+\binom31B_1+\binom32B_2+\binom33B_3\\
 The finite sum over $k$ then gives $eB_n$.}
 \end{frame}
 \begin{frame}{Section 2.8.5: Eulerian numbers}
-\large
-\Def{Ascent}{An ascent of a permutation $a_1\cdots a_n$ is an index $i$ such that $a_i<a_{i+1}$.}
-\Def{Eulerian number}{Write $\eul nk$ for the number of permutations of $[n]$ with exactly $k$ ascents.}
-\gap Counting descents instead gives the same numbers, by reversing the order of a permutation.
+\normalsize
+Arrange organ pipes of distinct heights in a row. How many orders have exactly $k$ rises?
+\Def{Ascent}{An ascent of $a_1\cdots a_n$ is an index $i$ with $a_i<a_{i+1}$.}
+\Def{Eulerian number}{The number of permutations of $[n]$ with exactly $k$ ascents is $\eul nk$.}
+\Example{The heights $2,1,3$ have one ascent, from $1$ to $3$.}
 \end{frame}
 \begin{frame}{An Eulerian example}
 \large
@@ -319,8 +379,20 @@ Ascents & Count & Permutations\\\hline
 \gap Use $\eul10=1$, and interpret entries outside $0\leq k\leq n-1$ as zero.
 \end{frame}
 \begin{frame}{Insertion positions that preserve ascents}
-\large
-\Proof{Start with a permutation of $[n-1]$ having $k$ ascents and insert the largest element $n$.\gap Inserting at the beginning adds no ascent. Inserting in any existing ascent replaces that ascent by one ascent and one descent, preserving the count.\gap These $k+1$ positions give the first term of the recurrence.}
+\normalsize
+\Proof{Insert the tallest pipe $n$ into a permutation with $k$ ascents. Inserting before the first pipe adds no ascent. Inserting into an ascent replaces it with one ascent and one descent, again preserving the number. There are $k+1$ such positions.}
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.48cm]
+\foreach \x/\h in {1/2,2/1,3/3} {
+ \draw[RamBlue,fill=RamBlue!27] (\x-.16,0) rectangle (\x+.16,\h);
+ \node[below] at (\x,0) {$\h$};
+}
+\foreach \x/\col in {.5/MapGreen,1.5/RamRed,2.5/MapGreen,3.5/RamRed}
+ \draw[\col,very thick,dashed] (\x,.15)--(\x,4);
+\node[anchor=west] at (4.15,2.75) {\textcolor{MapGreen}{Green: keeps the ascent count}};
+\node[anchor=west] at (4.15,1.5) {\textcolor{RamRed}{Red: adds an ascent}};
+\end{tikzpicture}
+\end{center}
 \end{frame}
 \begin{frame}{Insertion positions that add an ascent}
 \large
@@ -389,15 +461,26 @@ All set partitions & $B_8$\\
 Permutations with three ascents & $\eul83$
 \end{tabular}\end{center}
 \end{frame}
-\begin{frame}{Summary}
-\large
-\begin{itemize}
-\item Integer partitions are counted by products recording part multiplicities.
-\item Stirling cycle and set numbers distinguish cycles from blocks.
-\item Bell numbers sum over all possible numbers of blocks.
-\item Eulerian numbers count ascent patterns and appear in power-sum generating functions.
-\end{itemize}
+\begin{frame}{What Do These Numbers Count?}
+\normalsize
+The same size parameter can count quite different objects.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lcl}
+\toprule
+Family & Value at size $4$ & Objects counted\\\midrule
+Integer partitions & $p(4)=5$ & Weakly decreasing lists summing to $4$\\
+Stirling cycle numbers & $\cyc42=11$ & Permutations with two cycles\\
+Stirling set numbers & $\stir42=7$ & Set partitions into two nonempty blocks\\
+Bell numbers & $B_4=15$ & Set partitions into any number of blocks\\
+Eulerian numbers & $\eul42=11$ & Permutations with two ascents\\
+\bottomrule
+\end{tabular}
+\end{center}
 \end{frame}
-\begin{frame}{Next time: Course Review}\begin{center}{\Huge Course Review}\end{center}\end{frame}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: Course Review\par}
+\end{frame}
 
 \end{document}

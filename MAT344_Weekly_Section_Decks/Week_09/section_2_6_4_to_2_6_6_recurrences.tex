@@ -51,12 +51,41 @@
 
 \begin{frame}[plain]\begin{center}{\Huge\bfseries Recurrences and Catalan Numbers}\par\vspace{.25cm}{\Large Section 2.6.4--2.6.6}\par\vspace{.15cm}{\large Harris--Hirst--Mossinghoff, \emph{Combinatorics and Graph Theory}}\par\vspace{.1cm}\resizebox{!}{2.7cm}{\begin{tikzpicture}[scale=.55]\draw[black!30](0,0)--(8,0);\draw[edge](0,0)--(1,1)--(2,2)--(3,1)--(4,2)--(5,1)--(6,0)--(7,1)--(8,0);\foreach \x in {0,...,8}{\fill(\x,0)circle(.04);}\end{tikzpicture}}\par\vspace{.25cm}Jeremy Quastel\end{center}\end{frame}
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Fibonacci Numbers}};\node[topic,below=.38cm of a]{\textbf{3. Catalan Numbers}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Recurrence Relations}};\node[topic,below=.38cm of a]{\textbf{4. Examples and Exercises}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
+\begin{frame}{Fibonacci's Rabbits}
+\normalsize
+Start with one newborn pair in month $1$.
+\smallskip
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.51\textwidth}
+\begin{itemize}
+\item No rabbits die.
+\item A newborn pair is adult in the next month and has its first offspring in the following month.
+\item Each adult pair produces one newborn pair per month.
+\end{itemize}
+\end{column}
+\begin{column}{.46\textwidth}
+\centering
+\begin{tabular}{c|ccc}
+Month $k$ & Newborn & Adult & Total\\\hline
+$1$ & $1$ & $0$ & $1$\\
+$2$ & $0$ & $1$ & $1$\\
+$3$ & $1$ & $1$ & $2$\\
+$4$ & $1$ & $2$ & $3$\\
+$5$ & $2$ & $3$ & $5$\\
+$6$ & $3$ & $5$ & $8$
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
 \begin{frame}{Section 2.6.4: Fibonacci numbers}
-\large
+\normalsize
+In month $k$, every pair from month $k-1$ is adult. The newborn pairs come from the adult pairs in month $k-1$, one for each pair present in month $k-2$.
 \Def{Fibonacci sequence}{Set $F_0=0$, $F_1=1$, and
-\[F_n=F_{n-1}+F_{n-2}\qquad(n\geq2).\]}
-\[0,1,1,2,3,5,8,13,21,34,\ldots\]
-\gap A recurrence specifies each term using earlier terms, together with initial conditions.
+\[
+F_k=F_{k-1}+F_{k-2}\qquad(k\ge2).
+\]
+The first values are $0,1,1,2,3,5,8,13,\ldots$.}
+The same recurrence will count tilings, with a different starting index.
 \end{frame}
 \begin{frame}{A tiling interpretation}
 \large
@@ -71,12 +100,15 @@
 \Example{For $n=4$, the tile-length words are $1111,112,121,211,22$. Thus $t_4=5=F_5$.}
 \end{frame}
 \begin{frame}{The Fibonacci generating function}
-\large
-Let
-\[F(x)=\sum_{n\geq0}F_nx^n.\]
-Multiply $F_n=F_{n-1}+F_{n-2}$ by $x^n$ and sum over $n\geq2$:
-\[F(x)-x=xF(x)+x^2F(x).\]
-\gap The subtracted term $x$ accounts for $F_1=1$.
+\normalsize
+Let $F(x)=\sum_{n\ge0}F_nx^n$ with $F_0=0$ and $F_1=1$. Multiply the recurrence by $x^n$ and sum over $n\ge2$:
+\begin{align*}
+F(x)-x
+&=\sum_{n\ge2} F_{n-1}x^n+\sum_{n\ge2}F_{n-2}x^n\\
+&=x\sum_{j\ge1}F_jx^j+x^2\sum_{j\ge0}F_jx^j\\
+&=xF(x)+x^2F(x).
+\end{align*}
+Thus $F(x)=x+xF(x)+x^2F(x)$.
 \end{frame}
 \begin{frame}{Solving for the generating function}
 \large
@@ -92,10 +124,14 @@ The equation $r^2=r+1$ has roots
 \[1-x-x^2=(1-\phi x)(1-\psi x).\]
 \end{frame}
 \begin{frame}{Partial fractions}
-\large
-\[\frac{x}{1-x-x^2}
-=\frac1{\sqrt5}\left(\frac1{1-\phi x}-\frac1{1-\psi x}\right).\]
-\gap Expand each denominator geometrically and compare coefficients.
+\normalsize
+The roots satisfy $\phi-\psi=\sqrt5$. Using
+$1-x-x^2=(1-\phi x)(1-\psi x)$ gives
+\[
+F(x)=\frac{1}{\phi-\psi}
+\left(\frac1{1-\phi x}-\frac1{1-\psi x}\right).
+\]
+Indeed, the numerator of the difference is $(\phi-\psi)x$ after putting the fractions over a common denominator. Expand both geometrically to read off the coefficient of $x^n$.
 \end{frame}
 \begin{frame}{Binet's formula}
 \large
@@ -122,6 +158,22 @@ Since $|\psi|<1<\phi$,
 \Thm{Identity}{\[\sum_{j=0}^nF_j^2=F_nF_{n+1}.\]}
 \Proof{The statement holds at $n=0$. If it holds at $n-1$, add $F_n^2$:
 \[F_{n-1}F_n+F_n^2=F_n(F_{n-1}+F_n)=F_nF_{n+1}.\]}
+\end{frame}
+\begin{frame}{The Tower of Hanoi}
+\normalsize
+Move a stack of $k$ disks to another peg. Move one disk at a time and never place a larger disk on a smaller one.
+\begin{center}
+\begin{tikzpicture}[scale=.74]
+\draw[thick] (-1.1,0)--(6.1,0);
+\foreach \x in {0,2.5,5} \draw[thick] (\x,0)--(\x,1.5);
+\foreach \width/\y/\col in {.94/.18/RamBlue,.68/.47/MapGreen,.44/.76/RamRed,.24/1.05/MapGold}
+ \draw[rounded corners=2pt,fill=\col!38,\col] (-\width,\y) rectangle (\width,\y+.21);
+\end{tikzpicture}
+\end{center}
+First move the top $k-1$ disks out of the way. Move the largest disk once, then move the $k-1$ disks onto it. This strategy is optimal: before the largest disk's first move and after its last move, the smaller stack needs at least $a_{k-1}$ moves each time.
+\[
+a_k=2a_{k-1}+1,\qquad a_0=0.
+\]
 \end{frame}
 \begin{frame}{Section 2.6.5: Recurrence relations}
 \large
@@ -191,11 +243,18 @@ Rearrange.}
 \[a_n=c_1a_{n-1}+\cdots+c_da_{n-d}+b_n.\]}
 \gap One method is to find a particular solution and add a general solution of the associated homogeneous recurrence.
 \end{frame}
-\begin{frame}{A constant forcing term}
-\large
-\Question{Solve $a_n=2a_{n-1}+1$, $a_0=0$.}
-\gap Set $b_n=a_n+1$. Then $b_n=2b_{n-1}$ and $b_0=1$, giving
-\[a_n=2^n-1.\]
+\begin{frame}{Solving the Tower of Hanoi Recurrence}
+\normalsize
+For the Tower of Hanoi, $a_k=2a_{k-1}+1$ and $a_0=0$. Let $A(x)=\sum_{k\ge0}a_kx^k$. Then
+\[
+A(x)=2xA(x)+\frac{x}{1-x}.
+\]
+Solving and splitting into geometric series gives
+\[
+A(x)=\frac{x}{(1-x)(1-2x)}
+=\frac1{1-2x}-\frac1{1-x}.
+\]
+So $a_k=2^k-1$.
 \end{frame}
 \begin{frame}{A resonant forcing term}
 \large
@@ -212,36 +271,46 @@ Thus $b_n=n$ and $a_n=n2^n$.
 Thus $a_n=F_{n+2}$.
 \end{frame}
 \begin{frame}{Section 2.6.6: Catalan numbers}
-\large
-\Question{How many strings of $n$ opening and $n$ closing parentheses are correctly matched?}
-\gap At every initial segment, the number of opening parentheses must be at least the number of closing parentheses.
-\gap For $n=3$, there are five:
-\[\texttt{((()))},\ \texttt{(()())},\ \texttt{(())()},\ \texttt{()(())},\ \texttt{()()()}.\]
+\normalsize
+\Question{How many ways can we fully parenthesize the ordered product $x_0x_1\cdots x_n$?}
+Let $C_n$ be the answer. Then $C_0=1$, and $C_3=5$:
+\begin{align*}
+&((x_0x_1)x_2)x_3,\quad (x_0(x_1x_2))x_3,\quad (x_0x_1)(x_2x_3),\\
+&x_0((x_1x_2)x_3),\quad x_0(x_1(x_2x_3)).
+\end{align*}
+\end{frame}
+\begin{frame}{The Catalan Recurrence}
+\normalsize
+\Proof{Split at the last multiplication:
+\[
+(x_0\cdots x_i)(x_{i+1}\cdots x_n).
+\]
+For fixed $i$, the left product has $C_i$ parenthesizations and the right has $C_{n-1-i}$. The split is unique, so
+\[
+C_n=\sum_{i=0}^{n-1} C_i C_{n-1-i}\qquad(n\ge1),\qquad C_0=1.
+\]}
+\Example{$C_4=C_0C_3+C_1C_2+C_2C_1+C_3C_0=14$.}
 \end{frame}
 \begin{frame}{Dyck paths}
 \large
 \Def{Dyck path}{A Dyck path of semilength $n$ uses $n$ up steps $(1,1)$ and $n$ down steps $(1,-1)$ and never goes below height zero.}
 \begin{center}\begin{tikzpicture}[scale=.55]\draw[black!30](0,0)--(8,0);\draw[edge](0,0)--(1,1)--(2,2)--(3,1)--(4,2)--(5,1)--(6,0)--(7,1)--(8,0);\foreach \x in {0,...,8}{\fill(\x,0)circle(.04);}\end{tikzpicture}\end{center}
-\begin{center}Opening parentheses are up steps; closing parentheses are down steps.\end{center}
-\end{frame}
-\begin{frame}{The Catalan sequence}
-\large
-Let $C_n$ count Dyck paths of semilength $n$, with $C_0=1$ for the empty path.
-\[C_0,C_1,C_2,C_3,C_4,C_5=1,1,2,5,14,42.\]
-\gap Decomposing a path at its first return to height zero gives a recurrence.
+\begin{center}A Dyck path of semilength $4$.\end{center}
 \end{frame}
 \begin{frame}{The first-return decomposition}
-\large
-Every nonempty Dyck path has a unique form
-\[U\,P\,D\,Q,\]
-where the displayed $D$ is the first return to height zero, and $P,Q$ are Dyck paths after shifting $P$ down by one unit.
-\gap If $P$ has semilength $i$, then $Q$ has semilength $n-1-i$.
-\end{frame}
-\begin{frame}{The Catalan recurrence}
-\large
-\Thm{Recurrence}{For $n\geq1$,
-\[C_n=\sum_{i=0}^{n-1}C_iC_{n-1-i},\qquad C_0=1.\]}
-\Example{$C_4=C_0C_3+C_1C_2+C_2C_1+C_3C_0=5+2+2+5=14$.}
+\normalsize
+Every nonempty Dyck path has a unique form $U P D Q$. The displayed down step is the first return to height zero. Shift $P$ down by one unit so that it is itself a Dyck path.
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.56cm]
+\draw[black!25] (0,0)--(8,0);
+\draw[selected] (0,0)--(1,1) (5,1)--(6,0);
+\draw[edge] (1,1)--(2,2)--(3,1)--(4,2)--(5,1) (6,0)--(7,1)--(8,0);
+\node[above] at (3,2.15) {$P$};
+\node[above] at (7,1.13) {$Q$};
+\node[below] at (6,0) {First return};
+\end{tikzpicture}
+\end{center}
+If $P$ has semilength $i$, then $Q$ has semilength $n-1-i$. This gives the same recurrence and the same empty base case, so there are $C_n$ Dyck paths of semilength $n$.
 \end{frame}
 \begin{frame}{The Catalan generating function}
 \large
@@ -251,14 +320,29 @@ Solving the quadratic and choosing the branch with constant term $1$ gives
 \[C(x)=\frac{1-\sqrt{1-4x}}{2x}.\]
 \end{frame}
 \begin{frame}{A closed formula}
-\large
-\Thm{Catalan formula}{For $n\geq0$,
-\[C_n=\frac1{n+1}\binom{2n}n.\]}
-\gap We prove this directly by subtracting paths that fall below the axis from all paths with $n$ up and $n$ down steps.
+\normalsize
+\Thm{Catalan formula}{For $n\ge0$, $C_n=\dfrac1{n+1}\binom{2n}{n}$.}
+\Proof{The empty product gives $C_0=1$. For $n\ge1$, the generalized binomial expansion gives
+\begin{align*}
+C_n&=[x^n]\frac{1-\sqrt{1-4x}}{2x}\\
+   &=-\frac12\binom{1/2}{n+1}(-4)^{n+1}
+     =\frac{(2n)!}{n!(n+1)!}.
+\end{align*}
+The last step multiplies out the factors in the generalized coefficient.}
 \end{frame}
-\begin{frame}{Reflecting a bad path}
-\large
-\Proof{There are $\binom{2n}n$ unrestricted paths from height $0$ to height $0$.\gap For a bad path, reflect its initial segment through the first step reaching height $-1$, interchanging up and down steps. That segment had one more down step than up step; after reflection the whole path has $n+1$ up and $n-1$ down steps.}
+\begin{frame}{Alternate Proof: Reflecting a Bad Path}
+\normalsize
+\Proof{As an alternate proof for $n\ge1$, start with all $\binom{2n}{n}$ up/down paths to height zero. Reflect a bad path up to its first visit to height $-1$. This swaps up and down steps there, producing $n+1$ up steps and $n-1$ down steps overall.}
+\centering
+\begin{tikzpicture}[scale=.67,>=Stealth]
+\draw[black!34] (0,0)--(4,0) (6,0)--(10,0);
+\draw[selected] (0,0)--(1,-1);
+\draw[edge] (1,-1)--(2,0)--(3,1)--(4,0);
+\draw[selected] (6,0)--(7,1);
+\draw[edge] (7,1)--(8,2)--(9,3)--(10,2);
+\draw[->] (4.35,.45)--node[above,font=\small]{Reflect prefix} (5.8,.45);
+\node[below] at (1,-1) {First visit to $-1$};
+\end{tikzpicture}
 \end{frame}
 \begin{frame}{The reflection bijection}
 \large
@@ -301,6 +385,9 @@ The initial block $UPD$ has two pairs, so $P$ has one pair. The remainder $Q$ ha
 \item Catalan objects split recursively into two smaller objects and satisfy a convolution recurrence.
 \end{itemize}
 \end{frame}
-\begin{frame}{Next time: Permutation Groups and Burnside\textquotesingle s Lemma}\begin{center}{\Huge Permutation Groups and Burnside\textquotesingle s Lemma}\end{center}\end{frame}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: Permutation Groups and Burnside\textquotesingle s Lemma\par}
+\end{frame}
 
 \end{document}

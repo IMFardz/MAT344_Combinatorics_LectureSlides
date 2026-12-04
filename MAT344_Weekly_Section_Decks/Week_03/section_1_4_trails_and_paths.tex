@@ -546,281 +546,65 @@ All $16$ edges are now used.
 \end{columns}
 \end{frame}
 
-\begin{frame}{Why Hierholzer's Algorithm Works}
-\large
-\begin{itemize}\setlength{\itemsep}{.22cm}
-\item Removing a circuit leaves every remaining degree even.
-\item A trail following unused edges can get stuck only at its starting vertex; this produces another circuit.
-\item If unused edges remain, connectedness gives a place to attach another circuit.
-\item Each insertion adds edges. Since the graph is finite, the algorithm stops.
-\end{itemize}
-\end{frame}
-
 \section{Hamiltonian Paths and Cycles}
-\begin{frame}{From Edges to Vertices}
+\begin{frame}{Hamilton's Icosian Game}
 \large
-\begin{block}{A different question}
-Can we visit every vertex exactly once, and return to the start?
-\end{block}
-\medskip Hamilton\textquotesingle s Icosian game asks for such a route on the graph of a dodecahedron.\par\medskip We now seek a \textbf{spanning cycle}, rather than a circuit using every edge.
+In 1859, the English game maker Jaques and Son bought the rights to a puzzle invented by Sir William Rowan Hamilton. Players placed twenty numbered pegs on a board so that consecutive numbers were joined by a line, with peg $20$ also joined to peg $1$.
+\par\medskip
+In another version, \emph{A Voyage Round the World}, the vertices of a dodecahedron stood for cities. The challenge was to travel along its edges, visit every city exactly once, and return to the starting city.
+\par\medskip
+Neither game sold well, but the puzzle gave graph theory a lasting question: \textbf{When can a graph be toured by visiting every vertex exactly once before returning to the start?}
 \end{frame}
 
-\begin{frame}{The Icosian Game}
-\large
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=0.85]
-\coordinate (g0) at (1.4695761589768238e-16,2.4);
-\coordinate (g1) at (-2.282535639108368,0.741640786499874);
-\coordinate (g2) at (-1.4106846055019358,-1.9416407864998735);
-\coordinate (g3) at (1.4106846055019349,-1.9416407864998741);
-\coordinate (g4) at (2.2825356391083687,0.7416407864998732);
-\coordinate (g5) at (1.0103336092965664e-16,1.65);
-\coordinate (g6) at (-0.9698456662825804,1.3348780407186631);
-\coordinate (g7) at (-1.5692432518870032,0.5098780407186634);
-\coordinate (g8) at (-1.5692432518870034,-0.5098780407186629);
-\coordinate (g9) at (-0.9698456662825808,-1.3348780407186631);
-\coordinate (g10) at (-3.031000827889699e-16,-1.65);
-\coordinate (g11) at (0.9698456662825803,-1.3348780407186633);
-\coordinate (g12) at (1.5692432518870032,-0.5098780407186635);
-\coordinate (g13) at (1.5692432518870034,0.5098780407186628);
-\coordinate (g14) at (0.969845666282581,1.334878040718663);
-\coordinate (g15) at (-0.4408389392193548,0.6067627457812106);
-\coordinate (g16) at (-0.7132923872213652,-0.23176274578121048);
-\coordinate (g17) at (-1.3777276490407724e-16,-0.75);
-\coordinate (g18) at (0.7132923872213651,-0.2317627457812107);
-\coordinate (g19) at (0.440838939219355,0.6067627457812104);
-\draw[edge] (g0)--(g1);
-\draw[edge] (g1)--(g2);
-\draw[edge] (g2)--(g3);
-\draw[edge] (g3)--(g4);
-\draw[edge] (g4)--(g0);
-\draw[edge] (g5)--(g6);
-\draw[edge] (g6)--(g7);
-\draw[edge] (g7)--(g8);
-\draw[edge] (g8)--(g9);
-\draw[edge] (g9)--(g10);
-\draw[edge] (g10)--(g11);
-\draw[edge] (g11)--(g12);
-\draw[edge] (g12)--(g13);
-\draw[edge] (g13)--(g14);
-\draw[edge] (g14)--(g5);
-\draw[edge] (g15)--(g16);
-\draw[edge] (g16)--(g17);
-\draw[edge] (g17)--(g18);
-\draw[edge] (g18)--(g19);
-\draw[edge] (g19)--(g15);
-\draw[edge] (g0)--(g5);
-\draw[edge] (g1)--(g7);
-\draw[edge] (g2)--(g9);
-\draw[edge] (g3)--(g11);
-\draw[edge] (g4)--(g13);
-\draw[edge] (g15)--(g6);
-\draw[edge] (g16)--(g8);
-\draw[edge] (g17)--(g10);
-\draw[edge] (g18)--(g12);
-\draw[edge] (g19)--(g14);
-\node[v] at (g0) {};
-\node[v] at (g1) {};
-\node[v] at (g2) {};
-\node[v] at (g3) {};
-\node[v] at (g4) {};
-\node[v] at (g5) {};
-\node[v] at (g6) {};
-\node[v] at (g7) {};
-\node[v] at (g8) {};
-\node[v] at (g9) {};
-\node[v] at (g10) {};
-\node[v] at (g11) {};
-\node[v] at (g12) {};
-\node[v] at (g13) {};
-\node[v] at (g14) {};
-\node[v] at (g15) {};
-\node[v] at (g16) {};
-\node[v] at (g17) {};
-\node[v] at (g18) {};
-\node[v] at (g19) {};
-\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}\begin{block}{Question}
-Find a cycle through all twenty vertices of the dodecahedral graph.
-\end{block}
-\medskip The drawing has been flattened into the plane. Adjacencies remain the same.\end{column}\end{columns}
-\end{frame}
-
-\begin{frame}{The Icosian Game: A Solution}
-\large
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=0.85]
-\coordinate (g0) at (1.4695761589768238e-16,2.4);
-\coordinate (g1) at (-2.282535639108368,0.741640786499874);
-\coordinate (g2) at (-1.4106846055019358,-1.9416407864998735);
-\coordinate (g3) at (1.4106846055019349,-1.9416407864998741);
-\coordinate (g4) at (2.2825356391083687,0.7416407864998732);
-\coordinate (g5) at (1.0103336092965664e-16,1.65);
-\coordinate (g6) at (-0.9698456662825804,1.3348780407186631);
-\coordinate (g7) at (-1.5692432518870032,0.5098780407186634);
-\coordinate (g8) at (-1.5692432518870034,-0.5098780407186629);
-\coordinate (g9) at (-0.9698456662825808,-1.3348780407186631);
-\coordinate (g10) at (-3.031000827889699e-16,-1.65);
-\coordinate (g11) at (0.9698456662825803,-1.3348780407186633);
-\coordinate (g12) at (1.5692432518870032,-0.5098780407186635);
-\coordinate (g13) at (1.5692432518870034,0.5098780407186628);
-\coordinate (g14) at (0.969845666282581,1.334878040718663);
-\coordinate (g15) at (-0.4408389392193548,0.6067627457812106);
-\coordinate (g16) at (-0.7132923872213652,-0.23176274578121048);
-\coordinate (g17) at (-1.3777276490407724e-16,-0.75);
-\coordinate (g18) at (0.7132923872213651,-0.2317627457812107);
-\coordinate (g19) at (0.440838939219355,0.6067627457812104);
-\draw[selected] (g0)--(g1);
-\draw[selected] (g1)--(g2);
-\draw[selected] (g2)--(g3);
-\draw[selected] (g3)--(g4);
-\draw[edge] (g4)--(g0);
-\draw[edge] (g5)--(g6);
-\draw[selected] (g6)--(g7);
-\draw[selected] (g7)--(g8);
-\draw[selected] (g8)--(g9);
-\draw[selected] (g9)--(g10);
-\draw[selected] (g10)--(g11);
-\draw[selected] (g11)--(g12);
-\draw[selected] (g12)--(g13);
-\draw[edge] (g13)--(g14);
-\draw[selected] (g14)--(g5);
-\draw[selected] (g15)--(g16);
-\draw[selected] (g16)--(g17);
-\draw[selected] (g17)--(g18);
-\draw[selected] (g18)--(g19);
-\draw[edge] (g19)--(g15);
-\draw[selected] (g0)--(g5);
-\draw[edge] (g1)--(g7);
-\draw[edge] (g2)--(g9);
-\draw[edge] (g3)--(g11);
-\draw[selected] (g4)--(g13);
-\draw[selected] (g15)--(g6);
-\draw[edge] (g16)--(g8);
-\draw[edge] (g17)--(g10);
-\draw[edge] (g18)--(g12);
-\draw[selected] (g19)--(g14);
-\node[v] at (g0) {};
-\node[v] at (g1) {};
-\node[v] at (g2) {};
-\node[v] at (g3) {};
-\node[v] at (g4) {};
-\node[v] at (g5) {};
-\node[v] at (g6) {};
-\node[v] at (g7) {};
-\node[v] at (g8) {};
-\node[v] at (g9) {};
-\node[v] at (g10) {};
-\node[v] at (g11) {};
-\node[v] at (g12) {};
-\node[v] at (g13) {};
-\node[v] at (g14) {};
-\node[v] at (g15) {};
-\node[v] at (g16) {};
-\node[v] at (g17) {};
-\node[v] at (g18) {};
-\node[v] at (g19) {};
-\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}The red cycle visits each vertex exactly once before returning to the start.\par\medskip It uses $20$ of the graph's $30$ edges.\par\medskip This is the type of route we call Hamiltonian.\end{column}\end{columns}
-\end{frame}
-
-\begin{frame}{Definition: Hamiltonian Paths and Cycles}
-\large
-\begin{block}{Hamiltonian path and traceable graph}
-A Hamiltonian path contains every vertex. A graph with such a path is called traceable.
-\end{block}
-\begin{block}{Hamiltonian cycle and Hamiltonian graph}
-A Hamiltonian cycle contains every vertex. A graph with such a cycle is called Hamiltonian.
-\end{block}
-\medskip Every Hamiltonian graph is traceable: remove one edge of its spanning cycle.
-\end{frame}
-
-\begin{frame}{Examples: Hamiltonian, Traceable, or Neither?}
-\large
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (ga) at (-2,0);
-\coordinate (gb) at (-1,1.2);
-\coordinate (gc) at (0,0);
-\coordinate (gd) at (1,1.2);
-\coordinate (ge) at (2,0);
-\draw[edge] (ga)--(gb);
-\draw[edge] (gb)--(gc);
-\draw[edge] (gc)--(ga);
-\draw[edge] (gc)--(gd);
-\draw[edge] (gd)--(ge);
-\draw[edge] (ge)--(gc);
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gc) {c};
-\node[lab] at (gd) {d};
-\node[lab] at (ge) {e};
-\end{tikzpicture}\end{center}\begin{center}Two triangles sharing a vertex\end{center}\end{column}\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (ga) at (0,0);
-\coordinate (gb) at (-1,1);
-\coordinate (gc) at (1,1);
-\coordinate (gd) at (0,-1);
-\draw[edge] (ga)--(gb);
-\draw[edge] (ga)--(gc);
-\draw[edge] (ga)--(gd);
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gc) {c};
-\node[lab] at (gd) {d};
-\end{tikzpicture}\end{center}\end{column}\end{columns}\begin{block}{Question}
-Which graphs have spanning paths? Which have spanning cycles?
+\begin{frame}{Definitions: Hamiltonian Paths and Cycles}
+\small
+\begin{block}{Definitions}
+A \textbf{Hamiltonian path} in a graph $G$ is a path that contains every vertex of $G$. A graph is \textbf{traceable} if it contains a Hamiltonian path.
+\par\smallskip
+A \textbf{Hamiltonian cycle} in a graph $G$ is a cycle that contains every vertex of $G$. A graph is \textbf{Hamiltonian} if it contains a Hamiltonian cycle.
 \end{block}
 
-\end{frame}
-
-\begin{frame}{Examples: Answers}
-\large
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (ga) at (-2,0);
-\coordinate (gb) at (-1,1.2);
-\coordinate (gc) at (0,0);
-\coordinate (gd) at (1,1.2);
-\coordinate (ge) at (2,0);
-\draw[selected] (ga)--(gb);
-\draw[selected] (gb)--(gc);
-\draw[edge] (gc)--(ga);
-\draw[selected] (gc)--(gd);
-\draw[selected] (gd)--(ge);
-\draw[edge] (ge)--(gc);
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gc) {c};
-\node[lab] at (gd) {d};
-\node[lab] at (ge) {e};
-\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (ga) at (0,0);
-\coordinate (gb) at (-1,1);
-\coordinate (gc) at (1,1);
-\coordinate (gd) at (0,-1);
-\draw[edge] (ga)--(gb);
-\draw[edge] (ga)--(gc);
-\draw[edge] (ga)--(gd);
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gc) {c};
-\node[lab] at (gd) {d};
-\end{tikzpicture}\end{center}\end{column}\end{columns}\textbf{Left:} traceable via $a,b,c,d,e$, but not Hamiltonian. A cycle cannot visit both triangles without repeating $c$.\par\medskip\textbf{Right:} neither. A spanning path would need all three leaves as endpoints.
-\end{frame}
-
-\begin{frame}{Eulerian and Hamiltonian Are Different}
-\large
-\renewcommand{\arraystretch}{1.5}\begin{tabular}{lcc}\toprule Graph & Eulerian? & Hamiltonian?\\\midrule $C_5$ & Yes & Yes\\Two triangles sharing a vertex & Yes & No\\$K_4$ & No & Yes\\$P_4$ & No & No\\\bottomrule\end{tabular}\par\bigskip Degree parity completely determines Eulerian circuits in connected graphs. It does not determine Hamiltonian cycles.
-\end{frame}
-
-\begin{frame}{Hamiltonian Graphs Must Be 2-Connected}
-\large
-\begin{block}{Observation}
-If $G$ is Hamiltonian, then deleting any one vertex leaves a connected graph.
+\centering
+\begin{tikzpicture}[scale=.82,every node/.style={font=\normalsize}]
+\begin{scope}
+\coordinate (o) at (0,0);
+\foreach \i in {0,...,7}{\coordinate (v\i) at ({22.5+45*\i}:1);}
+\draw[edge] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--(v7)--cycle;
+\foreach \i in {0,...,7}{\draw[edge] (o)--(v\i);\fill (v\i) circle (2pt);}
+\fill (o) circle (2pt);
+\node at (0,-1.55) {$G_1$};
+\end{scope}
+\begin{scope}[xshift=3.1cm]
+\draw[edge] (0,0)--(-.68,.60)--(0,1.20)--(.68,.60)--(0,0)--(-.68,-.60)--(0,-1.20)--(.68,-.60)--cycle;
+\foreach \x/\y in {0/0,-.68/.60,0/1.20,.68/.60,-.68/-.60,0/-1.20,.68/-.60}{\fill (\x,\y) circle (2pt);}
+\node at (0,-1.55) {$G_2$};
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+\draw[edge] (-1.3,0)--(-.75,.7)--(0,.7)--(.75,.7)--(1.3,0)--(.75,-.7)--(0,-.7)--(-.75,-.7)--cycle
+(-.75,.7)--(-.75,-.7) (.75,.7)--(.75,-.7) (-.75,0)--(0,0)--(.75,0);
+\foreach \x/\y in {-1.3/0,1.3/0,-.75/.7,0/.7,.75/.7,-.75/0,0/0,.75/0,-.75/-.7,0/-.7,.75/-.7}{\fill (\x,\y) circle (2pt);}
+\node at (0,-1.55) {$G_3$};
+\end{scope}
+\end{tikzpicture}
+\par
+\begin{block}{Discuss}
+Which graphs are Hamiltonian? Which are traceable?
 \end{block}
-\medskip Delete a vertex from a Hamiltonian cycle. The remaining edges of the cycle form a path through all remaining vertices.\par\bigskip Thus a cut vertex rules out Hamiltonicity.\par\medskip The reverse implication is false.
 \end{frame}
 
-\begin{frame}{Theorem: Dirac's Theorem}
+\begin{frame}{Dirac's Theorem}
 \large
-\begin{block}{Theorem 1.22}
+\begin{itemize}
+\item A connected graph is Eulerian exactly when every vertex has even degree.
+\item Deciding whether a graph is Hamiltonian is much harder.
+\end{itemize}
+\par\medskip
+\begin{block}{Theorem 1.22 (Dirac)}
 For a graph of order $n\ge3$, $\delta(G)\ge n/2$ implies that $G$ is Hamiltonian.
 \end{block}
-\bigskip Large degrees can force a spanning cycle.\par\medskip We prove this by turning a longest path into a cycle.
+\begin{block}{Recall}
+$\delta(G)$ denotes the minimum degree of a vertex in $G$.
+\end{block}
 \end{frame}
 
 \begin{frame}{Proof of Dirac's Theorem: A Longest Path}
@@ -863,139 +647,257 @@ contradicting $\delta(G)\ge n/2$. Thus such a $j$ exists.
 \begin{frame}{Proof Continued: The Cycle Is Spanning}
 \normalsize
 \textbf{Step 4: A missing vertex would extend $P$.}
-\begin{block}{Proof}
+\begin{block}{Proof}\small
 The cycle $C$ contains all $p$ vertices of $P$. Since we assumed $G$ is not Hamiltonian, some vertex lies outside $C$.
-\par\medskip
+\par\smallskip
 The degree bound makes $G$ connected: each component would have at least $\delta(G)+1>n/2$ vertices. Hence there is a vertex $w\notin V(C)$ adjacent to some $v_i\in V(C)$.
-\par\medskip
+\par\smallskip
 Start at $w$, move to $v_i$, and go around $C$ without returning to $v_i$. This path has $p+1$ vertices, contradicting the maximality of $P$. Therefore $G$ is Hamiltonian.\hfill$\square$
 \end{block}
-\small Following the proof of Theorem 1.22, p.~62.
+\centering
+\begin{tikzpicture}[x=1.36cm,y=.73cm,>=Stealth]
+\foreach \i/\t in {1/v_1,2/v_2,3/v_j,4/v_{j+1},5/v_{p-1},6/v_p}
+  {\node[lab] (p\i) at (\i,0) {$\t$};}
+\node[lab] (w) at (2,-.97) {$w$};
+\draw[black!45,densely dashed] (p1)--(p2);
+\draw[selected,->] (w)--(p2);
+\draw[selected,dashed,->] (p2)--(p3);
+\draw[selected,->] (p3) to[bend right=28] (p6);
+\draw[selected,->] (p6)--(p5);
+\draw[selected,dashed,->] (p5)--(p4);
+\draw[selected,->] (p4) to[bend right=28] (p1);
+\end{tikzpicture}\par
+\small Start at $w$, follow $C$ from $v_2$ to $v_1$, and omit the edge $v_1v_2$.
+
 \end{frame}
 
-\begin{frame}{Dirac's Bound: Sharp, but Not Necessary}
-\large
-\begin{block}{Sharpness}
-$K_{r,r+1}$ has $n=2r+1$ and minimum degree $r=(n-1)/2$. It has no Hamiltonian cycle: a cycle in a bipartite graph uses equal numbers of vertices from the two parts.
-\end{block}
-\begin{block}{Not a characterization}
-For $n\ge5$, the graph $C_n$ is Hamiltonian but has minimum degree $2<n/2$.
-\end{block}
-
+\begin{frame}{Two Remarks on Dirac's Theorem}
+\normalsize
+\begin{enumerate}
+\item \begin{minipage}[t]{.71\linewidth}
+\vspace{0pt}\raggedright
+\textbf{The lower bound is best possible.}\par\smallskip
+Consider $G=K_{r,r+1}$ (the complete bipartite graph with parts of sizes $r$ and $r+1$).
+\par\smallskip
+This graph is not Hamiltonian (Exercise 12(b)), yet
+\[
+\frac{|V(G)|}{2}-1 < \delta(G)=r < \frac{|V(G)|}{2}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{.25\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[x=.95cm,y=.62cm]
+\foreach \i/\y in {1/.6,2/-.6}{\coordinate (a\i) at (0,\y);}
+\foreach \j/\y in {1/1,2/0,3/-1}{\coordinate (b\j) at (1.65,\y);}
+\foreach \i in {1,2}{\foreach \j in {1,2,3}{\draw[edge] (a\i)--(b\j);}}
+\foreach \i in {1,2}{\fill[RamBlue] (a\i) circle (2.5pt);}
+\foreach \j in {1,2,3}{\fill[RamRed] (b\j) circle (2.5pt);}
+\end{tikzpicture}\par
+\small Example: $K_{2,3}$
+\end{minipage}
+\par\bigskip
+\item \begin{minipage}[t]{.71\linewidth}
+\vspace{0pt}\raggedright
+\textbf{The theorem does not characterize Hamiltonian graphs.}\par\smallskip
+A Hamiltonian graph can have small minimum degree, and even small maximum degree. For example, $C_n$ is Hamiltonian and every vertex has degree $2$. For $n\ge5$, it does not meet Dirac's bound.
+\end{minipage}\hfill
+\begin{minipage}[t]{.25\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}
+\foreach \i in {1,...,6}{\coordinate (c\i) at ({90+60*(\i-1)}:.68cm);}
+\draw[edge] (c1)--(c2)--(c3)--(c4)--(c5)--(c6)--cycle;
+\foreach \i in {1,...,6}{\fill[RamBlue] (c\i) circle (2.5pt);}
+\end{tikzpicture}\par
+\small Example: $C_6$
+\end{minipage}
+\end{enumerate}
 \end{frame}
 
 \begin{frame}{Theorem: Ore's Theorem}
 \large
+Dirac's theorem is a corollary of the following result of Ore.\par\medskip
 \begin{block}{Theorem 1.23}
 Let $|V(G)|=n\ge3$. If\[\deg(x)+\deg(y)\ge n\]for every pair of nonadjacent vertices $x,y$, then $G$ is Hamiltonian.
 \end{block}
-\medskip Dirac\textquotesingle s condition implies this condition.\par\medskip\textbf{Exercise:} adapt the longest-path argument to prove it.
+\medskip\textbf{Exercise:} adapt the longest-path argument to prove it.
 \end{frame}
 
-\begin{frame}{Definitions: Independence and Connectivity}
-\large
+\begin{frame}{Independent Sets and Independence Numbers}
+\normalsize
+\begin{block}{Independent set}
+A set of vertices is independent if its vertices are pairwise nonadjacent.
+\end{block}
 \begin{block}{Independence number}
-A set of vertices is independent if no two of its vertices are adjacent.\[\alpha(G)=\max\{|S|:S\subseteq V(G)\text{ is independent}\}.\]
+The independence number $\alpha(G)$ is the largest size of an independent set in $G$.
 \end{block}
-\begin{block}{Vertex connectivity}
-$\kappa(G)$ is the minimum number of vertices whose removal disconnects $G$ or leaves one vertex. In particular, $\kappa(K_n)=n-1$.
-\end{block}
-
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}
+\foreach \v/\angle/\pos in {a/90/above,b/18/right,c/-54/below right,d/-126/below left,e/162/left}
+  \coordinate (\v) at (\angle:.88cm);
+\foreach \u/\v in {a/b,a/c,a/d,a/e,b/c,b/d,b/e,c/e,d/e}
+  \draw[edge] (\u)--(\v);
+\foreach \v/\pos in {a/above,b/right,c/below right,d/below left,e/left}
+  \node[dot,label=\pos:$\v$] at (\v) {};
+\node at (-1.5,.8) {$G_1$};
+\end{tikzpicture}\par\smallskip
+\small The only independent pair is $\{c,d\}$, so $\alpha(G_1)=2$.
+\end{column}
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}
+\foreach \v/\angle in {a/120,b/60,c/0,d/-60,e/-120,f/180}
+  \coordinate (\v) at (\angle:.88cm);
+\draw[edge] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+\foreach \v/\pos in {a/above,b/above,c/right,d/below right,e/below left,f/left}
+  \node[dot,label=\pos:$\v$] at (\v) {};
+\node at (-1.5,.8) {$G_2$};
+\end{tikzpicture}\par\smallskip
+\small The largest independent sets are $\{a,c,e\}$ and $\{b,d,f\}$, so $\alpha(G_2)=3$.
+\end{column}
+\end{columns}
 \end{frame}
 
-\begin{frame}{Example: Independence Number}
-\large
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (g1) at (0.0,1.5);
-\coordinate (g2) at (-1.299,0.75);
-\coordinate (g3) at (-1.299,-0.75);
-\coordinate (g4) at (-0.0,-1.5);
-\coordinate (g5) at (1.299,-0.75);
-\coordinate (g6) at (1.299,0.75);
-\draw[edge] (g1)--(g2);
-\draw[edge] (g2)--(g3);
-\draw[edge] (g3)--(g4);
-\draw[edge] (g4)--(g5);
-\draw[edge] (g5)--(g6);
-\draw[edge] (g6)--(g1);
-\node[lab] at (g1) {1};
-\node[lab] at (g2) {2};
-\node[lab] at (g3) {3};
-\node[lab] at (g4) {4};
-\node[lab] at (g5) {5};
-\node[lab] at (g6) {6};
-\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}In $C_6$, the sets $\{1,3,5\}$ and $\{2,4,6\}$ are independent.\par\medskip No independent set can use more than one endpoint of each of the disjoint edges $12,34,56$.\par\medskip Thus $\alpha(C_6)=3$.\par\medskip Also, $\kappa(C_6)=2$.\end{column}\end{columns}
+\begin{frame}{Vertex Connectivity}
+\normalsize
+\begin{block}{Vertex connectivity}
+The vertex connectivity $\kappa(G)$ is the minimum number of vertices whose removal disconnects $G$ or leaves a single vertex.
+\end{block}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\foreach \v/\angle in {a/120,b/60,c/0,d/-60,e/-120,f/180} {
+  \coordinate (\v) at (\angle:.93cm);
+  \coordinate (r\v) at ([xshift=5cm]\v);
+}
+\draw[edge] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+\draw[edge] (ra)--(rb) (rd)--(re);
+\foreach \v in {a,b,d,e} {
+  \node[dot] at (\v) {};
+  \node[dot] at (r\v) {};
+}
+\node[dot,fill=RamRed,label=right:$c$] at (c) {};
+\node[dot,fill=RamRed,label=left:$f$] at (f) {};
+\draw[->] (1.55,0)--node[above]{Delete $c$ and $f$}(3.6,0);
+\node[below] at (0,-1.13) {$C_6$};
+\node[below] at (5,-1.13) {Two components};
+\end{tikzpicture}
+\end{center}
+Deleting any one vertex of $C_6$ leaves a connected path. Deleting $c$ and $f$ disconnects it, so $\kappa(C_6)=2$.
 \end{frame}
 
 \begin{frame}{Theorem: Connectivity and Independence}
 \large
+The next theorem relates Hamiltonicity to independence number and vertex connectivity.\par\medskip
 \begin{block}{Theorem 1.24 (Chv\'atal--Erd\H{o}s)}
 For a connected graph of order at least $3$, $\kappa(G)\ge\alpha(G)$ implies Hamiltonicity.
 \end{block}
-\bigskip High connectivity prevents a longest cycle from missing a component unless a large independent set exists.
+\medskip
+\begin{block}{Notation for the proof}
+\begin{itemize}
+\item If $x$ and $y$ lie on a path $P$, then $[x,y]_P$ denotes the part of $P$ from $x$ to $y$.
+\item On a cycle $C$ with a chosen clockwise orientation, $[x,y]_{C^+}$ and $[x,y]_{C^-}$ denote the parts of $C$ from $x$ to $y$ going clockwise and counterclockwise, respectively.
+\end{itemize}
+\end{block}
 \end{frame}
 
-\begin{frame}{Proof of Theorem 1.24: Set-Up}
+\begin{frame}{Proof of Theorem 1.24: A Longest Cycle}
 \normalsize
-\textbf{Step 1: A longest cycle and a component outside it.}
 \begin{block}{Proof}
-First, $\kappa(G)\ge2$: if $\kappa(G)=1$, then $\alpha(G)=1$, so $G$ is complete, contradicting $n\ge3$ and $\kappa(G)=1$.
-\par\medskip
-Let $C$ be a longest cycle. Suppose it misses a vertex $v$, and let $H$ be the component of $G-V(C)$ containing $v$.
-\par\medskip
-List the vertices of $C$ adjacent to $H$ as $c_1,\ldots,c_r$ in clockwise order. Choose $h_i\in H$ adjacent to $c_i$, and let $d_i$ be the immediate clockwise successor of $c_i$ on $C$.
-\end{block}
+If $\kappa(G)=1$, then $\alpha(G)=1$, so $G$ is complete. A complete graph on at least three vertices has connectivity at least two. Thus $\kappa(G)\ge2$.
 
+\smallskip
+Since every vertex has degree at least two, $G$ contains a cycle. Let $C$ be a longest cycle and suppose it misses a vertex $v$. Let $H$ be the component of $G-V(C)$ containing $v$.
+
+\smallskip
+Label the vertices of $C$ adjacent to $H$ as $c_1,\ldots,c_r$ clockwise. Choose $h_i\in H$ adjacent to $c_i$, and let $d_i$ be the clockwise successor of $c_i$.
+\end{block}
+\centering
+\begin{tikzpicture}[x=.9cm,y=.65cm,>=Stealth]
+\draw[edge] (0,0) ellipse (1.25 and 1.04);
+\node at (-.4,.15) {$C$};
+\draw[edge,->] (-.35,1) arc[start angle=106,end angle=60,x radius=1.25,y radius=1.04];
+\draw[black!45,dashed] (3.6,0) ellipse (1.1 and 1.04);
+\node at (4.93,.56) {$H$};
+\draw[edge] (.8,.8) -- (2.84,.43) -- (3.65,-.35) -- (4.3,.25);
+\node[dot,label=above:$c_i$] at (.8,.8) {};
+\node[dot,label=below left:$d_i$] at (1.25,0) {};
+\node[dot,label=above:$h_i$] at (2.84,.43) {};
+\node[dot,label=below:$v$] at (3.65,-.35) {};
+\node[dot] at (4.3,.25) {};
+\end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Proof Continued: Successors of Attachment Vertices}
+\begin{frame}{Proof Continued: Attachments to the Cycle}
 \normalsize
-\textbf{Step 2: The attachment vertices are separated on $C$.}
 \begin{block}{Proof}
-No two attachment vertices can be consecutive on $C$. Otherwise a path in $H$ from $h_i$ to $h_j$ would let us replace an edge $c_ic_j$ of $C$ with a longer path through $H$.
-\par\medskip
-Thus the sets $\{c_1,\ldots,c_r\}$ and $\{d_1,\ldots,d_r\}$ are disjoint.
-\par\medskip
-Deleting $c_1,\ldots,c_r$ separates $H$ from the successors still on $C$. Consequently,
-\[r\ge\kappa(G)\ge2.\]
+\begin{enumerate}
+\item Deleting $c_1,\ldots,c_r$ separates $H$ from the remaining vertices of $C$. There are such vertices by observation (2) below. Thus $r\ge\kappa(G)\ge2$.
+\item No two attachment vertices are consecutive on $C$. If $c_i$ and $c_{i+1}$ were consecutive, a path $P$ from $h_i$ to $h_{i+1}$ in $H$ would let us replace their edge with
+\[
+c_i,\ [h_i,h_{i+1}]_P,\ c_{i+1},
+\]
+giving a longer cycle. Therefore the $c_i$ and $d_i$ form disjoint sets.
+\end{enumerate}
 \end{block}
-\small See the first two observations in the proof on p.~64.
 \end{frame}
 
 \begin{frame}{Proof Continued: A Forced Edge Between Successors}
 \normalsize
-\textbf{Step 3: The set $S=\{v,d_1,\ldots,d_r\}$ is too large.}
 \begin{block}{Proof}
-No $d_i$ is adjacent to $v$. If $d_iv$ were an edge, take a path $Q$ in $H$ from $h_i$ to $v$ and replace the edge $c_id_i$ of $C$ by
-\[c_i,\ [h_i,v]_Q,\ d_i.\]
-This would give a longer cycle.
-\par\medskip
-Now $|S|=r+1\ge\kappa(G)+1>\alpha(G)$. Therefore $S$ cannot be independent. Since $v$ has no neighbor among the $d_i$, some pair $d_i,d_j$ must be adjacent.
-\end{block}
+\textbf{(3)} No $d_i$ is adjacent to $v$. If $d_iv$ were an edge, take a path $Q$ from $h_i$ to $v$ in $H$ and replace $c_id_i$ on $C$ with
+\[
+c_i,\ [h_i,v]_Q,\ d_i.
+\]
+This gives a longer cycle.
 
+\medskip
+Let $S=\{v,d_1,\ldots,d_r\}$. Then
+\[
+|S|=r+1\ge\kappa(G)+1>\alpha(G).
+\]
+Some pair in $S$ must be adjacent. By (3), that pair has the form $d_i,d_j$ with $i<j$.
+\end{block}
 \end{frame}
 
-\begin{frame}{Proof Continued: The Contradiction}
+\begin{frame}{Proof Continued: A Longer Cycle}
 \normalsize
-\textbf{Step 4: The edge $d_id_j$ gives a longer cycle.}
 \begin{block}{Proof}
-Choose a path $R$ in $H$ from $h_i$ to $h_j$. Starting at $c_i$, go through $R$ to $c_j$, follow $C$ backwards to $d_i$, cross to $d_j$, and follow $C$ forwards to $c_i$.
-\par\smallskip
-This cycle contains every vertex of $C$ and at least one vertex of $H$, contradicting the choice of $C$. Thus $C$ is Hamiltonian.\hfill$\square$
+Take a path $R$ from $h_i$ to $h_j$ in $H$. The edge $d_id_j$ lets us form the cycle
+\[
+c_i,\ [h_i,h_j]_R,\ [c_j,d_i]_{C^-},\ [d_j,c_i]_{C^+}.
+\]
+It contains every vertex of $C$ and at least one vertex of $H$, contradicting the choice of $C$. Thus $C$ is Hamiltonian.\hfill$\square$
 \end{block}
-\begin{center}\begin{tikzpicture}[scale=.65,>=Stealth]
-\draw[edge] (0,0) circle (1.6);
-\node[lab](ci) at (135:1.6){$c_i$};\node[lab](di) at (60:1.6){$d_i$};
-\node[lab](cj) at (-45:1.6){$c_j$};\node[lab](dj) at (-120:1.6){$d_j$};
-\draw[RamRed,line width=1.7pt](ci)--(-.45,.1)--(.45,-.1)--(cj);
-\draw[selected,dashed](di) to[bend left=20](dj);
-\node[font=\scriptsize] at (0,.55){$H$};
-\node[anchor=west,align=left,text width=7cm] at (3,0) {Replace $c_id_i$ and $c_jd_j$ with\\the path through $H$ and the edge $d_id_j$.\\[.12cm]This is the construction in Figure 1.62.};
-\end{tikzpicture}\end{center}
+\centering
+\begin{tikzpicture}[x=1cm,y=.82cm,>=Stealth]
+\draw[edge] (290:1.45) arc[start angle=-70,end angle=30,radius=1.45];
+\draw[edge,->] (340:1.45) arc[start angle=-20,end angle=-5,radius=1.45];
+\draw[edge] (255:1.45) arc[start angle=-105,end angle=-295,radius=1.45];
+\draw[edge,->] (174:1.45) arc[start angle=174,end angle=159,radius=1.45];
+\draw[black!45,dashed] (65:1.45) arc[start angle=65,end angle=30,radius=1.45];
+\draw[black!45,dashed] (290:1.45) arc[start angle=290,end angle=255,radius=1.45];
+\coordinate (ci) at (65:1.45);
+\coordinate (di) at (30:1.45);
+\coordinate (cj) at (290:1.45);
+\coordinate (dj) at (255:1.45);
+\draw[black!40,dashed] (3.45,0) ellipse (1.05 and .97);
+\node at (4.7,.6) {$H$};
+\coordinate (hi) at (2.75,.52);
+\coordinate (hj) at (2.75,-.52);
+\draw[selected,->] (ci)--(hi)--(3.42,.15)--(3.48,-.16)--(hj)--(cj);
+\draw[selected,->] (di)--(dj);
+\foreach \pt/\label/\pos in {ci/c_i/above,di/d_i/right,cj/c_j/below right,dj/d_j/below,hi/h_i/above,hj/h_j/below}
+  \node[dot,label=\pos:$\label$] at (\pt) {};
+\node at (-1.42,.98) {$C$};
+\node at (3.83,0) {$R$};
+\end{tikzpicture}
 \end{frame}
 
-\begin{frame}{The Petersen Graph}
-\large
+\begin{frame}{Sharpness of Theorem 1.24}
+\normalsize
+The bound $\kappa(G)\ge\alpha(G)$ is sharp. Like $K_{r,r+1}$, the Petersen graph satisfies $\kappa(G)=\alpha(G)-1$ and has no Hamiltonian cycle.
+\par\medskip
 \begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=0.85]
 \coordinate (g1) at (0.0,2.0);
 \coordinate (g2) at (-1.902,0.618);
@@ -1032,385 +934,526 @@ This cycle contains every vertex of $C$ and at least one vertex of $H$, contradi
 \node[v] at (g8) {};
 \node[v] at (g9) {};
 \node[v] at (g10) {};
-\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}The Petersen graph has\[\kappa(G)=3,\qquad\alpha(G)=4.\]It is not Hamiltonian.\par\medskip Thus replacing $\kappa(G)\ge\alpha(G)$ by $\kappa(G)\ge\alpha(G)-1$ would not work.\par\medskip\textbf{Exercise:} find an independent set of size $4$.\end{column}\end{columns}
+\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}
+For the Petersen graph,
+\[
+\kappa(G)=3,\qquad\alpha(G)=4.
+\]
+\end{column}\end{columns}
 \end{frame}
 
-\begin{frame}{Definition: Forbidden Induced Subgraphs}
-\large
+\begin{frame}{Forbidden Induced Subgraphs}
+\normalsize
 \begin{block}{$H$-free}
 A graph $G$ is $H$-free if no induced subgraph of $G$ is isomorphic to $H$.
 \end{block}
 \begin{block}{$\mathcal S$-free}
-A graph is $\mathcal S$-free if it is $H$-free for every $H\in\mathcal S$.
+A graph $G$ is $\mathcal S$-free if it is $H$-free for every $H\in\mathcal S$.
 \end{block}
-\medskip\textbf{Induced matters:} select vertices and retain every edge between them. Extra edges can prevent an induced copy.
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.43\textwidth}
+\centering
+\begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+\foreach \x/\name in {0/K_{1,3},4/Z_1} {
+  \begin{scope}[xshift=\x cm]
+  \coordinate (w) at (0,.6);
+  \coordinate (a) at (-.75,-.5);
+  \coordinate (b) at (0,-.5);
+  \coordinate (v) at (.75,-.5);
+  \draw[edge] (a)--(w)--(v) (w)--(b);
+  \ifnum\x=4 \draw[selected] (b)--(v); \fi
+  \foreach \pt in {w,a,b,v} {\node[dot] at (\pt) {};}
+  \node at (0,-1.12) {$\name$};
+  \end{scope}
+}
+\draw[->] (1.35,0)--(4.8,0);
+\node[above,font=\small] at (3.075,0) {Add an edge};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.54\textwidth}
+The graph $Z_1$ is claw-free. Its only induced subgraph on four vertices contains the extra red edge.
+\end{column}
+\end{columns}
 \end{frame}
 
-\begin{frame}{Three Important Forbidden Graphs}
-\large
-\begin{columns}\begin{column}{.32\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (gw) at (0,0);
-\coordinate (ga) at (-1,1);
-\coordinate (gb) at (1,1);
-\coordinate (gv) at (0,-1);
-\draw[edge] (gw)--(ga);
-\draw[edge] (gw)--(gb);
-\draw[edge] (gw)--(gv);
-\node[lab] at (gw) {w};
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gv) {v};
-\end{tikzpicture}\end{center}\begin{center}Claw: $K_{1,3}$\end{center}\end{column}\begin{column}{.32\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (gw) at (0,0);
-\coordinate (ga) at (-1,1);
-\coordinate (gb) at (1,1);
-\coordinate (gv) at (0,-1);
-\draw[edge] (gw)--(ga);
-\draw[edge] (gw)--(gb);
-\draw[edge] (gw)--(gv);
-\draw[edge] (ga)--(gb);
-\node[lab] at (gw) {w};
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gv) {v};
-\end{tikzpicture}\end{center}\begin{center}$Z_1$: a triangle with a leaf\end{center}\end{column}\begin{column}{.32\textwidth}\begin{center}\begin{tikzpicture}[scale=0.7]
-\coordinate (g1) at (0,1);
-\coordinate (g2) at (-1,0);
-\coordinate (g3) at (1,0);
-\coordinate (g4) at (0,2);
-\coordinate (g5) at (-2,-0.5);
-\coordinate (g6) at (2,-0.5);
-\draw[edge] (g1)--(g2);
-\draw[edge] (g2)--(g3);
-\draw[edge] (g3)--(g1);
-\draw[edge] (g1)--(g4);
-\draw[edge] (g2)--(g5);
-\draw[edge] (g3)--(g6);
-\node[v] at (g1) {};
-\node[v] at (g2) {};
-\node[v] at (g3) {};
-\node[v] at (g4) {};
-\node[v] at (g5) {};
-\node[v] at (g6) {};
-\end{tikzpicture}\end{center}\begin{center}$N$: a triangle with three leaves\end{center}\end{column}\end{columns}
+\begin{frame}{Three Forbidden Graphs}
+\normalsize
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.32\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (w) at (0,1);
+\coordinate (a) at (-.8,0);
+\coordinate (b) at (0,0);
+\coordinate (v) at (.8,0);
+\draw[edge] (a)--(w)--(v) (w)--(b);
+\foreach \pt in {w,a,b,v} {\node[dot] at (\pt) {};}
+\end{tikzpicture}\par\smallskip
+The claw $K_{1,3}$
+\end{column}
+\begin{column}{.32\textwidth}
+\centering
+\begin{tikzpicture}
+\coordinate (w) at (-.2,.5);
+\coordinate (v) at (-1,.5);
+\coordinate (a) at (.75,1.05);
+\coordinate (b) at (.75,-.05);
+\draw[edge] (w)--(a)--(b)--cycle (v)--(w);
+\foreach \pt in {w,a,b,v} {\node[dot] at (\pt) {};}
+\end{tikzpicture}\par\smallskip
+$Z_1$
+\end{column}
+\begin{column}{.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=.92]
+\coordinate (a) at (0,.95);
+\coordinate (b) at (-.54,0);
+\coordinate (c) at (.54,0);
+\coordinate (u) at (0,1.58);
+\coordinate (v) at (-1.04,-.29);
+\coordinate (w) at (1.04,-.29);
+\draw[edge] (a)--(b)--(c)--cycle (u)--(a) (v)--(b) (w)--(c);
+\foreach \pt in {a,b,c,u,v,w} {\node[dot] at (\pt) {};}
+\end{tikzpicture}\par\smallskip
+The net $N$
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Theorem: Two Forbidden Subgraphs}
 \large
+Forbidding certain induced subgraphs gives another way to guarantee Hamiltonicity. Goodman and Hedetniemi used the claw and $Z_1$.
+\par\medskip
 \begin{block}{Theorem 1.25}
 Every $2$-connected $\{K_{1,3},Z_1\}$-free graph is Hamiltonian.
 \end{block}
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (gw) at (0,0);
-\coordinate (ga) at (-1,1);
-\coordinate (gb) at (1,1);
-\coordinate (gv) at (0,-1);
-\draw[edge] (gw)--(ga);
-\draw[edge] (gw)--(gb);
-\draw[edge] (gw)--(gv);
-\node[lab] at (gw) {w};
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gv) {v};
-\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (gw) at (0,0);
-\coordinate (ga) at (-1,1);
-\coordinate (gb) at (1,1);
-\coordinate (gv) at (0,-1);
-\draw[edge] (gw)--(ga);
-\draw[edge] (gw)--(gb);
-\draw[edge] (gw)--(gv);
-\draw[edge] (ga)--(gb);
-\node[lab] at (gw) {w};
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gv) {v};
-\end{tikzpicture}\end{center}\end{column}\end{columns}
 \end{frame}
 
 \begin{frame}{Proof of Theorem 1.25: A Longest Cycle}
 \normalsize
-\textbf{Step 1: A vertex outside a longest cycle.}
 \begin{block}{Proof}
 Since $G$ is $2$-connected, it contains a cycle. Let $C$ be a longest cycle and suppose it is not Hamiltonian.
-\par\medskip
-Connectedness gives a vertex $v\notin V(C)$ adjacent to a vertex $w\in V(C)$. Let $a,b$ be the immediate predecessor and successor of $w$ on $C$.
-\par\medskip
-Neither $av$ nor $bv$ is an edge: either edge would let us insert $v$ between $w$ and one of its neighbors, producing a longer cycle.
-\par\medskip
-It remains to consider the edge $ab$.
-\end{block}
 
+\smallskip
+Since $G$ is connected, some vertex $v$ outside $C$ is adjacent to a vertex $w$ on $C$. Let $a,b$ be the immediate predecessor and successor of $w$ on $C$.
+
+\smallskip
+If $av$ were an edge, replacing $aw$ with $a,v,w$ would lengthen $C$. The same argument excludes $bv$.
+\end{block}
+\centering
+\begin{tikzpicture}[x=1cm,y=.75cm]
+\coordinate (a) at (140:1.45);
+\coordinate (w) at (90:1.45);
+\coordinate (b) at (40:1.45);
+\coordinate (v) at (-.65,2.25);
+\draw[edge] (b) arc[start angle=40,end angle=-220,radius=1.45];
+\draw[edge] (w) arc[start angle=90,end angle=40,radius=1.45];
+\draw[black!40,densely dashed] (a) arc[start angle=140,end angle=90,radius=1.45];
+\draw[selected] (v)--(w);
+\draw[selected,dashed] (a)--(v);
+\node[dot,label=left:$a$] at (a) {};
+\node[dot,label=right:$w$] at (w) {};
+\node[dot,label=right:$b$] at (b) {};
+\node[dot,label=above:$v$] at (v) {};
+\node at (0,-.25) {$C$};
+\end{tikzpicture}
 \end{frame}
 
 \begin{frame}{Proof Continued: Two Cases}
-\large
-\textbf{Step 2: Either choice for $ab$ gives a forbidden induced subgraph.}\par\medskip
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (gw) at (0,0);
-\coordinate (ga) at (-1,1);
-\coordinate (gb) at (1,1);
-\coordinate (gv) at (0,-1);
-\draw[edge] (gw)--(ga);
-\draw[edge] (gw)--(gb);
-\draw[edge] (gw)--(gv);
-\node[lab] at (gw) {w};
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gv) {v};
-\end{tikzpicture}\end{center}\begin{block}{Case 1: $ab$ is absent}
-The vertices $w,a,b,v$ induce a claw.
+\normalsize
+\begin{block}{Proof}
+Consider the subgraph induced by $\{w,v,a,b\}$. Its form depends on whether $ab$ is an edge.
 \end{block}
-\end{column}\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (gw) at (0,0);
-\coordinate (ga) at (-1,1);
-\coordinate (gb) at (1,1);
-\coordinate (gv) at (0,-1);
-\draw[edge] (gw)--(ga);
-\draw[edge] (gw)--(gb);
-\draw[edge] (gw)--(gv);
-\draw[edge] (ga)--(gb);
-\node[lab] at (gw) {w};
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gv) {v};
-\end{tikzpicture}\end{center}\begin{block}{Case 2: $ab$ is present}
-The vertices $w,a,b,v$ induce $Z_1$.
-\end{block}
-\end{column}\end{columns}\medskip Both cases contradict the forbidden-subgraph hypothesis.\par\smallskip Hence $C$ is Hamiltonian.\hfill$\square$
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=.89]
+\coordinate (w) at (0,0);
+\coordinate (a) at (-1,.75);
+\coordinate (b) at (1,.75);
+\coordinate (v) at (0,-.85);
+\draw[edge] (a)--(w)--(b) (w)--(v);
+\foreach \pt/\pos in {w/below right,a/above,b/above,v/below}
+  \node[dot,label=\pos:$\pt$] at (\pt) {};
+\end{tikzpicture}\par\smallskip
+\textbf{$ab$ absent.} The four vertices induce $K_{1,3}$.
+\end{column}
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=.89]
+\coordinate (w) at (0,0);
+\coordinate (a) at (-1,.75);
+\coordinate (b) at (1,.75);
+\coordinate (v) at (0,-.85);
+\draw[edge] (a)--(w)--(b) (w)--(v);
+\draw[selected] (a)--(b);
+\foreach \pt/\pos in {w/below right,a/above,b/above,v/below}
+  \node[dot,label=\pos:$\pt$] at (\pt) {};
+\end{tikzpicture}\par\smallskip
+\textbf{$ab$ present.} The four vertices induce $Z_1$.
+\end{column}
+\end{columns}
+\medskip
+Both induced subgraphs are forbidden. Therefore $C$ is Hamiltonian.\hfill$\square$
 \end{frame}
 
 \begin{frame}{Theorem: Forbidding the Claw and the Net}
-\large
-\begin{block}{Theorem 1.26}
-For a $\{K_{1,3},N\}$-free graph $G$:\begin{enumerate}\item Connectedness implies traceability.\item $2$-connectedness implies Hamiltonicity.\end{enumerate}
+\normalsize
+Deleting a vertex from a spanning cycle leaves a spanning path. Thus a Hamiltonian graph is $2$-connected.
+\par\medskip
+\begin{block}{Theorem 1.26 (Duffus, Gould, and Jacobson)}
+Let $G$ be $\{K_{1,3},N\}$-free.
+\begin{enumerate}
+\item If $G$ is connected, then it is traceable.
+\item If $G$ is $2$-connected, then it is Hamiltonian.
+\end{enumerate}
 \end{block}
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (gw) at (0,0);
-\coordinate (ga) at (-1,1);
-\coordinate (gb) at (1,1);
-\coordinate (gv) at (0,-1);
-\draw[edge] (gw)--(ga);
-\draw[edge] (gw)--(gb);
-\draw[edge] (gw)--(gv);
-\node[lab] at (gw) {w};
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gv) {v};
-\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=0.7]
-\coordinate (g1) at (0,1);
-\coordinate (g2) at (-1,0);
-\coordinate (g3) at (1,0);
-\coordinate (g4) at (0,2);
-\coordinate (g5) at (-2,-0.5);
-\coordinate (g6) at (2,-0.5);
-\draw[edge] (g1)--(g2);
-\draw[edge] (g2)--(g3);
-\draw[edge] (g3)--(g1);
-\draw[edge] (g1)--(g4);
-\draw[edge] (g2)--(g5);
-\draw[edge] (g3)--(g6);
-\node[v] at (g1) {};
-\node[v] at (g2) {};
-\node[v] at (g3) {};
-\node[v] at (g4) {};
-\node[v] at (g5) {};
-\node[v] at (g6) {};
-\end{tikzpicture}\end{center}\end{column}\end{columns}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=.84]
+\coordinate (w) at (0,1);
+\coordinate (a) at (-.8,0);
+\coordinate (b) at (0,0);
+\coordinate (v) at (.8,0);
+\draw[edge] (a)--(w)--(v) (w)--(b);
+\foreach \pt in {w,a,b,v} {\node[dot] at (\pt) {};}
+\end{tikzpicture}\par\smallskip
+The claw $K_{1,3}$
+\end{column}
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=.84]
+\coordinate (a) at (0,.95);
+\coordinate (b) at (-.54,0);
+\coordinate (c) at (.54,0);
+\coordinate (u) at (0,1.58);
+\coordinate (v) at (-1.04,-.29);
+\coordinate (w) at (1.04,-.29);
+\draw[edge] (a)--(b)--(c)--cycle (u)--(a) (v)--(b) (w)--(c);
+\foreach \pt in {a,b,c,u,v,w} {\node[dot] at (\pt) {};}
+\end{tikzpicture}\par\smallskip
+The net $N$
+\end{column}
+\end{columns}
 \end{frame}
 
-\section{Three Open Problems}
-\begin{frame}{Three Open Problems}
+\section{Three Questions on Paths and Cycles}
+\begin{frame}{Three Questions on Paths and Cycles}
 \large
-The final part of the section moves from theorems to conjectures.\begin{itemize}\setlength{\itemsep}{.22cm}
-\item Do any three longest paths share a vertex?
-\item Does $4$-connectivity force a claw-free graph to be Hamiltonian?
-\item Can the vertex set always be partitioned with prescribed bounds on longest paths?
-\end{itemize}\bigskip We follow the problems and numbering of Section 1.4.4.
+\begin{itemize}\setlength{\itemsep}{.22cm}
+\item Must any three longest paths in a connected graph share a vertex?
+\item Is every $4$-connected claw-free graph Hamiltonian?
+\item Can we partition the vertices so that neither part contains a path longer than its prescribed bound?
+\end{itemize}
 \end{frame}
 
-\begin{frame}{Definition: Detour Order and Detour Path}
-\large
+\begin{frame}{Detour Order and Detour Paths}
+\normalsize
 \begin{block}{Detour order}
-$\tau(G)$ is the number of vertices in a longest path of $G$.
+The detour order $\tau(G)$ is the number of vertices in a longest path of $G$.
 \end{block}
 \begin{block}{Detour path}
-A path with $\tau(G)$ vertices is called a detour path.
+A path in $G$ with $\tau(G)$ vertices is a detour path.
 \end{block}
-\medskip For example, $\tau(P_n)=n$, $\tau(C_n)=n$, and $\tau(K_{1,3})=3$.\par\medskip Detour order counts \textbf{vertices}, rather than edges.
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.40\textwidth}
+\centering
+\begin{tikzpicture}
+\coordinate (w) at (0,.7);
+\coordinate (a) at (-.85,-.45);
+\coordinate (b) at (0,-.45);
+\coordinate (c) at (.85,-.45);
+\draw[selected] (a)--(w)--(c);
+\draw[edge] (w)--(b);
+\foreach \pt in {a,b,c,w} {\node[dot] at (\pt) {};}
+\end{tikzpicture}
+\end{column}
+\begin{column}{.57\textwidth}
+A longest path in the claw joins two leaves through the center. Hence $\tau(K_{1,3})=3$.
+\end{column}
+\end{columns}
 \end{frame}
 
-\begin{frame}{Any Two Longest Paths Intersect}
-\large
-\begin{block}{Claim}
-Any two longest paths in a connected graph share a vertex.
+\begin{frame}{Any Two Detour Paths Intersect}
+\normalsize
+\begin{block}{Recall from an earlier exercise}
+Any two detour paths in a connected graph share a vertex.
 \end{block}
 \begin{block}{Proof}
-\normalsize Suppose disjoint longest paths $P,Q$ each have $L$ edges. Choose a shortest path joining them, with endpoints $x\in P$ and $y\in Q$ and no internal vertex on either.\par\medskip From $x$, one half of $P$ has at least $L/2$ edges; similarly for $Q$ at $y$. Join these two halves using the connecting path, which has at least one edge. The resulting path has at least $L+1$ edges, a contradiction.\hfill$\square$
-\end{block}
+Suppose $P$ and $Q$ are disjoint and each has $L$ edges. A shortest path joining them meets $P$ at $x$, meets $Q$ at $y$, and has no internal vertex on either path.
 
-\small The book refers to this as an earlier exercise (Section 1.4.4).
+\smallskip
+At each of $x$ and $y$, the longer part of its detour path has at least $L/2$ edges. Those two parts and the joining path give a path with at least $L+1$ edges, a contradiction.\hfill$\square$
+\end{block}
+\centering
+\begin{tikzpicture}[x=.87cm,y=.67cm]
+\coordinate (x) at (-.62,.76);
+\coordinate (y) at (.55,-.76);
+\draw[edge] (x)--(1.12,1.02)--(1.75,.6);
+\draw[edge] (y)--(-1.16,-1.02)--(-1.74,-.6);
+\draw[selected] (-3.45,.52)--(-2.55,.94)--(-1.5,.68)--(x);
+\draw[selected] (x)--(-.1,.32)--(.05,-.3)--(y);
+\draw[selected] (y)--(1.57,-.67)--(2.57,-.94)--(3.45,-.54);
+\foreach \xx/\yy in {-3.45/.52,-2.55/.94,-1.5/.68,1.12/1.02,1.75/.6,-1.16/-1.02,-1.74/-.6,1.57/-.67,2.57/-.94,3.45/-.54,-.1/.32,.05/-.3}
+  \node[dot,inner sep=1.15pt] at (\xx,\yy) {};
+\node[dot,label=above:$x$] at (x) {};
+\node[dot,label=below:$y$] at (y) {};
+\node at (-3.07,1.12) {$P$};
+\node at (3.15,-.1) {$Q$};
+\end{tikzpicture}
 \end{frame}
 
-\begin{frame}{What About Three Longest Paths?}
+\begin{frame}{What About Three Detour Paths?}
 \large
+\begin{block}{Question A}
+If $P_1,P_2,P_3$ are distinct detour paths in a connected graph, must they share a vertex?
+\end{block}
 \begin{block}{Conjecture 1}
-For three detour paths $P_1,P_2,P_3$ in a connected graph,\[V(P_1)\cap V(P_2)\cap V(P_3)\ne\varnothing.\]
+For any three distinct detour paths in a connected graph,
+\[
+V(P_1)\cap V(P_2)\cap V(P_3)\ne\varnothing.
+\]
 \end{block}
-\medskip Pairwise intersection alone does not imply a common vertex.\par\medskip The question asks whether being \emph{longest paths in the same graph} supplies the missing structure.
 \end{frame}
 
-\begin{frame}{All Longest Paths Need Not Share a Vertex}
-\large
-The analogous statement for the entire family of longest paths is false.\begin{block}{Examples discussed in the textbook}
-The section gives a $12$-vertex graph with detour order $10$, and another graph with seven detour paths whose common intersection is empty.
+\newcommand{\WaltherZamfirescuCoordinates}{%
+  \foreach \pt/\x/\y in {a/0/2.5,b/0/1.99,c/-.42/1.32,d/.42/1.32,e/-.71/.81,f/.71/.81,g/-1.12/.08,h/-.30/.08,i/.30/.08,j/1.12/.08,k/-1.62/-.19,l/1.62/-.19}
+    \coordinate (\pt) at (\x,\y);
+}
+\newcommand{\WaltherZamfirescuEdges}{a/b,b/c,b/d,c/e,c/i,d/f,d/h,e/f,e/g,f/j,g/h,h/i,i/j,g/k,j/l}
+
+\begin{frame}{Must More Detour Paths Meet?}
+\normalsize
+\begin{block}{Question B}
+If $P_1,\ldots,P_n$ are distinct detour paths in a connected graph, must they all share a vertex?
 \end{block}
-\medskip These examples explain why the question about \textbf{three} paths is more delicate than the question about all paths.
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\centering
+\begin{minipage}[c][2.55cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=.84]
+\WaltherZamfirescuCoordinates
+\foreach \u/\v in \WaltherZamfirescuEdges {\draw[edge] (\u)--(\v);}
+\foreach \pt in {a,...,l} {\node[dot] at (\pt) {};}
+\end{tikzpicture}
+\end{minipage}\par\smallskip
+\textbf{Walther and Zamfirescu}\par
+$\tau=10$. Twelve detour paths have empty common intersection.
+\end{column}
+\begin{column}{.51\textwidth}
+\centering
+\begin{minipage}[c][2.55cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[x=.75cm,y=.75cm]
+\foreach \pt/\x/\y in {a/-2/1,b/-1.5/1,c/-1/1,d/-.5/1,e/0/1,f/-1/.5,g/-.5/.5,h/0/.5,i/-1/0,j/-.5/0,k/0/0,l/.5/0,m/1/0,n/1.5/.72,o/1.93/.48,p/2.36/.24,q/2.8/0}
+  \coordinate (\pt) at (\x,\y);
+\draw[edge] (a)--(b)--(c)--(d)--(e)--(n)--(o)--(p)--(q)
+            (c)--(f)--(i)--(j)--(k)--(l)--(m)
+            (f)--(g)--(h) (e)--(h)--(k);
+\draw[edge] (i) to[out=-25,in=-75,looseness=1.55] (n);
+\foreach \pt in {a,...,q} {\node[dot] at (\pt) {};}
+\end{tikzpicture}
+\end{minipage}\par\smallskip
+\textbf{Schmitz}\par
+$\tau=13$. Seven detour paths have empty common intersection.
+\end{column}
+\end{columns}
 \end{frame}
 
-\begin{frame}{Two More Forbidden Graphs}
-\large
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (g1) at (0,0);
-\coordinate (g2) at (-1,-1);
-\coordinate (g3) at (1,-1);
-\coordinate (g4) at (0,1);
-\coordinate (g5) at (0,2);
-\draw[edge] (g1)--(g2);
-\draw[edge] (g2)--(g3);
-\draw[edge] (g3)--(g1);
-\draw[edge] (g1)--(g4);
-\draw[edge] (g4)--(g5);
-\node[v] at (g1) {};
-\node[v] at (g2) {};
-\node[v] at (g3) {};
-\node[v] at (g4) {};
-\node[v] at (g5) {};
-\end{tikzpicture}\end{center}\begin{center}$Z_2$\end{center}\end{column}\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (g1) at (0,-1);
-\coordinate (g2) at (-1,0);
-\coordinate (g3) at (1,0);
-\coordinate (g4) at (-1,1);
-\coordinate (g5) at (1,1);
-\coordinate (g6) at (1,2);
-\draw[edge] (g1)--(g2);
-\draw[edge] (g2)--(g3);
-\draw[edge] (g3)--(g1);
-\draw[edge] (g2)--(g4);
-\draw[edge] (g3)--(g5);
-\draw[edge] (g5)--(g6);
-\node[v] at (g1) {};
-\node[v] at (g2) {};
-\node[v] at (g3) {};
-\node[v] at (g4) {};
-\node[v] at (g5) {};
-\node[v] at (g6) {};
-\end{tikzpicture}\end{center}\begin{center}$W$\end{center}\end{column}\end{columns}\medskip Each starts with a triangle. In $Z_2$, attach a two-edge path at one vertex. In $W$, also attach a leaf at another triangle vertex.
+\begin{frame}{Three More Forbidden Pairs}
+\normalsize
+Each of the pairs
+\[
+\{K_{1,3},W\},\qquad \{K_{1,3},P_6\},\qquad \{K_{1,3},Z_2\}
+\]
+guarantees Hamiltonicity when forbidden in a $2$-connected graph.
+
+\medskip
+What do these pairs have in common?
+
+\medskip
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}
+\coordinate (a) at (-.55,.32);
+\coordinate (b) at (.55,.32);
+\coordinate (c) at (0,-.65);
+\coordinate (d) at (-1.19,.69);
+\coordinate (e) at (-1.19,.05);
+\coordinate (f) at (1.19,.69);
+\draw[edge] (a)--(b)--(c)--cycle (e)--(d)--(a) (b)--(f);
+\foreach \pt in {a,b,c,d,e,f} {\node[dot] at (\pt) {};}
+\end{tikzpicture}\par\smallskip
+$W$
+\end{column}
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}
+\coordinate (a) at (.25,0);
+\coordinate (b) at (1.16,.55);
+\coordinate (c) at (1.16,-.55);
+\coordinate (d) at (-.49,0);
+\coordinate (e) at (-1.22,0);
+\draw[edge] (a)--(b)--(c)--cycle (e)--(d)--(a);
+\foreach \pt in {a,b,c,d,e} {\node[dot] at (\pt) {};}
+\end{tikzpicture}\par\smallskip
+$Z_2$
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Why Does the Claw Keep Appearing?}
-\large
-\begin{block}{Theorem 1.27}
-Let $R,S$ be connected graphs other than $P_3$. If forbidding $R,S$ as induced subgraphs forces every $2$-connected graph to be Hamiltonian, then one of $R,S$ is $K_{1,3}$ and the other is an induced subgraph of $P_6,Z_2,W$, or $N$.
+\normalsize
+\begin{block}{Theorem 1.27 (Faudree and Gould)}
+Let $R$ and $S$ be connected graphs, neither equal to $P_3$. Suppose every $2$-connected $\{R,S\}$-free graph is Hamiltonian. Then one of $R,S$ is the claw, and the other is an induced subgraph of $P_6$, $Z_2$, $W$, or $N$.
 \end{block}
-\medskip The graphs $Z_2$ and $W$ are shown on the previous slide.\par\medskip The claw is an essential part of such forbidden pairs.
+
+\medskip
+Can forbidding the claw alone guarantee Hamiltonicity if we increase the connectivity?
+
+\medskip
+\begin{block}{Question C}
+If $G$ is claw-free and $k$-connected for $k\ge3$, must $G$ be Hamiltonian?
+\end{block}
 \end{frame}
 
-\begin{frame}{Matthews--Sumner's Conjecture}
-\large
-\begin{block}{Conjecture 2}
+\begin{frame}{Matthews and Sumner's Conjecture}
+\normalsize
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.37\textwidth}
+\centering
+\begin{tikzpicture}[scale=.73]
+\foreach \i in {0,...,4} {
+  \coordinate (s\i) at ({90+72*\i}:2.5);
+  \coordinate (o\i) at ({126+72*\i}:2.65);
+  \coordinate (t\i) at ({90+72*\i}:1.38);
+}
+\foreach \i [evaluate=\i as \j using {int(mod(\i+2,5))}] in {0,...,4}
+  \coordinate (m\i) at ($(t\i)!.5!(t\j)$);
+\foreach \i [evaluate=\i as \p using {int(mod(\i+4,5))},
+            evaluate=\i as \q using {int(mod(\i+3,5))}] in {0,...,4} {
+  \draw[edge] (o\p)--(s\i)--(o\i) (s\i)--(t\i)--(m\i)--(m\q)--(t\i);
+  \draw[edge] (o\p) to[bend right=57,looseness=1.45] (o\i);
+}
+\foreach \i in {0,...,4}
+  \foreach \pt in {s,o,t,m} {\node[dot,inner sep=1.6pt] at (\pt\i) {};}
+\end{tikzpicture}\par\smallskip
+Matthews's graph is $3$-connected and claw-free, and has no Hamiltonian cycle.
+\end{column}
+\begin{column}{.59\textwidth}
+\begin{block}{Conjecture 2 (Matthews and Sumner)}
 Every $4$-connected claw-free graph is Hamiltonian.
 \end{block}
-\medskip $3$-connectivity is insufficient: there are $3$-connected claw-free non-Hamiltonian graphs.\begin{block}{Theorem 1.28 (as stated in the textbook)}
+\begin{block}{Theorem 1.28 (Ryj\'a\v{c}ek, 1997)}
 Every $7$-connected claw-free graph is Hamiltonian.
 \end{block}
-\small\medskip Later work improves the sufficient connectivity from $7$ to $6$.\par\smallskip{\tiny See Allred and Ellingham, \emph{Unavoidable induced subgraphs of large and infinite 2-edge-connected graphs}, 2026, Section 1.2.}
+\end{column}
+\end{columns}
 \end{frame}
 
-\begin{frame}{Definition: An $(a,b)$-Partition}
-\large
-Write $\langle A\rangle$ for the subgraph induced by a vertex set $A$.\begin{block}{$(a,b)$-partition}
-A partition $V(G)=A\sqcup B$ such that\[\tau(\langle A\rangle)\le a,\qquad\tau(\langle B\rangle)\le b.\]
+\newcommand{\PartitionExample}[4]{%
+  \begin{tikzpicture}[scale=.83]
+  \WaltherZamfirescuCoordinates
+  \foreach \u/\v in \WaltherZamfirescuEdges {\draw[black!28,densely dashed] (\u)--(\v);}
+  \foreach \u/\v in {#3} {\draw[edge] (\u)--(\v);}
+  \foreach \u/\v in {#4} {\draw[edge,RamRed] (\u)--(\v);}
+  \foreach \pt in {#1} {\node[dot,fill=RamBlue] at (\pt) {};}
+  \foreach \pt in {#2} {\node[dot,fill=RamRed] at (\pt) {};}
+  \foreach \pt/\pos in {a/above,b/right,c/left,d/right,e/left,f/right,g/left,h/below,i/below,j/right,k/below,l/below}
+    \node[label={[font=\scriptsize]\pos:$\pt$}] at (\pt) {};
+  \end{tikzpicture}%
+}
+
+\begin{frame}{An $(a,b)$-Partition}
+\normalsize
+\begin{block}{$(a,b)$-partition}
+For positive integers $a,b$, an $(a,b)$-partition splits $V(G)$ into sets $A,B$ with $\tau(G[A])\le a$ and $\tau(G[B])\le b$. Here $G[A]$ and $G[B]$ are the induced subgraphs.
 \end{block}
-\medskip The bounds concern longest paths within the two induced graphs. There may be many edges between $A$ and $B$.
-\end{frame}
-
-\begin{frame}{Example: Partitioning a Cycle}
-\large
-\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (g1) at (0.0,1.5);
-\coordinate (g2) at (-1.299,0.75);
-\coordinate (g3) at (-1.299,-0.75);
-\coordinate (g4) at (-0.0,-1.5);
-\coordinate (g5) at (1.299,-0.75);
-\coordinate (g6) at (1.299,0.75);
-\draw[edge] (g1)--(g2);
-\draw[edge] (g2)--(g3);
-\draw[edge] (g3)--(g4);
-\draw[edge] (g4)--(g5);
-\draw[edge] (g5)--(g6);
-\draw[edge] (g6)--(g1);
-\node[lab] at (g1) {1};
-\node[lab] at (g2) {2};
-\node[lab] at (g3) {3};
-\node[lab] at (g4) {4};
-\node[lab] at (g5) {5};
-\node[lab] at (g6) {6};
-\end{tikzpicture}\end{center}\end{column}\begin{column}{.48\textwidth}Here $\tau(C_6)=6$.\par\medskip Let $A=\{1,3,5\}$ and $B=\{2,4,6\}$. Both induced graphs have no edges, so both have detour order $1$.\par\medskip This is a valid $(a,b)$-partition for every positive $a,b$ with $a+b=6$.\end{column}\end{columns}
+\centering
+\textbf{Example.} Which split is a $(4,7)$-partition?
+\smallskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\centering
+\PartitionExample{a,b,c,d,h,i}{e,f,g,j,k,l}{a/b,b/c,b/d,c/i,d/h,h/i}{e/f,e/g,f/j,g/k,j/l}\par
+$\textcolor{RamBlue}{\tau(G[A_1])}=6,\quad \textcolor{RamRed}{\tau(G[B_1])}=6$\\
+Fails the bound on $A_1$.
+\end{column}
+\begin{column}{.49\textwidth}
+\centering
+\PartitionExample{c,d,h,i}{a,b,e,f,g,j,k,l}{c/i,d/h,h/i}{a/b,e/f,e/g,f/j,g/k,j/l}\par
+$\textcolor{RamBlue}{\tau(G[A_2])}=4,\quad \textcolor{RamRed}{\tau(G[B_2])}=6$\\
+Meets both bounds.
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{The Path Partition Conjecture}
 \large
 \begin{block}{$\tau$-partitionable}
-$G$ is $\tau$-partitionable if it has an $(a,b)$-partition for every pair of positive integers satisfying $a+b=\tau(G)$.
+A graph $G$ is $\tau$-partitionable if it has an $(a,b)$-partition for every pair of positive integers $a,b$ with $a+b=\tau(G)$.
 \end{block}
+The partition can depend on $(a,b)$.
+\par\medskip
 \begin{block}{Path Partition Conjecture}
 Every graph is $\tau$-partitionable.
 \end{block}
-\medskip The partition may depend on $(a,b)$.\par\smallskip One fixed partition need not work for every pair.
 \end{frame}
 
 \begin{frame}{Known Cases of the Path Partition Conjecture}
-\large
+\normalsize
 \begin{block}{Theorem 1.29}
-$G$ is $\tau$-partitionable if any of these conditions holds:\begin{enumerate}\item $\Delta(G)\le3$;\item $\Delta(G)\ge |V(G)|-8$;\item $\tau(G)\le13$;\item $\tau(G)\ge |V(G)|-1$.\end{enumerate}
+A graph $G$ is $\tau$-partitionable if any one of the following holds:
+\begin{enumerate}
+\item $\Delta(G)\le3$;
+\item $\Delta(G)\ge |V(G)|-8$;
+\item $\tau(G)\le13$;
+\item $\tau(G)\ge |V(G)|-1$.
+\end{enumerate}
 \end{block}
-\medskip These are the sufficient conditions listed in the textbook.
+The theorem covers graphs with very small or large maximum degree $\Delta(G)$, and graphs whose longest paths are short or nearly spanning.
 \end{frame}
 
 \begin{frame}{The Claw Appears Again}
-\large
-\begin{block}{Theorem 1.30}
+\normalsize
+\begin{block}{Theorem 1.30 (Dunbar and Frick)}
 Every claw-free graph is $\tau$-partitionable.
 \end{block}
-\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (gw) at (0,0);
-\coordinate (ga) at (-1,1);
-\coordinate (gb) at (1,1);
-\coordinate (gv) at (0,-1);
-\draw[edge] (gw)--(ga);
-\draw[edge] (gw)--(gb);
-\draw[edge] (gw)--(gv);
-\node[lab] at (gw) {w};
-\node[lab] at (ga) {a};
-\node[lab] at (gb) {b};
-\node[lab] at (gv) {v};
-\end{tikzpicture}\end{center}\medskip The same small forbidden graph appears in both Hamiltonicity and path-partition results.
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.29\textwidth}
+\centering
+\begin{tikzpicture}
+\coordinate (w) at (0,.85);
+\coordinate (a) at (-.74,0);
+\coordinate (b) at (0,0);
+\coordinate (v) at (.74,0);
+\draw[edge] (a)--(w)--(v) (w)--(b);
+\foreach \pt in {w,a,b,v} {\node[dot] at (\pt) {};}
+\end{tikzpicture}\par\smallskip
+The claw $K_{1,3}$
+\end{column}
+\begin{column}{.66\textwidth}
+Dunbar and Frick also showed that it suffices to prove the Path Partition Conjecture for $2$-connected graphs.
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Summary: Trails, Circuits, Paths, and Cycles}
-\large
+\normalsize
 \begin{itemize}\setlength{\itemsep}{.22cm}
-\item \textbf{Eulerian routes:} use every edge; degree parity gives a complete criterion.
-\item \textbf{Finding circuits:} Hierholzer\textquotesingle s algorithm joins circuits along shared vertices.
-\item \textbf{Hamiltonian routes:} visit every vertex; degree bounds, connectivity, and forbidden induced subgraphs give sufficient conditions.
-\item \textbf{Further questions:} intersecting longest paths, claw-free Hamiltonicity, and path partitions.
+\item In a connected graph, vertex-degree parity determines whether there is an Eulerian circuit or an open Eulerian trail.
+\item Hierholzer's algorithm builds an Eulerian circuit by joining smaller circuits at shared vertices.
+\item Degree bounds, connectivity versus independence number, and forbidden induced subgraphs each give sufficient conditions for Hamiltonicity.
+\item We saw questions about intersecting detour paths, Hamiltonicity of claw-free graphs, and path partitions.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Up next: Planarity}
-\large
-\begin{center}{\Huge Planarity}\end{center}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: Planarity\par}
 \end{frame}
 
 \end{document}

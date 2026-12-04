@@ -50,17 +50,20 @@
 \begin{document}
 \begin{frame}[plain]\begin{center}{\Huge\bfseries Multinomial Coefficients}\par\vspace{.25cm}{\Large Section 2.3}\par\vspace{.15cm}{\large Harris--Hirst--Mossinghoff, \emph{Combinatorics and Graph Theory}}\par\vspace{.1cm}\resizebox{!}{2.7cm}{\begin{tikzpicture}[x=.65cm]\foreach \i in {1,2,4,5,6,8,9}{\node at (\i,0){$\star$};}\draw[thick](3,-.35)--(3,.35);\draw[thick](7,-.35)--(7,.35);\node at (5,-.8){$2+3+2=7$};\end{tikzpicture}}\par\vspace{.25cm}Jeremy Quastel\end{center}\end{frame}
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Ordered Allocations}};\node[topic,below=.38cm of a]{\textbf{3. The Multinomial Theorem}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Multinomial Identities}};\node[topic,below=.38cm of a]{\textbf{4. Permuting Multisets}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
-\begin{frame}{More than two classes}
+\begin{frame}{Allocating Objects to Labeled Boxes}
 \large
-\Question{How many ways can $10$ distinct students be assigned to three labeled groups of sizes $4,3,3$?}
-\gap Choose the first group, then the second, then the third:
-\[\binom{10}4\binom63\binom33=\frac{10!}{4!3!3!}=4200.\]
+\Example{To put $n$ distinct objects in two labeled boxes of sizes $k$ and $n-k$, choose the $k$ objects for the first box. The remaining objects go in the second box.}
+There are $\binom nk$ allocations.
+\Question{How do we count allocations to three or more labeled boxes with prescribed sizes?}
 \end{frame}
 \begin{frame}{Multinomial coefficients}
-\large
-\Def{Definition}{If $n_1+\cdots+n_r=n$ with each $n_i\geq0$, define
-\[\binom n{n_1,n_2,\ldots,n_r}=\frac{n!}{n_1!n_2!\cdots n_r!}.\]}
-\gap This counts allocations of $n$ distinct objects to $r$ labeled boxes with specified occupancies $n_1,\ldots,n_r$.
+\normalsize
+\Def{Multinomial coefficient}{For nonnegative integers $n_1+\cdots+n_r=n$, the coefficient
+\[
+\binom n{n_1,\ldots,n_r}=\frac{n!}{n_1!\cdots n_r!}
+\]
+counts allocations of $n$ distinct objects to $r$ labeled boxes, with $n_i$ objects in box $i$.}
+\Example{Put $a,b,c,d$ in boxes $A,B,C$ of sizes $2,1,1$. One allocation is $A=\{a,d\}$, $B=\{c\}$, $C=\{b\}$. There are $\binom{4}{2,1,1}=12$ allocations.}
 \end{frame}
 \begin{frame}{Choosing the boxes successively}
 \large
@@ -88,11 +91,32 @@ for every permutation $\sigma$ of the box labels.
 \gap Relabeling the boxes is a bijection between the corresponding allocations.
 \end{frame}
 \begin{frame}{A multinomial recurrence}
-\large
-\Thm{Identity}{If $n_1+\cdots+n_r=n\geq1$, then
-\[\binom n{n_1,\ldots,n_r}
-=\sum_{i:n_i>0}\binom{n-1}{n_1,\ldots,n_i-1,\ldots,n_r}.\]}
-\Proof{Fix one object and distinguish the box containing it. Then allocate the other $n-1$ objects.}
+\normalsize
+\Thm{Addition identity}{For $n_1+\cdots+n_r=n\ge1$,
+\[
+\binom n{n_1,\ldots,n_r}
+=\sum_{i:n_i>0}\binom{n-1}{n_1,\ldots,n_i-1,\ldots,n_r}.
+\]}
+Fix one object and choose its box. A term with a negative entry counts zero allocations.
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.52\textwidth}
+\centering
+\begin{tikzpicture}[scale=.78,>=Stealth]
+\foreach \triple/\x/\y in {200/-1.4/.8,020/1.4/.8,002/0/2.2}
+ \node[black!60] at (\x,\y) {$\triple$};
+\foreach \triple/\x/\y in {110/0/.8,101/-.72/1.49,011/.72/1.49}
+ \node[draw=RamBlue,fill=white,rounded corners,inner sep=1.5pt] (p\triple) at (\x,\y) {$\triple$};
+\node[draw=RamRed,rounded corners] (target) at (3.1,1.65) {$111$};
+\foreach \triple in {110,101,011}
+ \draw[->,black!55] (p\triple) to[bend right=8] (target);
+\node[below] at (0,.48) {Slice $n=2$};
+\node[below] at (3.1,1.29) {$n=3$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.44\textwidth}
+In Pascal's pyramid, the three predecessors of $(1,1,1)$ have coefficient $2$, so $\binom3{1,1,1}=2+2+2=6$.
+\end{column}
+\end{columns}
 \end{frame}
 \begin{frame}{The multinomial theorem}
 \large
@@ -102,8 +126,13 @@ for every permutation $\sigma$ of the box labels.
 where the sum is over nonnegative integers $n_1,\ldots,n_r$.}
 \end{frame}
 \begin{frame}{Proof of the multinomial theorem}
-\large
-\Proof{In the product of $n$ factors $(x_1+\cdots+x_r)$, assign each factor to the term chosen from it.\gap To obtain $x_1^{n_1}\cdots x_r^{n_r}$, assign $n_i$ factors to $x_i$ for each $i$. The number of assignments is the multinomial coefficient.}
+\normalsize
+\Proof{For three terms, the result holds at $n=0$. Assume it at $n$ and multiply the expansion by $x+y+z$. For $i+j+k=n+1$, the coefficient of $x^iy^jz^k$ is
+\[
+\binom n{i-1,j,k}+\binom n{i,j-1,k}+\binom n{i,j,k-1}
+=\binom{n+1}{i,j,k}.
+\]
+The equality is the multinomial addition identity. A coefficient with a negative lower index contributes zero. The same induction works for $r$ terms, summing one contribution for each of the $r$ choices of the last factor.\hfill$\square$}
 \end{frame}
 \begin{frame}{An expansion}
 \large
@@ -128,10 +157,13 @@ where the sum is over nonnegative integers $n_1,\ldots,n_r$.}
 \Proof{Set every variable equal to $1$ in the multinomial theorem. Alternatively, count all assignments of $n$ distinct objects to $r$ labeled boxes by their occupancies.}
 \end{frame}
 \begin{frame}{Words with prescribed multiplicities}
-\large
-\Thm{Theorem}{The number of words containing $n_i$ copies of symbol $i$, for $i=1,\ldots,r$, is
-\[\frac{(n_1+\cdots+n_r)!}{n_1!\cdots n_r!}.\]}
-\gap Choose which positions receive each symbol. Equal symbols are indistinguishable.
+\normalsize
+\Def{Multiset}{A multiset records how many copies of each object occur. Reordering the objects gives the same multiset.}
+\Thm{Arrangements of a multiset}{If the multiplicities are $n_1,\ldots,n_r$, there are $\binom{n_1+\cdots+n_r}{n_1,\ldots,n_r}$ different orderings.}
+\Example{For two red and two blue poker chips, choose the two red positions. The $\binom42=6$ arrangements are
+\[
+RRBB,\ RBRB,\ RBBR,\ BRRB,\ BRBR,\ BBRR.
+\]}
 \end{frame}
 \begin{frame}{Rearranging MISSISSIPPI}
 \large
@@ -152,22 +184,25 @@ where the sum is over nonnegative integers $n_1,\ldots,n_r$.}
 \[\binom{a+b+c}{a,b,c}.\]
 \end{frame}
 \begin{frame}{Using only some of a multiset}
-\large
-\Question{How many three-letter words can be made from $\{a,a,a,b,b,c\}$ without exceeding the available multiplicities?}
-\gap A single multinomial coefficient does not apply: different words can use different numbers of each letter.
-\gap Split into cases according to the multiplicity pattern.
+\normalsize
+\Question{How many four-letter sequences can we build from \texttt{ALMAALABAMA}?}
+Available letters: six A's, one B, two L's, and two M's. Split the count by the pattern of repeated letters.
+\Example{In the pattern $wwxx$, choose two different letters from $\{A,L,M\}$. The chosen letters can be arranged in $\binom{4}{2,2}=6$ ways for each of the $\binom32=3$ pairs. This pattern contributes $18$.}
 \end{frame}
 \begin{frame}{Partial words: the cases}
-\large
 \normalsize
-\begin{center}\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{ccl}
-Pattern & Number & Explanation\\\hline
-Three equal & $1$ & Only $aaa$\\
-Two equal, one different & $4\cdot3=12$ & $aab,aac,bba,bbc$, each reordered\\
-All different & $3!=6$ & Rearrangements of $abc$
-\end{tabular}\end{center}
-\gap Total: $1+12+6=19$.
+\centering
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{crrr}
+\toprule
+Pattern & Multisets & Orders each & Total\\\midrule
+$wwww$ & $1$ & $1$ & $1$\\
+$wwwx$ & $3$ & $4$ & $12$\\
+$wwxx$ & $3$ & $6$ & $18$\\
+$wwxy$ & $9$ & $12$ & $108$\\
+$wxyz$ & $1$ & $24$ & $24$\\\bottomrule
+\end{tabular}\par\medskip
+Adding the five disjoint cases gives $163$ sequences.
 \end{frame}
 \begin{frame}{The general formula for partial words}
 \large
@@ -203,6 +238,9 @@ Expanding the block is a bijection back to the required words.}
 \item Partial words require a sum over the multiplicities actually used.
 \end{itemize}
 \end{frame}
-\begin{frame}{Next time: The Pigeonhole Principle}\begin{center}{\Huge The Pigeonhole Principle}\end{center}\end{frame}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: The Pigeonhole Principle\par}
+\end{frame}
 
 \end{document}

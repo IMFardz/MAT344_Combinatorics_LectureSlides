@@ -70,15 +70,29 @@
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Definitions}};\node[topic,below=.38cm of a]{\textbf{3. The Four Color Problem}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Bounds on Chromatic Number}};\node[topic,below=.38cm of a]{\textbf{4. Chromatic Polynomials}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
 \begin{frame}{A Scheduling Problem}
 \large
-\Question{Several exams must be scheduled. Two exams cannot share a time slot when a student is taking both. How few time slots are needed?}
-\gap Make a graph whose vertices are exams and whose edges represent conflicts.
-\gap A time slot will become a color.
+A state senate needs to schedule its committee meetings. Every senator must attend every meeting of their committees.
+\Question{What is the fewest number of meeting times needed?}
+Make one vertex for each committee and join committees that share a senator. Meetings given the same time correspond to vertices with the same color.
 \end{frame}
 \begin{frame}{Definition: Proper Vertex Coloring}
-\large
-\Def{Proper coloring}{An assignment of colors to vertices such that adjacent vertices receive different colors.}
-\Def{$k$-colorable}{A graph is $k$-colorable if it has a proper coloring using at most $k$ colors.}
-\Def{Chromatic number}{The least such $k$ is denoted $\chi(G)$.}
+\normalsize
+\Def{Proper $k$-coloring}{Assign each vertex one of $k$ available colors so that adjacent vertices get different colors. A graph is $k$-colorable if such an assignment exists.}
+\Def{Chromatic number}{The chromatic number $\chi(G)$ is the smallest $k$ for which $G$ is $k$-colorable.}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.38\textwidth}
+\centering
+\begin{tikzpicture}[scale=.77]
+\foreach \v/\ang in {a/90,b/18,c/-54,d/-126,e/162}
+  \coordinate (\v) at (\ang:1.12);
+\draw[edge] (a)--(b)--(c)--(d)--(e)--cycle;
+\foreach \v/\col in {a/RamRed,c/RamRed,b/RamBlue,d/RamBlue,e/MapGreen}
+ \node[lab,fill=\col!25] at (\v) {\v};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.58\textwidth}
+This coloring shows that $C_5$ is $3$-colorable. Can two colors suffice?
+\end{column}
+\end{columns}
 \end{frame}
 \begin{frame}{Examples: Complete Graphs and Paths}
 \large
@@ -224,10 +238,50 @@ Let $P_4$ have edges $ab,bc,cd$. Use the order $a,d,b,c$.
 \Example{Suppose $G$ has $12$ vertices, $\alpha(G)=4$, and $\Delta(G)=3$. Then\[3\le\chi(G)\le4.\]If $G$ is connected and is not $K_4$, Brooks' theorem improves the upper bound to $3$, unless it is an odd cycle. Here its order rules out that exception. Thus $\chi(G)=3$.}
 \end{frame}
 \begin{frame}{Map Coloring and Planar Graphs}
+\normalsize
+The Four Color Problem asks whether a map can always be colored with four colors so that countries with a common border have different colors.
+\begin{center}
+\begin{tikzpicture}[scale=.92,>=Stealth]
+\fill[RamRed!22] (0,0) rectangle (1.3,1);
+\fill[RamBlue!22] (1.3,0) rectangle (2.6,1);
+\fill[RamBlue!22] (0,1) rectangle (1.3,2);
+\fill[RamRed!22] (1.3,1) rectangle (2.6,2);
+\draw (0,0) rectangle (2.6,2) (0,1)--(2.6,1) (1.3,0)--(1.3,2);
+\foreach \p/\x/\y in {A/.65/1.5,B/1.95/1.5,C/1.95/.5,D/.65/.5}
+ \node at (\x,\y) {$\p$};
+\draw[->] (3.04,1)--node[above,font=\small]{Shared borders} (5.3,1);
+\begin{scope}[xshift=5.9cm]
+\node[lab,fill=RamBlue!22] (A) at (0,1.75) {$A$};
+\node[lab,fill=RamRed!22] (B) at (1.5,1.75) {$B$};
+\node[lab,fill=RamBlue!22] (C) at (1.5,.25) {$C$};
+\node[lab,fill=RamRed!22] (D) at (0,.25) {$D$};
+\draw[edge] (A)--(B)--(C)--(D)--cycle;
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Each country becomes a vertex. Only shared boundary segments give edges: $A$ and $C$ meet at just one point.
+\end{frame}
+\begin{frame}{The Four Color Theorem}
 \large
-Represent each country by a vertex. Join two vertices when the countries share a boundary segment.
-\gap Meeting only at a point does not require different colors.
-\gap In the usual setting of connected countries, map coloring becomes a planar vertex-coloring problem.
+\Thm{Theorem 1.46 (Four Color Theorem)}{Every simple planar graph is $4$-colorable.}
+\gap Appel and Haken announced a computer-assisted proof in 1976. The embedding of $K_4$ below shows that three colors cannot always suffice.
+\begin{center}\begin{tikzpicture}[scale=1]
+\coordinate (v1) at (-2.000,-1.300);
+\coordinate (v2) at (2.000,-1.300);
+\coordinate (v3) at (0.000,1.600);
+\coordinate (v4) at (0.000,-0.250);
+\draw[edge] (v1)--(v2);
+\draw[edge] (v1)--(v3);
+\draw[edge] (v1)--(v4);
+\draw[edge] (v2)--(v3);
+\draw[edge] (v2)--(v4);
+\draw[edge] (v3)--(v4);
+\node[lab,fill=RamRed!25] at (v1) {1};
+\node[lab,fill=RamBlue!25] at (v2) {2};
+\node[lab,fill=MapGreen!25] at (v3) {3};
+\node[lab,fill=MapGold!25] at (v4) {4};
+\end{tikzpicture}\end{center}
+$K_4$ shows that four colors are sometimes necessary.
 \end{frame}
 \begin{frame}{Theorem: Six Colors Suffice}
 \large
@@ -247,52 +301,52 @@ The same induction immediately works if $\deg(v)\le4$.
 \gap Edges within the component still have different endpoint colors; edges leaving it cannot cause a conflict in those two colors.
 \end{frame}
 \begin{frame}{Theorem: Five Colors Suffice}
-\large
-\Thm{Five Color Theorem}{Every simple planar graph is $5$-colorable.}
-\gap Induct on $n$. Delete a vertex $v$ of degree at most five and color the rest.
-\gap Only the case of five neighbors with five distinct colors needs work. List these neighbors in cyclic order as $v_1,\ldots,v_5$, with respective colors $1,\ldots,5$.
+\normalsize
+\Thm{Theorem 1.47 (Heawood's Five Color Theorem)}{Every simple planar graph is $5$-colorable.}
+\Proof{Induct on the number of vertices. For at most five vertices, give each a different color. Otherwise, delete a vertex $v$ of degree at most five and color $G-v$ by induction.
+
+\smallskip
+If a color is absent among the neighbors of $v$, use that color on $v$. In the remaining case, name the five neighbors $w_1,\ldots,w_5$ in clockwise order and call their respective colors $1,\ldots,5$.}
 \end{frame}
 \begin{frame}{Proof: The First Color Swap}
-\large
-\Proof{Consider colors $1$ and $3$. If $v_1$ and $v_3$ lie in different two-color components, swap colors $1$ and $3$ in the component containing $v_1$.\gap No neighbor of $v$ now has color $1$. Give that color to $v$.\gap Otherwise, there is a path of colors $1,3$ joining $v_1$ to $v_3$. We consider the second pair of colors.}
+\normalsize
+\Proof{Consider the component $H$ of $w_1$ in the subgraph of $G-v$ induced by colors $1$ and $3$.
+
+\medskip
+\textbf{Case 1.} If $w_3$ is outside $H$, swap colors $1$ and $3$ throughout $H$. The result is proper: any neighboring vertex of either color would already be in $H$. Now color $1$ is unused among the neighbors of $v$, so we can give $v$ color $1$.}
+
+\medskip
+If $w_3$ belongs to $H$, take a $1,3$ path $P$ from $w_1$ to $w_3$.
 \end{frame}
 \begin{frame}{Proof Continued: The Planar Separation}
-\large
-\begin{center}\begin{tikzpicture}[scale=1]\node[lab](v)at(0,0){$v$};\foreach \i/\a/\c in {1/90/RamRed,2/18/RamBlue,3/-54/MapGreen,4/-126/MapGold,5/162/DarkGray}{\node[lab,fill=\c!20](n\i)at(\a:1.8){$v_\i$};\draw[edge](v)--(n\i);}\draw[RamRed,line width=1.6pt](n1)to[bend left=75](n3);\draw[RamBlue,dashed,line width=1.6pt](n2)to[bend left=65](n4);\end{tikzpicture}\end{center}
-A simple $1$--$3$ path, together with $vv_1$ and $vv_3$, forms a closed curve.
-\gap The cyclic order puts $v_2$ and $v_4$ on opposite sides of it.
+\normalsize
+\Proof{\textbf{Case 2.} The path $P$, together with $vw_1$ and $vw_3$, gives a simple closed curve. The clockwise order puts $w_2$ and $w_4$ on opposite sides of it.}
+\centering
+\begin{tikzpicture}[scale=.83]
+\foreach \i/\ang in {1/90,2/18,3/-54,4/-126,5/162}
+ \coordinate (w\i) at (\ang:1.55);
+\coordinate (v) at (0,0);
+\fill[RamRed!11] (v)--(w1)--(1.63,1.36)--(2.15,.31)--(w3)--cycle;
+\draw[edge] (w2)--(v)--(w4) (v)--(w5);
+\draw[selected] (v)--(w1)--(1.63,1.36)--node[above right] {$P$} (2.15,.31)--(w3)--(v);
+\node[lab] at (v) {$v$};
+\foreach \i/\color in {1/RamRed,2/RamBlue,3/MapGreen,4/MapGold,5/DarkGray}
+ \node[lab,fill=\color!23] at (w\i) {$w_\i$};
+\end{tikzpicture}
 \end{frame}
 \begin{frame}{Proof Continued: The Second Color Swap}
-\large
-\Proof{A path of colors $2,4$ from $v_2$ to $v_4$ would have to cross the closed curve. It cannot share a vertex with its $1,3$ path, and it cannot pass through the deleted vertex $v$. Planarity therefore forbids such a path.\gap Swap colors $2$ and $4$ in the component containing $v_2$. Color $2$ becomes available for $v$. The induction is complete.\hfill$\square$}
-\end{frame}
-\begin{frame}{The Four Color Theorem}
-\large
-\Thm{Four Color Theorem}{Every simple planar graph is $4$-colorable.}
-\gap This is considerably harder than the Five Color Theorem; we will use it as a theorem without proving it.
-\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (v1) at (-2.000,-1.300);
-\coordinate (v2) at (2.000,-1.300);
-\coordinate (v3) at (0.000,1.600);
-\coordinate (v4) at (0.000,-0.250);
-\draw[edge] (v1)--(v2);
-\draw[edge] (v1)--(v3);
-\draw[edge] (v1)--(v4);
-\draw[edge] (v2)--(v3);
-\draw[edge] (v2)--(v4);
-\draw[edge] (v3)--(v4);
-\node[lab,fill=RamRed!25] at (v1) {1};
-\node[lab,fill=RamBlue!25] at (v2) {2};
-\node[lab,fill=MapGreen!25] at (v3) {3};
-\node[lab,fill=MapGold!25] at (v4) {4};
-\end{tikzpicture}\end{center}
-$K_4$ shows that four colors are sometimes necessary.
+\normalsize
+\Proof{A $2,4$ path from $w_2$ to $w_4$ would have to cross the curve. It cannot meet $P$ at a vertex, since $P$ uses only colors $1$ and $3$. It also cannot use $v$, which was deleted.
+
+\medskip
+Thus $w_4$ is outside the $2,4$ component of $w_2$. Interchange colors $2$ and $4$ in that component. This frees color $2$ for $v$ and completes the induction.\hfill$\square$}
+\medskip
+\Question{Where would this argument break with only four colors?}
 \end{frame}
 \begin{frame}{Definition: Chromatic Polynomial}
-\large
-\Def{Chromatic polynomial}{For a positive integer $k$, let $P_G(k)$ be the number of proper colorings of $G$ using the labeled colors $1,\ldots,k$.}
-\gap All $k$ colors need not be used.
-\gap We will see that this counting function is a polynomial in $k$.
+\normalsize
+\Def{Chromatic polynomial}{For a positive integer $k$, $P_G(k)$ counts proper colorings whose colors come from the labeled set $\{1,\ldots,k\}$. A coloring may leave some available colors unused.}
+\Example{For an edge $uv$, choose any of the $k$ colors for $u$ and any of the $k-1$ other colors for $v$. Thus $P_{K_2}(k)=k(k-1)$.}
 \end{frame}
 \begin{frame}{First Chromatic Polynomials}
 \large
@@ -309,15 +363,47 @@ $K_4$ shows that four colors are sometimes necessary.
 \Proof{Root the tree and order parents before children. The root has $k$ choices. Each other vertex need only avoid its parent's color, leaving $k-1$ choices. Unique root paths ensure that there are no other earlier neighbors.\hfill$\square$}
 \end{frame}
 \begin{frame}{Deletion and Contraction}
-\large
-\Def{Deletion $G-e$}{Remove an edge $e=uv$.}
-\Def{Contraction $G/e$}{Identify $u$ and $v$ into a single vertex. Remove duplicate edges if they arise.}
-\gap A coloring of $G-e$ either gives $u,v$ different colors or gives them the same color.
+\normalsize
+\Def{Deletion and contraction}{For $e=uv$, $G-e$ drops that edge. The graph $G/e$ merges $u,v$ into one vertex, drops $e$, and combines any duplicate edges.}
+\begin{center}
+\begin{tikzpicture}[scale=.82]
+\begin{scope}
+\coordinate (a) at (0,1.43);
+\coordinate (u) at (-.83,0);
+\coordinate (v) at (.83,0);
+\draw[edge] (u)--(a)--(v);
+\draw[selected] (u)--node[above] {$e$} (v);
+\foreach \pt/\pos in {a/above,u/below left,v/below right}
+ \node[dot,label=\pos:$\pt$] at (\pt) {};
+\node at (0,-.77) {$G=K_3$};
+\end{scope}
+\begin{scope}[xshift=4.4cm]
+\coordinate (a) at (0,1.43);
+\coordinate (u) at (-.83,0);
+\coordinate (v) at (.83,0);
+\draw[edge] (u)--(a)--(v);
+\foreach \pt/\pos in {a/above,u/below left,v/below right}
+ \node[dot,label=\pos:$\pt$] at (\pt) {};
+\node at (0,-.77) {$G-e=P_3$};
+\end{scope}
+\begin{scope}[xshift=8.8cm]
+\draw[edge] (0,1.43)--(0,0);
+\node[dot,label=above:$a$] at (0,1.43) {};
+\node[dot,label=below:$uv$] at (0,0) {};
+\node at (0,-.77) {$G/e=K_2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
 \end{frame}
 \begin{frame}{Theorem: Deletion--Contraction}
-\large
-\Thm{Deletion--contraction}{For any edge $e$ of a simple graph,\[P_G(k)=P_{G-e}(k)-P_{G/e}(k).\]}
-\Proof{Colorings of $G-e$ with different colors at the endpoints of $e$ are exactly the colorings of $G$. Those with equal endpoint colors correspond bijectively to colorings of $G/e$. These two classes partition the colorings of $G-e$.\hfill$\square$}
+\normalsize
+\Thm{Theorem 1.48 (Deletion--contraction)}{If $e=uv$, then $P_G(k)=P_{G-e}(k)-P_{G/e}(k)$.}
+\Proof{Split proper colorings of $G-e$ according to the colors at $u$ and $v$:
+\begin{itemize}
+\item Different colors: the coloring remains proper when $e$ is restored.
+\item Same color: the shared color gives a proper coloring of the merged vertex in $G/e$, and this correspondence is reversible.
+\end{itemize}
+Thus $P_{G-e}(k)=P_G(k)+P_{G/e}(k)$.}
 \end{frame}
 \begin{frame}{Example: A Triangle}
 \large
@@ -367,6 +453,9 @@ For a simple graph of order $n$ and size $m$,
 \item Chromatic polynomials count labeled proper colorings; deletion--contraction computes them.
 \end{itemize}
 \end{frame}
-\begin{frame}{Up next: Matchings}\begin{center}{\Huge Matchings}\end{center}\end{frame}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: Matchings\par}
+\end{frame}
 
 \end{document}

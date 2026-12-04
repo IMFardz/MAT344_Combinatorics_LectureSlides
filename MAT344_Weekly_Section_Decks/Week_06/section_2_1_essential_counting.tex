@@ -59,9 +59,16 @@
 \begin{itemize}\item Does order matter?\item Can an object be used more than once?\item Are the objects distinguishable?\end{itemize}
 \end{frame}
 \begin{frame}{The sum rule}
-\large
-\Thm{Sum rule}{If a set of outcomes is partitioned into disjoint classes of sizes $a_1,\ldots,a_r$, then its size is $a_1+\cdots+a_r$.}
-\Example{A committee chooses either one of $8$ first-year students or one of $6$ second-year students. There are $8+6=14$ choices.}
+\normalsize
+\Thm{Sum rule}{To count outcomes split into disjoint cases, add the number of outcomes in each case.}
+\Example{A two-digit jersey number is divisible by $3$, starts with an odd digit and ends with a smaller digit. How many numbers fit?}
+\begin{center}
+\begin{tabular}{c|ccccc}
+First digit & $1$ & $3$ & $5$ & $7$ & $9$\\\hline
+Numbers & none & $30$ & $51,54$ & $72,75$ & $90,93,96$
+\end{tabular}
+\end{center}
+The disjoint cases give $0+1+2+2+3=8$ numbers.
 \end{frame}
 \begin{frame}{Why disjointness matters}
 \large
@@ -70,11 +77,10 @@
 \gap The sum rule applies directly only when the classes are disjoint. We will later correct overlaps using inclusion and exclusion.
 \end{frame}
 \begin{frame}{The product rule}
-\large
-\Thm{Product rule}{Suppose a procedure has $r$ successive stages, with $a_i$ choices at stage $i$ for every possible set of earlier choices. Then there are
-\[a_1a_2\cdots a_r\]
-complete outcomes.}
-\gap The actual choices may depend on earlier stages; their number must be the stated $a_i$.
+\normalsize
+\Thm{Product rule}{Suppose that at stage $i$ there are $a_i$ choices for every possible sequence of earlier choices. Then the number of complete sequences is $a_1a_2\cdots a_r$.}
+\Example{To form an $m$-letter acronym with repetition allowed, choose one of $26$ letters at each position. This gives $26^m$ acronyms.}
+The available choices may depend on earlier stages as long as their number at each stage is fixed.
 \end{frame}
 \begin{frame}{A product-rule example}
 \large
@@ -90,10 +96,13 @@ complete outcomes.}
 permutations. We use $0!=1$.}
 \end{frame}
 \begin{frame}{Ordered selections without repetition}
-\large
-\Def{Falling factorial}{For $0\leq k\leq n$,
-\[\fall{n}{k}=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}.\]}
-\gap This counts ordered selections of $k$ distinct objects from $n$ objects. In particular, $\fall{n}{0}=1$.
+\normalsize
+\Def{Falling factorial}{For integers $0\le k\le n$, the number of ordered selections of $k$ distinct objects from $n$ is
+\[
+n^{\underline{k}}=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}.
+\]
+The empty selection gives $n^{\underline{0}}=1$.}
+\Example{Choose a chair and then a secretary from five people. There are $5^{\underline2}=5\cdot4=20$ choices.}
 \end{frame}
 \begin{frame}{Ordered selections with repetition}
 \large
@@ -108,10 +117,12 @@ permutations. We use $0!=1$.}
 \[\binom nk=\frac{n!}{k!(n-k)!}.\]}
 \end{frame}
 \begin{frame}{Why divide by $k!$?}
-\large
-\Proof{There are $\fall nk$ ordered selections of $k$ distinct objects. Each $k$-element subset appears once for every ordering of its elements, hence exactly $k!$ times. Therefore
-\[\binom nk=\frac{\fall nk}{k!}.\]}
-\gap Division works because every desired outcome has the same number of ordered representations.
+\normalsize
+\Proof{There are $n^{\underline{k}}$ ordered selections of $k$ distinct objects. Each $k$-element subset gives the same $k!$ orderings, so
+\[
+\binom nk=\frac{n^{\underline{k}}}{k!}=\frac{n!}{k!(n-k)!}.
+\]}
+\Example{A two-person committee from five people is counted twice among the $20$ ordered selections. There are $20/2!=10$ committees.}
 \end{frame}
 \begin{frame}{Committees and officers}
 \large
@@ -142,14 +153,19 @@ permutations. We use $0!=1$.}
 \gap We will derive $\binom{n+k-1}{k}$ using stars and bars and generating functions.
 \end{frame}
 \begin{frame}{Four basic models}
-\large
-\begin{center}\renewcommand{\arraystretch}{1.65}
+\normalsize
+Choose two letters from $A,B,C$. Decide first whether order matters and whether a letter can be reused.
+\begin{center}
+\renewcommand{\arraystretch}{1.42}
 \begin{tabular}{lcc}
-& No repetition & Repetition allowed\\\hline
-Ordered & $\dfrac{n!}{(n-k)!}$ & $n^k$\\
-Unordered & $\binom nk$ & $\binom{n+k-1}{k}$
-\end{tabular}\end{center}
-\gap Here the $n$ available objects or types are distinguishable.
+\toprule
+ & No repetition & Repetition allowed\\\midrule
+Ordered & $AB$ and $BA$ differ & $AA$ is also allowed\\
+ & $3^{\underline{2}}=6$ & $3^2=9$\\\midrule
+Unordered & $\{A,B\}$ is one subset & $\{A,A\}$ is a multiset\\
+ & $\binom32=3$ & $\binom{3+2-1}{2}=6$\\\bottomrule
+\end{tabular}
+\end{center}
 \end{frame}
 \begin{frame}{Circular arrangements}
 \large
@@ -158,15 +174,27 @@ Unordered & $\binom nk$ & $\binom{n+k-1}{k}$
 \gap Changing the equivalence rule changes the counting problem.
 \end{frame}
 \begin{frame}{Lattice paths}
-\large
-\begin{center}\begin{tikzpicture}[scale=.65]\draw[step=1,black!20](0,0)grid(5,3);\draw[selected,->](0,0)--(1,0)--(1,1)--(3,1)--(3,2)--(5,2)--(5,3);\node[below left]at(0,0){$(0,0)$};\node[above right]at(5,3){$(5,3)$};\end{tikzpicture}\end{center}
-\Question{How many paths from $(0,0)$ to $(5,3)$ use only right and up steps?}
+\normalsize
+\Question{How many shortest grid paths go five blocks east and three blocks south?}
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=-.62cm]
+\draw[step=1,black!20] (0,0) grid (5,3);
+\draw[selected,->] (0,0)--(1,0)--(1,1)--(3,1)--(3,2)--(5,2)--(5,3);
+\node[left] at (0,0) {Start};
+\node[right] at (5,3) {Finish};
+\end{tikzpicture}
+\[
+\underbrace{E\ S\ E\ E\ S\ E\ E\ S}_{\text{steps of the drawn path}}
+\]
+\end{center}
 \end{frame}
 \begin{frame}{Encoding a path}
-\large
-\Proof{Every path has $5$ right steps and $3$ up steps. Choose the $3$ positions occupied by up steps among the $8$ steps:
-\[\binom83=56.\]}
-\gap In general, the number of such paths to $(a,b)$ is $\binom{a+b}{a}$.
+\normalsize
+\Proof{Each word with five $E$'s and three $S$'s gives exactly one path. Choose the positions of the three $S$'s in the eight-step word:
+\[
+\binom83=56.
+\]
+For $a$ east and $b$ south steps, the count is $\binom{a+b}{b}$.}
 \end{frame}
 \begin{frame}{Counting by complements}
 \large
@@ -194,6 +222,18 @@ Unordered & $\binom nk$ & $\binom{n+k-1}{k}$
 \[13\binom43\cdot12\binom42=3744.\]
 \gap The two ranks have different roles, so they are chosen in order.
 \end{frame}
+\begin{frame}{Exactly Three of a Kind}
+\normalsize
+Choose a rank, three of its suits, and two cards of other ranks:
+\[
+13\binom43\binom{48}{2}=58{,}656.
+\]
+This count includes the $3{,}744$ full houses, where the two remaining cards share a rank. Subtract them to find
+\[
+58{,}656-3{,}744=54{,}912
+\]
+hands with exactly three of a kind.
+\end{frame}
 \begin{frame}{Exactly one pair}
 \large
 \normalsize
@@ -210,16 +250,18 @@ ways.}
 \gap This includes straight flushes. Under the usual poker classification, exclude the $10$ consecutive rank patterns in each of $4$ suits:
 \[5148-40=5108.\]
 \end{frame}
-\begin{frame}{Practice}
-\large
-\Question{How many $5$-element subsets of $\{1,\ldots,12\}$ contain exactly two elements of $\{1,2,3,4\}$?}
-\gap Identify two independent choices before calculating.
+\begin{frame}{Practice: Playoff Fields and Rankings}
+\normalsize
+\Question{Suppose a basketball league has two conferences of fifteen teams each. How many playoff fields contain exactly eight teams from each conference?}
+\Question{In a separate division of fourteen teams, how many ordered possibilities are there for first, second, and third place?}
 \end{frame}
-\begin{frame}{Practice: solution}
-\large
-\Proof{Choose $2$ of the first $4$ elements and $3$ of the remaining $8$:
-\[\binom42\binom83=6\cdot56=336.\]
-The two choices determine the subset uniquely.}
+\begin{frame}{Playoff Fields and Rankings: Solution}
+\normalsize
+\Def{Playoff fields}{Choose an eight-team subset from each conference. The product rule gives
+\[
+\binom{15}{8}\binom{15}{8}.
+\]}
+\Def{Rankings}{First, second, and third are distinct positions. The number of rankings is $14^{\underline3}=14\cdot13\cdot12=2{,}184$.}
 \end{frame}
 \begin{frame}{Summary}
 \large
@@ -230,6 +272,9 @@ The two choices determine the subset uniquely.}
 \item Encode objects as words, subsets, or paths whenever possible.
 \end{itemize}
 \end{frame}
-\begin{frame}{Up next: Binomial Coefficients}\begin{center}{\Huge Binomial Coefficients}\end{center}\end{frame}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: Binomial Coefficients\par}
+\end{frame}
 
 \end{document}

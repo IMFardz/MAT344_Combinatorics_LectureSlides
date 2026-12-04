@@ -69,29 +69,34 @@
 \node[lab] at (v2) {2};
 \end{tikzpicture}}\par\vspace{.25cm}Jeremy Quastel\end{center}\end{frame}
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. The Basic Principle}};\node[topic,below=.38cm of a]{\textbf{3. Number-Theoretic Examples}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Choosing the Boxes}};\node[topic,below=.38cm of a]{\textbf{4. Monotone Subsequences}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
-\begin{frame}{An existence principle}
+\begin{frame}{A Shared Birthday}
 \large
-\Question{If $13$ people are in a room, must two have birthdays in the same month?}
-\gap There are $13$ people but only $12$ months. At least one month receives two people.
-\gap We can force a coincidence without knowing which month it occurs in.
+\Question{In a class of $400$ first-year calculus students, must two share a birthday?}
+Use the $366$ possible calendar dates, including February 29. Which objects go in these boxes?
 \end{frame}
 \begin{frame}{The pigeonhole principle}
-\large
-\Thm{Pigeonhole principle}{If more than $n$ objects are placed in $n$ boxes, then some box contains at least two objects.}
-\Proof{If every box contained at most one object, the total number of objects would be at most $n$, a contradiction.}
+\normalsize
+\Thm{Theorem 2.1 (Pigeonhole principle)}{If more than $n$ objects are placed in $n$ boxes, then some box contains at least two objects.}
+\Example{Assign each of the $400$ calculus students to their birthday. Since $400>366$, some date is shared.}
+\Proof{If every box contains at most one object, then there can be at most $n$ objects.}
 \end{frame}
 \begin{frame}{The generalized principle}
-\large
-\Thm{Generalized pigeonhole principle}{If $N$ objects are placed in $k\geq1$ boxes, some box contains at least
-\[\left\lceil\frac Nk\right\rceil\]
-objects.}
-\gap Equivalently, $k(r-1)+1$ objects force a box with at least $r$ objects.
+\normalsize
+\Thm{Theorem 2.2 (Generalized pigeonhole principle)}{If $N$ objects go into $k\ge1$ boxes, some box contains at least $\lceil N/k\rceil$ objects.}
+\Example{Among $25$ students, at least $\lceil25/12\rceil=3$ have birthdays in the same month. Two per month would account for only $24$ students.}
+In general, $k(r-1)+1$ objects force at least $r$ in one box.
 \end{frame}
 \begin{frame}{Proof of the generalized principle}
 \large
 \Proof{Suppose every box has at most $\lceil N/k\rceil-1$ objects. Since $\lceil N/k\rceil-1<N/k$, the total is less than
 \[k\cdot\frac Nk=N,\]
 a contradiction.}
+\end{frame}
+\begin{frame}{An Average Occupancy Principle}
+\normalsize
+\Thm{Theorem 2.3}{For real numbers $a_1,\ldots,a_n$ with mean $\mu$, some $a_i\le\mu$ and some $a_j\ge\mu$.}
+\Proof{If every $a_i>\mu$, their sum is greater than $n\mu$. Similarly, if every $a_i<\mu$, it is less than $n\mu$.}
+\Example{With $14$ objects in $4$ boxes, the average occupancy is $3.5$. Because occupancies are integers, some box has at least $4$ objects.}
 \end{frame}
 \begin{frame}{Choosing the boxes}
 \large
@@ -162,16 +167,35 @@ a set of $n$ possibilities. Two chosen numbers have the same odd part, say $2^r 
 \[\sqrt{(1/2)^2+(1/2)^2}=\frac1{\sqrt2}.\]}
 \end{frame}
 \begin{frame}{Approximation by rational numbers}
-\large
-\Thm{Theorem}{For every real number $\alpha$ and positive integer $N$, there exist integers $p,q$ with $1\leq q\leq N$ such that
-\[\left|\alpha-\frac pq\right|<\frac1{qN}.\]}
-\gap The boxes will be short intervals for fractional parts.
+\normalsize
+For real $x$, the fractional part $\{x\}=x-\lfloor x\rfloor$ lies in $[0,1)$. For instance, $\{\pi\}=\pi-3$.
+\Thm{Theorem 2.5 (Dirichlet's approximation theorem)}{For irrational $\alpha$ and a positive integer $Q$, there are integers $p,q$ with $1\le q\le Q$ and
+\[
+\left|\alpha-\frac pq\right|<\frac{1}{q(Q+1)}.
+\]}
 \end{frame}
 \begin{frame}{Rational approximation: proof}
-\large
-\Proof{Place the $N+1$ fractional parts of $0,\alpha,2\alpha,\ldots,N\alpha$ into the $N$ half-open intervals
-\[[j/N,(j+1)/N),\quad j=0,\ldots,N-1.\]
-Two fractional parts differ by less than $1/N$. Subtract their corresponding multiples of $\alpha$: for some $1\leq q\leq N$ and integer $p$, we get $|q\alpha-p|<1/N$. Divide by $q$.}
+\normalsize
+\Proof{Divide $[0,1]$ into $Q+1$ intervals of length $1/(Q+1)$, half-open except for the closed last interval. Place $0,\{\alpha\},\ldots,\{Q\alpha\},1$ in these boxes. Two of the $Q+2$ points share a box.}
+\centering
+\begin{tikzpicture}[x=1.7cm,y=.62cm]
+\draw[edge] (0,0)--(4,0);
+\foreach \i/\t in {0/0,1/{1/4},2/{1/2},3/{3/4},4/1}
+ {\draw (\i,-.14)--(\i,.14); \node[below] at (\i,-.14) {$\t$};}
+\foreach \x/\i in {.72/1,1.44/2,2.16/3}
+ \node[dot,fill=RamRed,label=above:{$\{\i\alpha\}$}] at (\x,0) {};
+\node[right,font=\small] at (4.23,0) {$Q=3,\ \alpha=\sqrt{2}/8$};
+\end{tikzpicture}
+\end{frame}
+\begin{frame}{Rational Approximation: Subtract the Two Points}
+\normalsize
+\Proof{Write the two points as $r_1\alpha-s_1$ and $r_2\alpha-s_2$, with integer $r_i$ in $[0,Q]$. The two points with coefficient $r=0$ are $0$ and $1$, which are in different boxes.
+
+\medskip
+Their distance is strictly less than $1/(Q+1)$. Even in the closed last box, a fractional part $\{r\alpha\}$ with $r>0$ is irrational and cannot lie at an endpoint.
+
+\medskip
+Order them so that $r_1<r_2$. Put $q=r_2-r_1$ and $p=s_2-s_1$. Then $1\le q\le Q$ and $|q\alpha-p|<1/(Q+1)$. Divide by $q$.\hfill$\square$}
 \end{frame}
 \begin{frame}{Monotone subsequences}
 \large
@@ -179,31 +203,50 @@ Two fractional parts differ by less than $1/N$. Subtract their corresponding mul
 \Example{In $3,1,4,2,5$, the terms $1,2,5$ form an increasing subsequence, and $3,2$ form a decreasing subsequence.}
 \end{frame}
 \begin{frame}{The Erd\H{o}s--Szekeres theorem}
-\large
-\Thm{Theorem}{Every sequence of $(r-1)(s-1)+1$ distinct real numbers has an increasing subsequence of length $r$ or a decreasing subsequence of length $s$.}
-\gap In particular, $n^2+1$ distinct numbers force a monotone subsequence of length $n+1$.
+\normalsize
+\Thm{Theorem 2.4 (Erd\H{o}s--Szekeres)}{Let $m,n$ be positive integers. A sequence of more than $mn$ real numbers has a nondecreasing subsequence of length $m+1$ or a strictly decreasing subsequence of length $n+1$.}
+\Example{In $3,5,8,10,6,1,9,2,7,4$, a longest nondecreasing subsequence starting at $5$ is $5,8,10$. A longest strictly decreasing subsequence starting there is $5,1$.}
 \end{frame}
 \begin{frame}{Labeling each position}
-\large
-\Proof{At position $i$, let $I_i$ be the length of a longest increasing subsequence ending there, and let $D_i$ be the corresponding decreasing length.\gap If the required subsequences do not exist, each label $(I_i,D_i)$ lies in
-\[\{1,\ldots,r-1\}\times\{1,\ldots,s-1\}.\]
-There are only $(r-1)(s-1)$ possible labels.}
+\normalsize
+\Proof{Suppose neither kind of subsequence exists. At each term $r_i$, record the lengths $a_i,d_i$ of the longest nondecreasing and strictly decreasing subsequences \emph{starting} there.
+
+\medskip
+The label $(a_i,d_i)$ belongs to
+\[
+\{1,\ldots,m\}\times\{1,\ldots,n\}.
+\]
+There are more than $mn$ terms but only $mn$ labels. Thus there exist $j<k$ with $(a_j,d_j)=(a_k,d_k)$.}
 \end{frame}
 \begin{frame}{Why the labels are distinct}
-\large
-\Proof{For $i<j$, the terms are distinct. If $a_i<a_j$, append $a_j$ to a longest increasing subsequence ending at $i$, giving $I_j>I_i$. If $a_i>a_j$, similarly $D_j>D_i$.\gap Thus no two positions have the same pair of labels. More positions than labels gives a contradiction.}
+\normalsize
+\Proof{Compare $r_j$ and $r_k$ for the matching pair of labels.
+
+\medskip
+If $r_j\le r_k$, prepend $r_j$ to a longest nondecreasing subsequence beginning at $r_k$. Then $a_j\ge a_k+1$.
+
+\medskip
+If $r_j>r_k$, prepend $r_j$ to a longest strictly decreasing subsequence beginning at $r_k$. Then $d_j\ge d_k+1$.
+
+\medskip
+Both cases contradict equality of the labels.\hfill$\square$}
 \end{frame}
 \begin{frame}{A sharp example}
-\large
-\Example{For $r=s=4$, consider
-\[3,2,1,\quad6,5,4,\quad9,8,7.\]}
-\gap An increasing subsequence uses at most one term from each block, so has length at most $3$.
-\gap A decreasing subsequence lies in one block, so also has length at most $3$.
+\normalsize
+\Question{Can these nine distinct terms contain an increasing or decreasing subsequence of length four?}
+\[
+\underbrace{\textcolor{RamBlue}{3,2,1}}_{\text{first block}}\qquad
+\underbrace{\textcolor{RamRed}{6,5,4}}_{\text{second block}}\qquad
+\underbrace{\textcolor{MapGreen}{9,8,7}}_{\text{third block}}.
+\]
+An increasing subsequence takes at most one term per block. A decreasing subsequence stays in a single block. Thus the theorem needs $3^2+1=10$ terms to force length four.
 \end{frame}
 \begin{frame}{The general sharp construction}
 \large
-Use $r-1$ decreasing blocks, each of length $s-1$, and make every number in a later block larger than every number in an earlier block.
-\gap There are $(r-1)(s-1)$ terms, but no increasing subsequence of length $r$ and no decreasing subsequence of length $s$.
+Use $m$ decreasing blocks of length $n$. Make every term in each block larger than all the terms in the preceding blocks.
+
+\medskip
+The $mn$ distinct terms have no increasing subsequence of length $m+1$ and no decreasing subsequence of length $n+1$. Thus the $mn+1$ threshold cannot be lowered.
 \end{frame}
 \begin{frame}{Practice}
 \large
@@ -225,6 +268,9 @@ Ten chosen integers force two in one box. Those two sum to $19$.}
 \item A pair of subsequence lengths proves the monotone subsequence theorem.
 \end{itemize}
 \end{frame}
-\begin{frame}{Up next: Inclusion and Exclusion}\begin{center}{\Huge Inclusion and Exclusion}\end{center}\end{frame}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: Inclusion and Exclusion\par}
+\end{frame}
 
 \end{document}

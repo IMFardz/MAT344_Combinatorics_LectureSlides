@@ -65,6 +65,25 @@
 \node[lab] at (v4) {4};
 \end{tikzpicture}}\par\vspace{.25cm}Jeremy Quastel\end{center}\end{frame}
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Definitions and Examples}};\node[topic,below=.38cm of a]{\textbf{3. Regular Polyhedra}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Euler\textquotesingle s Formula}};\node[topic,below=.38cm of a]{\textbf{4. Kuratowski\textquotesingle s Theorem}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
+\begin{frame}{Nine Routes in Verona}
+\normalsize
+In the textbook's story, three feuding families in Verona want separate routes from each of their homes to each of three popular places in town.
+\begin{center}
+\begin{tikzpicture}[x=2.85cm,y=.75cm]
+\foreach \i/\name in {1/Capulet,2/Montague,3/Hatfield}
+  \coordinate (h\i) at (\i,1);
+\foreach \i/\name in {1/Square,2/Amphitheater,3/Tavern}
+  \coordinate (d\i) at (\i,-1);
+\foreach \i in {1,2,3} \foreach \j in {1,2,3}
+  \draw[edge] (h\i)--(d\j);
+\foreach \i/\name in {1/Capulet,2/Montague,3/Hatfield}
+  \node[dot,label=above:\name] at (h\i) {};
+\foreach \i/\name in {1/Square,2/Amphitheater,3/Tavern}
+  \node[dot,label=below:\name] at (d\i) {};
+\end{tikzpicture}
+\end{center}
+Can the nine routes be redrawn so that they meet only at their destinations or at the homes where they start?
+\end{frame}
 \begin{frame}{Can We Draw This Graph Without Crossings?}
 \large
 \Question{The drawing below has crossing edges. Does the graph have to be drawn this way?}
@@ -107,10 +126,25 @@ The graph is still $K_4$: every pair of vertices is adjacent.
 \gap We have changed the drawing, not the graph.
 \end{frame}
 \begin{frame}{Definition: Planar Graph and Plane Graph}
-\large
-\Def{Planar graph}{A graph is \textbf{planar} if it has a drawing in the plane in which edges meet only at common endpoints.}
-\Def{Plane graph}{A particular crossing-free drawing is a \textbf{plane embedding} of the graph.}
-\gap A crossing in one drawing does not establish nonplanarity.
+\normalsize
+\Def{Planar graph}{A graph is planar if it can be drawn in the plane with edges meeting only at their common endpoints.}
+\Def{Planar embedding}{A crossing-free drawing of a graph is a planar embedding of it. The graph together with this chosen drawing is a plane graph.}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=.71]
+\coordinate (a) at (-1.15,-.66);
+\coordinate (b) at (1.15,-.66);
+\coordinate (c) at (0,1.15);
+\coordinate (d) at (0,-.03);
+\draw[edge] (a)--(b)--(c)--cycle (d)--(a) (d)--(b) (d)--(c);
+\foreach \v in {a,b,c,d} {\node[dot] at (\v) {};}
+\end{tikzpicture}
+\end{column}
+\begin{column}{.59\textwidth}
+$K_4$ is a planar graph. The figure shows one planar embedding of it.
+\end{column}
+\end{columns}
 \end{frame}
 \begin{frame}{Example: A Plane Drawing of the Cube}
 \large
@@ -195,17 +229,45 @@ There are $8$ vertices, $12$ edges, and $6$ regions, including the outside.
 \end{frame}
 \begin{frame}{Theorem: Euler's Formula}
 \large
-\Thm{Euler's Formula}{For a connected plane graph with $n$ vertices, $m$ edges, and $f$ regions,\[n-m+f=2.\]}
-\gap The number of regions is therefore determined by the abstract graph once a plane embedding exists.
+\Thm{Theorem 1.31 (Euler's formula)}{A connected planar graph with $n$ vertices, $q$ edges, and $r$ regions in a planar embedding satisfies
+\[
+n-q+r=2.
+\]}
 \end{frame}
 \begin{frame}{Proof of Euler's Formula: The Tree Case}
-\large
-\Thm{Recall}{A tree with $n$ vertices has $n-1$ edges.}
-\Proof{A plane tree has no cycle enclosing a region, so it has only the unbounded region. Thus $f=1$, and\[n-m+f=n-(n-1)+1=2.\]This includes the single-vertex tree.}
+\normalsize
+\Proof{Induct on the number $q$ of edges.
+
+\medskip
+If $q=0$, connectedness gives the one-vertex graph, with $n=r=1$.
+
+\medskip
+Now assume the formula for connected plane graphs with fewer than $q$ edges. If $G$ is a tree, then $q=n-1$ and $r=1$: there is no cycle to enclose a bounded region. Hence
+\[
+n-q+r=n-(n-1)+1=2.
+\]}
 \end{frame}
 \begin{frame}{Proof Continued: Removing a Cycle Edge}
-\large
-\Proof{If the connected plane graph is not a tree, choose an edge $e$ on a cycle. It is not a bridge, so deleting it preserves connectedness.\gap Its two sides border distinct regions. Deleting $e$ merges those regions: $m$ and $f$ both decrease by one, while $n$ is unchanged.\gap Hence $n-m+f$ is unchanged. Repeat until a tree remains; its value is $2$.\hfill$\square$}
+\normalsize
+\Proof{If $G$ is not a tree, choose an edge $e$ on a cycle. The rest of that cycle connects the endpoints, so $G-e$ is connected. The cycle also separates the two sides of $e$, so deleting $e$ merges two regions. By induction,
+\[
+n-(q-1)+(r-1)=2.
+\]
+Thus $n-q+r=2$.\hfill$\square$}
+\centering
+\begin{tikzpicture}[scale=.66,>=Stealth]
+\fill[RamBlue!14] (-1,-1)--(1,1)--(-1,1)--cycle;
+\fill[RamRed!14] (-1,-1)--(1,-1)--(1,1)--cycle;
+\draw[edge] (-1,-1) rectangle (1,1);
+\draw[selected] (-1,-1)--node[above left,pos=.58] {$e$} (1,1);
+\foreach \x in {-1,1} \foreach \y in {-1,1} \node[dot] at (\x,\y) {};
+\draw[->] (1.4,0)--node[above]{Delete $e$} (4.0,0);
+\begin{scope}[xshift=5.4cm]
+\fill[MapGreen!16] (-1,-1) rectangle (1,1);
+\draw[edge] (-1,-1) rectangle (1,1);
+\foreach \x in {-1,1} \foreach \y in {-1,1} \node[dot] at (\x,\y) {};
+\end{scope}
+\end{tikzpicture}
 \end{frame}
 \begin{frame}{Euler's Formula: A Worked Example}
 \large
@@ -225,12 +287,42 @@ There are $8$ vertices, $12$ edges, and $6$ regions, including the outside.
 \[3f\le 2m.\]
 \gap This combines a local observation about faces with Euler's global formula.
 \end{frame}
-\begin{frame}{Theorem: An Edge Bound for Planar Graphs}
-\large
-\Thm{Planar edge bound}{A simple planar graph with $n\ge3$ vertices has at most $3n-6$ edges.}
-\Proof{First assume connectedness and choose a plane embedding. Euler gives $f=2-n+m$, while $3f\le2m$. Thus\[3(2-n+m)\le2m,\qquad m\le3n-6.\]If the graph is disconnected, add crossing-free edges to connect it and apply the connected case.\hfill$\square$}
+\begin{frame}{Back to the Routes in Verona}
+\normalsize
+Return to Verona. With one edge for each route, we get the complete bipartite graph $K_{3,3}$.
+\begin{center}
+\begin{tikzpicture}[x=2.85cm,y=.83cm]
+\foreach \i in {1,2,3}
+ {\coordinate (h\i) at (\i,1); \coordinate (d\i) at (\i,-1);}
+\foreach \i in {1,2,3} \foreach \j in {1,2,3}
+  \draw[edge] (h\i)--(d\j);
+\foreach \i/\name in {1/Capulet,2/Montague,3/Hatfield}
+  \node[dot,label=above:\name] at (h\i) {};
+\foreach \i/\name in {1/Square,2/Amphitheater,3/Tavern}
+  \node[dot,label=below:\name] at (d\i) {};
+\end{tikzpicture}
+\end{center}
+Can this graph have a planar embedding?
 \end{frame}
-\begin{frame}{The Complete Graph on Five Vertices}
+\begin{frame}{Why the Three Utilities Cannot Be Connected}
+\normalsize
+\Thm{Theorem 1.32}{$K_{3,3}$ is nonplanar.}
+\Proof{Suppose $K_{3,3}$ has a planar embedding. Its $n=6$ vertices and $q=9$ edges give $r=2+q-n=5$ regions. Every edge counts twice in the sum of boundary lengths. Every region has boundary length at least four, since this graph is bipartite and has no bridges. Therefore
+\[
+20=4r\le\sum_R b(R)\le 2q=18,
+\]
+a contradiction. Thus the nine routes in Verona cannot all avoid crossings.\hfill$\square$}
+\end{frame}
+\begin{frame}{Theorem: An Edge Bound for Planar Graphs}
+\normalsize
+\Thm{Theorem 1.33}{A simple planar graph with $n\ge3$ vertices and $q$ edges satisfies $q\le3n-6$. In a connected embedding with equality, each region is bounded by three edges.}
+\Proof{In a connected embedding, $3r\le \sum_R b(R)=2q$. Euler's formula gives
+\[
+3(2+q-n)\le 2q,\qquad q\le3n-6.
+\]
+Equality forces every boundary length to be three. If $G$ is disconnected, add edges without crossings to connect it and apply the bound to the enlarged graph.}
+\end{frame}
+\begin{frame}{Theorem 1.34: $K_5$ Is Nonplanar}
 \large
 \begin{center}\begin{tikzpicture}[scale=1]
 \coordinate (v1) at (0.000,1.500);
@@ -263,39 +355,6 @@ $K_5$ has $n=5$ and $m=10$, whereas $3n-6=9$.
 \Thm{Triangle-free planar edge bound}{If $G$ is simple, planar, triangle-free, and $n\ge3$, then\[m\le2n-4.\]}
 \Proof{In a connected plane embedding, every facial boundary has length at least four. Thus $4f\le2m$. Substitute $f=2-n+m$ and rearrange. Disconnected graphs can be joined by bridges without creating triangles.\hfill$\square$}
 \end{frame}
-\begin{frame}{The Three Utilities Problem}
-\large
-\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (vx1) at (-1.800,1.000);
-\coordinate (vx2) at (-1.800,0.000);
-\coordinate (vx3) at (-1.800,-1.000);
-\coordinate (vy1) at (1.800,1.000);
-\coordinate (vy2) at (1.800,0.000);
-\coordinate (vy3) at (1.800,-1.000);
-\draw[edge] (vx1)--(vy1);
-\draw[edge] (vx1)--(vy2);
-\draw[edge] (vx1)--(vy3);
-\draw[edge] (vx2)--(vy1);
-\draw[edge] (vx2)--(vy2);
-\draw[edge] (vx2)--(vy3);
-\draw[edge] (vx3)--(vy1);
-\draw[edge] (vx3)--(vy2);
-\draw[edge] (vx3)--(vy3);
-\node[v] at (vx1) {};
-\node[v] at (vx2) {};
-\node[v] at (vx3) {};
-\node[v] at (vy1) {};
-\node[v] at (vy2) {};
-\node[v] at (vy3) {};
-\end{tikzpicture}\end{center}
-\Question{Can each of three houses be connected to each of three utilities without any crossings?}
-The required graph is $K_{3,3}$.
-\end{frame}
-\begin{frame}{Why the Three Utilities Cannot Be Connected}
-\large
-\Proof{$K_{3,3}$ is bipartite, so it has no triangle. It has $n=6$ vertices and $m=9$ edges. If it were planar, the triangle-free bound would give\[9\le2(6)-4=8,\]a contradiction.\hfill$\square$}
-\gap The obstruction is independent of how the houses and utilities are placed.
-\end{frame}
 \begin{frame}{The Edge Bound Is Necessary, Not Sufficient}
 \large
 \Question{Does $m\le3n-6$ imply that a graph is planar?}
@@ -304,7 +363,7 @@ No. $K_{3,3}$ satisfies $9\le12$, but is not planar.
 \end{frame}
 \begin{frame}{Theorem: A Vertex of Small Degree}
 \large
-\Thm{Degree bound}{Every nonempty simple planar graph has a vertex of degree at most $5$.}
+\Thm{Theorem 1.35}{Every nonempty simple planar graph has a vertex of degree at most $5$.}
 \Proof{The cases $n\le2$ are immediate. For $n\ge3$,\[\frac1n\sum_{v}\deg(v)=\frac{2m}{n}\le6-\frac{12}{n}<6.\]If every degree were at least six, the average would be at least six.\hfill$\square$}
 \end{frame}
 \begin{frame}{What Happens When Equality Holds?}
@@ -319,83 +378,107 @@ No. $K_{3,3}$ satisfies $9\le12$, but is not planar.
 \Proof{Every facial boundary has length at least $g$, so $gf\le2m$. Combine this with $f=2-n+m$ and solve for $m$.\hfill$\square$}
 \end{frame}
 \begin{frame}{Graphs on Polyhedra}
-\large
-A convex polyhedron determines a plane graph: choose a face as the outside and project its edges onto the plane.
-\begin{center}\begin{tikzpicture}[scale=1]
-\coordinate (v1) at (-2.000,-1.500);
-\coordinate (v2) at (2.000,-1.500);
-\coordinate (v3) at (2.000,1.500);
-\coordinate (v4) at (-2.000,1.500);
-\coordinate (v5) at (-0.800,-0.600);
-\coordinate (v6) at (0.800,-0.600);
-\coordinate (v7) at (0.800,0.600);
-\coordinate (v8) at (-0.800,0.600);
-\draw[edge] (v1)--(v2);
-\draw[edge] (v2)--(v3);
-\draw[edge] (v3)--(v4);
-\draw[edge] (v4)--(v1);
-\draw[edge] (v5)--(v6);
-\draw[edge] (v6)--(v7);
-\draw[edge] (v7)--(v8);
-\draw[edge] (v8)--(v5);
-\draw[edge] (v1)--(v5);
-\draw[edge] (v2)--(v6);
-\draw[edge] (v3)--(v7);
-\draw[edge] (v4)--(v8);
-\node[v] at (v1) {};
-\node[v] at (v2) {};
-\node[v] at (v3) {};
-\node[v] at (v4) {};
-\node[v] at (v5) {};
-\node[v] at (v6) {};
-\node[v] at (v7) {};
-\node[v] at (v8) {};
-\end{tikzpicture}\end{center}
-\gap Vertices, edges, and faces correspond to those of the polyhedron.
+\normalsize
+\Def{Convex polyhedron}{A solid bounded by flat polygonal faces is convex if the segment joining any two points of the solid lies entirely in it.}
+\begin{center}
+\begin{tikzpicture}[scale=.87,>=Stealth]
+\draw[edge] (0,0) rectangle (2.3,1.35);
+\draw[edge] (0,1.35)--(.66,1.98)--(2.96,1.98)--(2.3,1.35);
+\draw[edge] (2.3,0)--(2.96,.63)--(2.96,1.98);
+\draw[edge,dashed] (0,0)--(.66,.63)--(2.96,.63) (.66,.63)--(.66,1.98);
+\node at (1.5,-.43) {Solid};
+\draw[->] (3.46,1)--node[above,font=\small]{Choose an outer face} (6.48,1);
+\begin{scope}[xshift=7.04cm]
+\draw[edge] (0,0) rectangle (2.6,1.98);
+\draw[edge] (.62,.55) rectangle (1.98,1.43);
+\draw[edge] (0,0)--(.62,.55) (0,1.98)--(.62,1.43) (2.6,0)--(1.98,.55) (2.6,1.98)--(1.98,1.43);
+\node at (1.3,-.43) {Planar skeleton};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The graph uses the edges and vertices of the solid. Each face gives one region, including the outer region.
 \end{frame}
 \begin{frame}{Euler's Formula for Polyhedra}
 \large
-\Thm{Polyhedral Euler formula}{A convex polyhedron with $V$ vertices, $E$ edges, and $F$ faces satisfies\[V-E+F=2.\]}
+\Thm{Theorem 1.36 (Euler's formula for polyhedra)}{A convex polyhedron with $V$ vertices, $E$ edges, and $F$ faces satisfies\[V-E+F=2.\]}
 \Example{For a cube: $V=8$, $E=12$, $F=6$. For a tetrahedron: $V=4$, $E=6$, $F=4$.}
 \end{frame}
+\begin{frame}{A Small Face Must Exist}
+\normalsize
+Let $\rho(P)$ be the smallest number of sides on a face of the convex polyhedron $P$.
+\Thm{Theorem 1.37}{$3\le\rho(P)\le5$.}
+\Proof{Every face has at least three sides, and every vertex has degree at least three. If all faces had at least six sides, then $3V\le2E$ and $6F\le2E$. Thus
+\[
+V-E+F\le \frac{2E}{3}-E+\frac{E}{3}=0,
+\]
+contradicting Euler's formula.\hfill$\square$}
+\end{frame}
 \begin{frame}{Definition: Regular Polyhedron}
-\large
-\Def{Regular polyhedron}{A convex polyhedron whose faces are congruent regular polygons, with the same number of faces meeting at every vertex.}
-Suppose each face has $p$ edges and each vertex has degree $q$.
-\[pF=2E,\qquad qV=2E.\]
-Both $p$ and $q$ are at least $3$.
+\normalsize
+\Def{Regular polyhedron}{A convex polyhedron is regular when its faces are congruent regular polygons and the same number of faces meets at each vertex.}
+Write $k$ for the number of sides on each face and $r$ for the number of faces meeting at each vertex. For a cube, $k=4$ and $r=3$.
+\[
+rV=2E=kF.
+\]
 \end{frame}
 \begin{frame}{Classifying the Possible Regular Polyhedra}
-\large
-Substitute $V=2E/q$ and $F=2E/p$ into Euler's formula:
-\[\frac{2E}{q}-E+\frac{2E}{p}=2.\]
-Consequently,
-\[\frac1p+\frac1q>\frac12.\]
-\Question{Which integer pairs $p,q\ge3$ satisfy this inequality?}
-\end{frame}
-\begin{frame}{Only Five Pairs Are Possible}
-\large
-If $p,q\ge4$, then $1/p+1/q\le1/2$. Thus one equals $3$.
-\gap If $p=3$, the inequality gives $q<6$, so $q=3,4,5$.
-\gap Interchanging $p$ and $q$ gives the remaining possibilities:
-\[(3,3),(3,4),(4,3),(3,5),(5,3).\]
+\normalsize
+Euler's formula and $rV=2E=kF$ give
+\[
+8=4V-4E+4F=(4-r)V+(4-k)F.
+\]
+Since $V,F>0$, at least one of $r,k$ equals $3$. Also, substituting $V=2E/r$ and $F=2E/k$ into $V-E+F=2$ gives
+\[
+\frac{1}{r}+\frac{1}{k}>\frac12.
+\]
+If one of $r,k$ equals $3$, the other belongs to $\{3,4,5\}$.
 \end{frame}
 \begin{frame}{The Five Platonic Solids}
-\large
-\renewcommand{\arraystretch}{1.35}
-\begin{center}\begin{tabular}{lccrrr}\toprule Solid & $p$ & $q$ & $V$ & $E$ & $F$\\\midrule Tetrahedron&3&3&4&6&4\\Cube&4&3&8&12&6\\Octahedron&3&4&6&12&8\\Dodecahedron&5&3&20&30&12\\Icosahedron&3&5&12&30&20\\\bottomrule\end{tabular}\end{center}
-\gap The inequality proves there are no other possibilities; these five solids realize the five pairs.
+\normalsize
+\Thm{Theorem 1.38}{There are exactly five regular polyhedra.}
+Solve $V-E+F=2$ and $rV=2E=kF$ for each possible pair.
+\smallskip
+\centering
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{lccrrr}\toprule
+Solid & $r$ & $k$ & $V$ & $E$ & $F$\\\midrule
+Tetrahedron&3&3&4&6&4\\Cube&3&4&8&12&6\\Dodecahedron&3&5&20&30&12\\
+Octahedron&4&3&6&12&8\\Icosahedron&5&3&12&30&20\\\bottomrule
+\end{tabular}\par\smallskip
+The geometric classification gives one regular solid, up to similarity, for each row.
 \end{frame}
-\begin{frame}{A Small Face Must Exist}
-\large
-\Thm{Small-face observation}{Every convex polyhedron has a face with at most five sides.}
-\Proof{Each vertex has degree at least three, so $3V\le2E$. If every face had at least six sides, then $6F\le2E$. Hence\[V-E+F\le\frac{2E}{3}-E+\frac E3=0,\]contradicting Euler's formula.\hfill$\square$}
+\begin{frame}{Stretching an Edge of $K_5$}
+\normalsize
+Start with $K_5$ and replace the red edge by a path through one new vertex $z$. This is the obstruction illustrated in Figure 1.83.
+\begin{center}
+\begin{tikzpicture}[scale=.94,>=Stealth]
+\foreach \offset in {0,6} {
+ \begin{scope}[xshift=\offset cm]
+ \foreach \i in {1,...,5}\coordinate (p\i) at ({90+72*\i}:1.12);
+ \foreach \i/\j in {1/2,1/3,1/4,1/5,2/3,2/4,2/5,3/5,4/5}
+  \draw[edge] (p\i)--(p\j);
+ \foreach \i in {1,...,5} \node[dot] at (p\i) {};
+ \ifnum\offset=0
+   \draw[selected] (p3)--(p4);
+   \node[below] at (0,-1.22) {$K_5$};
+ \else
+   \coordinate (z) at (1.31,-.55);
+   \draw[selected] (p3)--(z)--(p4);
+   \node[dot,label=right:$z$] at (z) {};
+   \node[below] at (0,-1.22) {Subdivision of $K_5$};
+ \fi
+ \end{scope}
+}
+\draw[->] (1.56,0)--node[above,font=\small]{Subdivide an edge} (4.45,0);
+\end{tikzpicture}
+\end{center}
+A planar drawing of the new graph would give one of $K_5$ by suppressing $z$.
 \end{frame}
 \begin{frame}{Definition: Subdivision}
 \large
 \Def{Subdivision}{Replace an edge $uv$ by a path from $u$ to $v$, inserting new vertices of degree two. Repeating this operation gives a subdivision of the graph.}
 \begin{center}\begin{tikzpicture}\node[lab](u)at(0,0){$u$};\node[lab](v)at(2,0){$v$};\draw[edge](u)--(v);\node at(3,0){$\longrightarrow$};\node[lab](a)at(4,0){$u$};\node[v](b)at(5,0){};\node[v](c)at(6,0){};\node[lab](d)at(7,0){$v$};\draw[edge](a)--(b)--(c)--(d);\end{tikzpicture}\end{center}
-Subdivision preserves planarity.
+\Thm{Theorem 1.39}{A graph $G$ is planar if and only if every subdivision of $G$ is planar.}
 \end{frame}
 \begin{frame}{Homeomorphic Graphs}
 \large
@@ -405,7 +488,7 @@ Subdivision preserves planarity.
 \end{frame}
 \begin{frame}{Theorem: Kuratowski's Theorem}
 \large
-\Thm{Kuratowski}{A finite graph is planar exactly when it contains no subgraph that is a subdivision of $K_5$ or $K_{3,3}$.}
+\Thm{Theorem 1.40 (Kuratowski's theorem)}{A finite graph is planar exactly when it contains no subgraph that is a subdivision of $K_5$ or $K_{3,3}$.}
 \gap The subdivision need not be induced: extra edges can be ignored.
 \gap We use the theorem as a structural criterion; its full sufficiency proof is beyond this lecture.
 \end{frame}
@@ -424,7 +507,7 @@ It satisfies both $18\le3(15)-6$ and $18\le2(15)-4$.
 \begin{enumerate}\setlength{\itemsep}{.22cm}
 \item Identify the branch vertices: five for $K_5$, or two groups of three for $K_{3,3}$.
 \item Replace each required edge by a path between its endpoints.
-\item Check that these paths have pairwise disjoint interiors.
+\item Check that their interiors are pairwise disjoint and avoid every branch vertex.
 \item Delete irrelevant edges and vertices.
 \end{enumerate}
 \gap Paths may meet at required branch vertices, but not at additional internal vertices.
@@ -443,15 +526,17 @@ It satisfies both $18\le3(15)-6$ and $18\le2(15)-4$.
 \end{itemize}
 \end{frame}
 \begin{frame}{Summary: Planarity}
-\large
-\begin{itemize}\setlength{\itemsep}{.25cm}
-\item A planar graph admits a crossing-free drawing.
-\item Euler's formula links vertices, edges, and regions.
-\item Face counting gives edge and degree bounds.
-\item Euler's formula restricts regular polyhedra to five types.
-\item Kuratowski's theorem gives the two subdivision obstructions.
+\normalsize
+\begin{itemize}\setlength{\itemsep}{.2cm}
+\item A planar graph admits a crossing-free drawing. Each such drawing is a planar embedding.
+\item Euler's formula and face boundary counts give numerical obstructions, including the contradiction $20\le18$ for Verona's $K_{3,3}$.
+\item Euler's formula and regularity give the five possibilities for regular polyhedra.
+\item Kuratowski's theorem identifies exactly two obstructions as subdivisions: $K_5$ and $K_{3,3}$.
 \end{itemize}
 \end{frame}
-\begin{frame}{Next time: Colorings}\begin{center}{\Huge Colorings}\end{center}\end{frame}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: Colorings\par}
+\end{frame}
 
 \end{document}

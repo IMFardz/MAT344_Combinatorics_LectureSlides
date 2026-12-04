@@ -51,6 +51,19 @@
 
 \begin{frame}[plain]\begin{center}{\Huge\bfseries Generating Functions}\par\vspace{.25cm}{\Large Section 2.6.1--2.6.3}\par\vspace{.15cm}{\large Harris--Hirst--Mossinghoff, \emph{Combinatorics and Graph Theory}}\par\vspace{.1cm}\resizebox{!}{2.7cm}{\begin{tikzpicture}[x=.65cm]\foreach \i in {1,2,4,5,6,8,9}{\node at (\i,0){$\star$};}\draw[thick](3,-.35)--(3,.35);\draw[thick](7,-.35)--(7,.35);\node at (5,-.8){$2+3+2=7$};\end{tikzpicture}}\par\vspace{.25cm}Jeremy Quastel\end{center}\end{frame}
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Double Decks}};\node[topic,below=.38cm of a]{\textbf{3. Changing Money}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Counting with Repetition}};\node[topic,below=.38cm of a]{\textbf{4. Examples and Exercises}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
+\begin{frame}{Ordinary Generating Functions}
+\normalsize
+\Def{Ordinary generating function}{For a sequence $a_0,a_1,a_2,\ldots$, put
+\[
+A(x)=\sum_{k\ge0}a_kx^k,\qquad [x^k]A(x)=a_k.
+\]
+The notation $[x^k]$ extracts the coefficient of $x^k$.}
+\Example{For subsets of $\{a,b,c\}$, each element contributes $1$ if omitted and $x$ if included. Thus
+\[
+(1+x)^3=1+3x+3x^2+x^3.
+\]
+The coefficient of $x^k$ counts the $k$-element subsets.}
+\end{frame}
 \begin{frame}{Section 2.6.1: Double decks}
 \large
 \Question{Suppose two identical copies of each card type are available. How many different hands of a prescribed size can be formed?}
@@ -76,12 +89,6 @@ For three card types,
 \gap The coefficient of $x^k$ counts hands of size $k$.
 \gap For example, the coefficient $6$ of $x^2$ counts the six hands listed earlier.
 \end{frame}
-\begin{frame}{Ordinary generating functions}
-\large
-\Def{Definition}{The ordinary generating function of a sequence $(a_n)_{n\geq0}$ is the formal power series
-\[A(x)=\sum_{n\geq0}a_nx^n.\]}
-\gap We write $[x^n]A(x)=a_n$ for coefficient extraction.
-\end{frame}
 \begin{frame}{Formal power series}
 \large
 \gap Here $x$ is a bookkeeping symbol. We compare coefficients rather than evaluate the series at a real number.
@@ -101,23 +108,37 @@ For three card types,
 \gap Multiplying generating functions combines independent choices and adds their sizes.
 \end{frame}
 \begin{frame}{The general double-deck answer}
-\large
-\Thm{Formula}{For $m$ card types with at most two copies of each, the number of hands of size $k$ is
-\[[x^k](1+x+x^2)^m.\]}
-\gap Each factor corresponds to one distinguishable type.
+\normalsize
+\Thm{Double-deck generating function}{For $n$ types with up to two identical copies of each type, the number of $m$-card hands is $[x^m](1+x+x^2)^n$.}
+\Proof{Choose $k$ distinct types that will appear at least once. Their contribution is $(x+x^2)^k=x^k(1+x)^k$. Therefore
+\[
+(1+x+x^2)^n=\sum_{k=0}^n\binom nk\,x^k(1+x)^k.
+\]}
 \end{frame}
 \begin{frame}{Counting by the number of pairs}
-\large
-\Thm{Equivalent formula}{The same number is
-\[\sum_{j=0}^{\lfloor k/2\rfloor}\binom mj\binom{m-j}{k-2j},\]
-with impossible choices interpreted as zero.}
-\Proof{Choose the $j$ types appearing twice, then the $k-2j$ types appearing once. Every hand has a unique number of pairs.}
+\normalsize
+Expanding $(1+x)^k$, the term for $j$ repeated types contributes $\binom nk\binom kj x^{k+j}$. To form an $m$-card hand, set $k=m-j$.
+\[
+[x^m](1+x+x^2)^n
+=\sum_{j=0}^{\lfloor m/2\rfloor}\binom{n}{m-j}\binom{m-j}{j}.
+\]
+\Example{For three types and two cards, the formula gives $\binom32+\binom31=6$: choose two different types or one repeated type.}
 \end{frame}
 \begin{frame}{Five cards from two identical standard decks}
-\large
-There are $52$ card types. A five-card hand contains zero, one, or two pairs of identical types. Hence its count is
-\[\binom{52}5+52\binom{51}3+\binom{52}2\binom{50}1.\]
-\gap This equals $[x^5](1+x+x^2)^{52}$.
+\normalsize
+There are $52$ card types. For $j$ repeated types, choose $5-j$ distinct types and then choose which $j$ of those to repeat.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccc}
+\toprule
+Repeated types $j$ & Distinct types & Hands\\\midrule
+$0$ & $5$ & $\binom{52}{5}\binom50$\\
+$1$ & $4$ & $\binom{52}{4}\binom41$\\
+$2$ & $3$ & $\binom{52}{3}\binom32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three rows sum to $3{,}748{,}160$ five-card hands.
 \end{frame}
 \begin{frame}{Symmetry of the coefficients}
 \large
@@ -147,10 +168,24 @@ There are $52$ card types. A five-card hand contains zero, one, or two pairs of 
 \Proof{Multiplication by $1-x$ cancels every positive-degree term and leaves $1$. This is a formal identity.}
 \gap Unlimited copies of one type contribute the factor $(1-x)^{-1}$.
 \end{frame}
+\begin{frame}{The Generalized Binomial Theorem}
+\normalsize
+\Def{Generalized binomial coefficient}{For real $\alpha$ and integer $k\ge0$, let $\displaystyle\binom{\alpha}{k}=\alpha^{\underline{k}}/k!$, with $\binom{\alpha}{0}=1$.}
+\Thm{Theorem 2.7 (Generalized binomial theorem)}{For $|x|<1$,
+\[
+(1+x)^\alpha=\sum_{k\ge0}\binom{\alpha}{k}x^k.
+\]
+For a nonnegative integer $\alpha$, the series terminates and the identity holds for all $x$. We can also use the expansion as a formal series.}
+\end{frame}
 \begin{frame}{The generating function for repetition}
-\large
-\Thm{Identity}{\[\frac1{(1-x)^r}=\sum_{n\geq0}\binom{n+r-1}{r-1}x^n.\]}
-\Proof{The coefficient in the product of $r$ geometric series counts nonnegative solutions with total $n$. Apply stars and bars.}
+\normalsize
+Use Theorem 2.7 with exponent $-n$ and argument $-x$:
+\[
+[x^k](1-x)^{-n}=(-1)^k\binom{-n}{k}
+=\binom{n+k-1}{k}.
+\]
+The final identity follows by reversing the sign of each factor in $(-n)^{\underline{k}}$. This is the number of selections of $k$ objects from $n$ types with unlimited repetition.
+\Example{Select four pieces of fruit from three types. The count is $[x^4](1-x)^{-3}=\binom64=15$.}
 \end{frame}
 \begin{frame}{Positive multiplicities}
 \large
@@ -188,11 +223,13 @@ Expand the numerator by the binomial theorem and the denominator by stars and ba
 \gap Summing over $a=0,2,4,6,8$ gives $9+7+5+3+1=25$.
 \end{frame}
 \begin{frame}{Section 2.6.3: Changing money}
-\large
-\Question{How many ways can a sum be formed using coins of specified denominations?}
-\gap Coins of the same denomination are indistinguishable. Order does not matter.
-\gap A denomination $d$ contributes
-\[1+x^d+x^{2d}+\cdots=\frac1{1-x^d}.\]
+\normalsize
+\Question{How many ways can we make a dollar from coins of values $1,5,10,25,50,100$ cents?}
+Coins of the same denomination are interchangeable, and order is irrelevant. A denomination $d$ contributes
+\[
+1+x^d+x^{2d}+\cdots=\frac1{1-x^d}.
+\]
+The coefficient of $x^{100}$ in the product counts the choices.
 \end{frame}
 \begin{frame}{The coin generating function}
 \large
@@ -223,16 +260,29 @@ For denominations $1,5,10,25,50,100$, the generating function is
 \gap Only terms up to the desired amount are needed when computing a coefficient.
 \end{frame}
 \begin{frame}{A recurrence for changing money}
-\large
-\Def{Notation}{Let $f_j(n)$ count ways to form $n$ using the first $j$ denominations. Set $f_j(n)=0$ for $n<0$.}
-\Thm{Recurrence}{\[f_j(n)=f_{j-1}(n)+f_j(n-d_j).\]}
-\gap The two terms count choices using no $d_j$-coin and choices using at least one $d_j$-coin.
+\normalsize
+\Def{Pennies, nickels, and dimes}{Let $n_k$ count ways to make $k$ cents using pennies and nickels, and let $d_k$ also allow dimes. Then
+\[
+d_k=n_k+d_{k-10}.
+\]}
+The first term uses no dime. For the second, remove one dime, leaving a collection worth $k-10$ cents that can still include dimes.
+
+\medskip
+Adding quarters, half-dollars, and dollars follows the same rule at each stage.
 \end{frame}
-\begin{frame}{Initial conditions}
-\large
-\[f_0(0)=1,\qquad f_0(n)=0\quad(n>0).\]
-\gap The empty collection is the unique way to form zero. These initial conditions and the recurrence determine all counts.
-\gap Removing one $d_j$-coin from a collection in the second case explains why that term still allows all $j$ denominations.
+\begin{frame}{Computing the Change Counts}
+\normalsize
+Write $f_j(k)$ for the number of ways to make $k$ with the first $j$ denominations. Start with $f_0(0)=1$ and $f_0(k)=0$ for $k>0$. For every $j$, $f_j(k)=0$ if $k<0$.
+\[
+f_j(k)=f_{j-1}(k)+f_j(k-d_j)
+\]
+when $d_j$ is the new denomination and $k\ge0$.
+\begin{center}
+\begin{tabular}{c|rr}
+ Amount & 50 cents & 100 cents\\\hline
+ All six denominations & 50 & 293
+\end{tabular}
+\end{center}
 \end{frame}
 \begin{frame}{Does order matter?}
 \large
@@ -263,6 +313,9 @@ For $c=0,2,4,6$, each of $b=0,1,2,3$ gives a positive $a$. For $c=8$, only $b=0,
 \item Coin problems use exponents for total value and distinguish order from multiplicity.
 \end{itemize}
 \end{frame}
-\begin{frame}{Next time: Fibonacci Numbers and Recurrences}\begin{center}{\Huge Fibonacci Numbers and Recurrences}\end{center}\end{frame}
+\begin{frame}[plain]
+\centering
+{\Huge Next time: Fibonacci Numbers and Recurrences\par}
+\end{frame}
 
 \end{document}
