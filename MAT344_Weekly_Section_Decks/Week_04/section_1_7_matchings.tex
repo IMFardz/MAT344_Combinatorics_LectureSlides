@@ -97,6 +97,11 @@ $4$ & $A$
 \end{columns}
 \Question{Can you pick four edges so that every committee has a different senator?}
 \end{frame}
+\begin{frame}[plain]{}
+\centering\vfill
+{\Huge\bfseries Definitions}
+\vfill\end{frame}
+
 \begin{frame}{Matchings}
 \normalsize
 \Def{Matching}{A matching is a set of edges with no shared endpoints. A vertex is saturated by $M$ if it is an endpoint of an edge in $M$, and unsaturated otherwise.}
@@ -202,6 +207,11 @@ The red edges form $M=\{a1,b2\}$. They saturate $a,b,1,2$ and leave $c,3$ unsatu
 \medskip
 Cycles contribute equally to the two matchings. Since $|M'|>|M|$, some path starts and ends with edges of $M'$. If an endpoint had an edge of $M$, that edge could not also be in $M'$ and would extend the path in the symmetric difference. Thus both endpoints are unsaturated by $M$, and the path augments it.\hfill$\square$}
 \end{frame}
+\begin{frame}[plain]{}
+\centering\vfill
+{\Huge\bfseries Hall's Theorem and SDRs}
+\vfill\end{frame}
+
 \begin{frame}{Neighbors of a set}
 \large
 \Def{Neighborhood}{For a bipartite graph with parts $X,Y$ and a set $S\subseteq X$, let
@@ -299,6 +309,11 @@ contradicting Hall's condition.\hfill$\square$}
 \Proof{Remove a perfect matching. The remaining graph is $(r-1)$-regular and bipartite. Repeat, stopping when no edges remain.}
 \gap Equivalently, its edges can be properly colored with $r$ colors.
 \end{frame}
+\begin{frame}[plain]{}
+\centering\vfill
+{\Huge\bfseries The K\"onig--Egerv\'ary Theorem}
+\vfill\end{frame}
+
 \begin{frame}{Vertex covers}
 \large
 \Def{Vertex cover}{A \textbf{vertex cover} is a set of vertices meeting every edge. Let $\tau(G)$ be its minimum size, and let $\nu(G)$ be the maximum matching size.}
@@ -356,6 +371,11 @@ Add a source $s$ and sink $t$ to a bipartite graph with parts $X,Y$.
 \Thm{Max-flow min-cut}{The maximum flow value equals the minimum cut capacity. With integer capacities, there is an integral maximum flow.}
 This gives another route to bipartite matching algorithms and theorems.
 \end{frame}
+\begin{frame}[plain]{}
+\centering\vfill
+{\Huge\bfseries Perfect Matchings}
+\vfill\end{frame}
+
 \begin{frame}{Perfect matchings in general graphs}
 \large
 \Question{What replaces Hall's condition when the graph is not bipartite?}

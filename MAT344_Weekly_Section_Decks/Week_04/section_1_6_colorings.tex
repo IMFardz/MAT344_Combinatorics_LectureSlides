@@ -74,6 +74,11 @@ A state senate needs to schedule its committee meetings. Every senator must atte
 \Question{What is the fewest number of meeting times needed?}
 Make one vertex for each committee and join committees that share a senator. Meetings given the same time correspond to vertices with the same color.
 \end{frame}
+\begin{frame}[plain]{}
+\centering\vfill
+{\Huge\bfseries Definitions}
+\vfill\end{frame}
+
 \begin{frame}{Definition: Proper Vertex Coloring}
 \normalsize
 \Def{Proper $k$-coloring}{Assign each vertex one of $k$ available colors so that adjacent vertices get different colors. A graph is $k$-colorable if such an assignment exists.}
@@ -160,6 +165,11 @@ This coloring shows that $C_5$ is $3$-colorable. Can two colors suffice?
 \gap A $k$-coloring partitions $V(G)$ into at most $k$ independent sets.
 \gap Equivalently, coloring asks how few independent sets are needed to cover the vertices.
 \end{frame}
+\begin{frame}[plain]{}
+\centering\vfill
+{\Huge\bfseries Bounds on Chromatic Number}
+\vfill\end{frame}
+
 \begin{frame}{Definition: Clique Number}
 \large
 \Def{Clique}{A set of pairwise adjacent vertices.}
@@ -237,6 +247,11 @@ Let $P_4$ have edges $ab,bc,cd$. Use the order $a,d,b,c$.
 \large
 \Example{Suppose $G$ has $12$ vertices, $\alpha(G)=4$, and $\Delta(G)=3$. Then\[3\le\chi(G)\le4.\]If $G$ is connected and is not $K_4$, Brooks' theorem improves the upper bound to $3$, unless it is an odd cycle. Here its order rules out that exception. Thus $\chi(G)=3$.}
 \end{frame}
+\begin{frame}[plain]{}
+\centering\vfill
+{\Huge\bfseries The Four Color Problem}
+\vfill\end{frame}
+
 \begin{frame}{Map Coloring and Planar Graphs}
 \normalsize
 The Four Color Problem asks whether a map can always be colored with four colors so that countries with a common border have different colors.
@@ -343,6 +358,11 @@ Thus $w_4$ is outside the $2,4$ component of $w_2$. Interchange colors $2$ and $
 \medskip
 \Question{Where would this argument break with only four colors?}
 \end{frame}
+\begin{frame}[plain]{}
+\centering\vfill
+{\Huge\bfseries Chromatic Polynomials}
+\vfill\end{frame}
+
 \begin{frame}{Definition: Chromatic Polynomial}
 \normalsize
 \Def{Chromatic polynomial}{For a positive integer $k$, $P_G(k)$ counts proper colorings whose colors come from the labeled set $\{1,\ldots,k\}$. A coloring may leave some available colors unused.}
