@@ -85,11 +85,7 @@ $6$ & $3$ & $5$ & $8$
 \begin{frame}{Section 2.6.4: Fibonacci numbers}
 \normalsize
 In month $k$, every pair from month $k-1$ is adult. The newborn pairs come from the adult pairs in month $k-1$, one for each pair present in month $k-2$.
-\Def{Fibonacci sequence}{Set $F_0=0$, $F_1=1$, and
-\[
-F_k=F_{k-1}+F_{k-2}\qquad(k\ge2).
-\]
-The first values are $0,1,1,2,3,5,8,13,\ldots$.}
+\Def{Definition: Fibonacci sequence}{The Fibonacci sequence is defined by $F_0=0$, $F_1=1$, and \[F_k=F_{k-1}+F_{k-2}\qquad(k\ge2).\] Its first values are $0,1,1,2,3,5,8,13,\ldots$.}
 The same recurrence will count tilings, with a different starting index.
 \end{frame}
 \begin{frame}{A tiling interpretation}
@@ -142,7 +138,7 @@ Indeed, the numerator of the difference is $(\phi-\psi)x$ after putting the frac
 \large
 \Thm{Theorem}{For $n\geq0$,
 \[F_n=\frac{\phi^n-\psi^n}{\sqrt5}.\]}
-\gap Although the expression contains irrational numbers, it is an integer because it equals the recursively defined Fibonacci number.
+\begin{block}{Remark}Although the expression contains irrational numbers, it is an integer because it equals the recursively defined Fibonacci number.\end{block}
 \end{frame}
 \begin{frame}{Growth of the Fibonacci numbers}
 \large
@@ -150,7 +146,7 @@ Since $|\psi|<1<\phi$,
 \[F_n\sim\frac{\phi^n}{\sqrt5}.\]
 \gap In particular,
 \[\lim_{n\to\infty}\frac{F_{n+1}}{F_n}=\phi.\]
-\gap The larger characteristic root determines the leading growth.
+\begin{block}{Remark}The larger characteristic root determines the leading growth.\end{block}
 \end{frame}
 \begin{frame}{A Fibonacci sum}
 \large
@@ -187,8 +183,7 @@ a_k=2a_{k-1}+1,\qquad a_0=0.
 
 \begin{frame}{Section 2.6.5: Recurrence relations}
 \large
-\Def{Linear homogeneous recurrence}{A recurrence of order $d$ with constant coefficients has the form
-\[a_n=c_1a_{n-1}+\cdots+c_da_{n-d}.\]}
+\Def{Definition: Linear homogeneous recurrence}{A linear homogeneous recurrence of order $d$ with constant coefficients has the form \[a_n=c_1a_{n-1}+\cdots+c_da_{n-d},\] where $c_d\ne0$.}
 \gap The first $d$ values determine the sequence. We begin with order $2$.
 \end{frame}
 \begin{frame}{The characteristic equation}
@@ -245,12 +240,11 @@ Rearrange.}
 \[A(x)=\frac{1+(4-4)x}{1-4x+4x^2}=\frac1{(1-2x)^2}.\]
 \gap Using $(1-z)^{-2}=\sum_{n\geq0}(n+1)z^n$ gives
 \[a_n=(n+1)2^n.\]
-\gap Partial fractions explain why repeated roots produce polynomial factors in $n$.
+\begin{block}{Remark}Partial fractions explain why repeated roots produce polynomial factors in $n$.\end{block}
 \end{frame}
 \begin{frame}{Nonhomogeneous recurrences}
 \large
-\Def{Definition}{A recurrence is nonhomogeneous when an additional term depends on $n$:
-\[a_n=c_1a_{n-1}+\cdots+c_da_{n-d}+b_n.\]}
+\Def{Definition: Nonhomogeneous recurrence}{A nonhomogeneous recurrence has an additional term depending on $n$: \[a_n=c_1a_{n-1}+\cdots+c_da_{n-d}+b_n.\]}
 \gap One method is to find a particular solution and add a general solution of the associated homogeneous recurrence.
 \end{frame}
 \begin{frame}{Solving the Tower of Hanoi Recurrence}
@@ -308,7 +302,7 @@ C_n=\sum_{i=0}^{n-1} C_i C_{n-1-i}\qquad(n\ge1),\qquad C_0=1.
 \end{frame}
 \begin{frame}{Dyck paths}
 \large
-\Def{Dyck path}{A Dyck path of semilength $n$ uses $n$ up steps $(1,1)$ and $n$ down steps $(1,-1)$ and never goes below height zero.}
+\Def{Definition: Dyck path}{A Dyck path of semilength $n$ uses $n$ up steps $(1,1)$ and $n$ down steps $(1,-1)$ and never goes below height zero.}
 \begin{center}\begin{tikzpicture}[scale=.55]\draw[black!30](0,0)--(8,0);\draw[edge](0,0)--(1,1)--(2,2)--(3,1)--(4,2)--(5,1)--(6,0)--(7,1)--(8,0);\foreach \x in {0,...,8}{\fill(\x,0)circle(.04);}\end{tikzpicture}\end{center}
 \begin{center}A Dyck path of semilength $4$.\end{center}
 \end{frame}

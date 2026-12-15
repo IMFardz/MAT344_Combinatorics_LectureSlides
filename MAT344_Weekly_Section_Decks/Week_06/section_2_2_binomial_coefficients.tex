@@ -59,7 +59,7 @@
 \large
 \[\binom nk\]
 counts $k$-element subsets of an $n$-element set, binary words of length $n$ with $k$ ones, and lattice paths with $k$ up steps and $n-k$ right steps.
-\gap Each interpretation suggests different identities.
+\begin{block}{Remark}Each interpretation suggests different identities.\end{block}
 \end{frame}
 \begin{frame}{Conventions}
 \large
@@ -215,9 +215,8 @@ Equivalently, count $(m+1)$-subsets by their largest element, $k+1$.
 \end{frame}
 \begin{frame}{Generalized binomial coefficients}
 \large
-\Def{Definition}{For a number $x$ and a nonnegative integer $k$, define
-\[\binom xk=\frac{x(x-1)\cdots(x-k+1)}{k!},\qquad\binom x0=1.\]}
-\gap This is a polynomial in $x$. It need not count subsets when $x$ is not a nonnegative integer.
+\Def{Definition: Generalized binomial coefficient}{The generalized binomial coefficient for a number $x$ and an integer $k\ge0$ is \[\binom xk=\frac{x(x-1)\cdots(x-k+1)}{k!},\qquad\binom x0=1.\]}
+\begin{block}{Remark}This is a polynomial in $x$. It need not count subsets when $x$ is not a nonnegative integer.\end{block}
 \end{frame}
 \begin{frame}{Negative upper arguments}
 \large
@@ -236,7 +235,7 @@ Equivalently, count $(m+1)$-subsets by their largest element, $k+1$.
 \begin{frame}{A useful infinite expansion}
 \large
 \[(1-z)^{-m}=\sum_{k\geq0}\binom{m+k-1}kz^k\qquad(m\geq1).\]
-\gap As a numerical series this holds for $|z|<1$. As a formal power series it is an identity of coefficients.
+\begin{block}{Remark}As a numerical series this holds for $|z|<1$. As a formal power series it is an identity of coefficients.\end{block}
 \gap We will recover these coefficients when counting selections with repetition.
 \end{frame}
 \begin{frame}{Practice}

@@ -130,12 +130,12 @@ Only objects with none of the properties survive the sum.\hfill$\square$}
 \end{frame}
 \begin{frame}{Counting objects avoiding every bad property}
 \normalsize
-\Def{From properties to sets}{Let $A_i$ be the set of objects having property $a_i$. Then $N(a_{i_1}\cdots a_{i_k})=\lvert A_{i_1}\cap\cdots\cap A_{i_k}\rvert$.}
+\begin{block}{Construction}Let $A_i$ be the set of objects having property $a_i$. Then $N(a_{i_1}\cdots a_{i_k})=\lvert A_{i_1}\cap\cdots\cap A_{i_k}\rvert$.\end{block}
 \Example{The union contains precisely the objects with at least one property. Its size is $N-N_0$, which gives the alternating union formula.}
 \end{frame}
 \begin{frame}{Euler's Totient Function}
 \normalsize
-\Def{Totient function}{$\varphi(n)$ counts integers from $1$ to $n$ that are relatively prime to $n$.}
+\Def{Definition: Totient function}{The totient function $\varphi(n)$ counts integers from $1$ to $n$ that are relatively prime to $n$.}
 Let $p_1,\ldots,p_r$ be the distinct prime divisors of $n$. Exclude all multiples of these primes. An intersection for $p_{i_1},\ldots,p_{i_k}$ has size $n/(p_{i_1}\cdots p_{i_k})$. Expanding a product reproduces the alternating sum:
 \[
 \varphi(n)=n\prod_{i=1}^{r}\left(1-\frac1{p_i}\right).
@@ -156,7 +156,7 @@ Let $p_1,\ldots,p_r$ be the distinct prime divisors of $n$. Exclude all multiple
 \begin{frame}{Derangements}
 \normalsize
 Return one paper to each student after shuffling the class's papers. When does nobody get their own paper?
-\Def{Derangement}{A derangement is a permutation with no fixed point. Let $D_n$ count the derangements of $[n]$.}
+\Def{Definition: Derangement}{A derangement is a permutation with no fixed point. Let $D_n$ count the derangements of $[n]$.}
 \Example{For three students, the only redistributions with no one getting their own paper are $231$ and $312$. Thus $D_3=2$.}
 \end{frame}
 \begin{frame}{Derangements: identify the bad sets}

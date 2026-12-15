@@ -79,7 +79,7 @@ The disjoint cases give $0+1+2+2+3=8$ numbers.
 \large
 \Question{There are $20$ students taking algebra and $15$ taking combinatorics. How many take at least one of the courses?}
 \gap Adding $20+15$ counts a student in both courses twice.
-\gap The sum rule applies directly only when the classes are disjoint. We will later correct overlaps using inclusion and exclusion.
+\begin{block}{Remark}The sum rule applies directly only when the classes are disjoint. We will later correct overlaps using inclusion and exclusion.\end{block}
 \end{frame}
 \begin{frame}{The product rule}
 \normalsize
@@ -95,18 +95,14 @@ The available choices may depend on earlier stages as long as their number at ea
 \end{frame}
 \begin{frame}{Permutations}
 \large
-\Def{Permutation}{A permutation of $n$ distinct objects is an ordering of all of them.}
+\Def{Definition: Permutation}{A permutation of $n$ distinct objects is an ordering of all of them.}
 \Thm{Counting permutations}{There are
 \[n!=n(n-1)\cdots2\cdot1\]
 permutations. We use $0!=1$.}
 \end{frame}
 \begin{frame}{Ordered selections without repetition}
 \normalsize
-\Def{Falling factorial}{For integers $0\le k\le n$, the number of ordered selections of $k$ distinct objects from $n$ is
-\[
-n^{\underline{k}}=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}.
-\]
-The empty selection gives $n^{\underline{0}}=1$.}
+\Def{Definition: Falling factorial}{The falling factorial $n^{\underline{k}}$ is the number of ordered selections of $k$ distinct objects from $n$. For $0\le k\le n$, \[n^{\underline{k}}=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}.\] The empty selection gives $n^{\underline{0}}=1$.}
 \Example{Choose a chair and then a secretary from five people. There are $5^{\underline2}=5\cdot4=20$ choices.}
 \end{frame}
 \begin{frame}{Ordered selections with repetition}
@@ -117,7 +113,7 @@ The empty selection gives $n^{\underline{0}}=1$.}
 \end{frame}
 \begin{frame}{Unordered selections}
 \large
-\Def{Binomial coefficient}{The number of $k$-element subsets of an $n$-element set is denoted by $\binom nk$.}
+\Def{Definition: Binomial coefficient}{The binomial coefficient $\binom nk$ is the number of $k$-element subsets of an $n$-element set.}
 \Thm{Formula}{For $0\leq k\leq n$,
 \[\binom nk=\frac{n!}{k!(n-k)!}.\]}
 \end{frame}
@@ -210,7 +206,7 @@ For $a$ east and $b$ south steps, the count is $\binom{a+b}{b}$.}
 \end{frame}
 \begin{frame}{Poker hands}
 \large
-\Def{The model}{A standard deck has $52$ distinct cards: $13$ ranks and $4$ suits. A poker hand is an unordered set of $5$ cards.}
+\begin{block}{Example: A standard deck}A standard deck has $52$ distinct cards: $13$ ranks and $4$ suits. A poker hand is an unordered set of $5$ cards.\end{block}
 \gap The total number of hands is
 \[\binom{52}{5}=2,598,960.\]
 \end{frame}
@@ -262,11 +258,11 @@ ways.}
 \end{frame}
 \begin{frame}{Playoff Fields and Rankings: Solution}
 \normalsize
-\Def{Playoff fields}{Choose an eight-team subset from each conference. The product rule gives
+\begin{block}{Example: Playoff fields}Choose an eight-team subset from each conference. The product rule gives
 \[
 \binom{15}{8}\binom{15}{8}.
-\]}
-\Def{Rankings}{First, second, and third are distinct positions. The number of rankings is $14^{\underline3}=14\cdot13\cdot12=2{,}184$.}
+\]\end{block}
+\begin{block}{Example: Rankings}First, second, and third are distinct positions. The number of rankings is $14^{\underline3}=14\cdot13\cdot12=2{,}184$.\end{block}
 \end{frame}
 \begin{frame}{Summary}
 \large

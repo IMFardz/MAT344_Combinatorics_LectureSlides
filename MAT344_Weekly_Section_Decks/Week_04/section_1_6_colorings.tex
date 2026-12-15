@@ -36,6 +36,7 @@
 
 \newcommand{\Def}[2]{\begin{block}{#1}#2\end{block}}
 \newcommand{\Thm}[2]{\begin{block}{#1}#2\end{block}}
+\newcommand{\Remark}[1]{\begin{block}{Remark}#1\end{block}}
 \renewcommand{\Proof}[1]{\begin{block}{Proof}\normalsize #1\end{block}}
 \newcommand{\Question}[1]{\begin{block}{Question}#1\end{block}}
 \renewcommand{\Example}[1]{\begin{block}{Example}#1\end{block}}
@@ -69,10 +70,68 @@
 \end{tikzpicture}}\par\vspace{.25cm}Jeremy Quastel\end{center}\end{frame}
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Definitions}};\node[topic,below=.38cm of a]{\textbf{3. The Four Color Problem}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Bounds on Chromatic Number}};\node[topic,below=.38cm of a]{\textbf{4. Chromatic Polynomials}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
 \begin{frame}{A Scheduling Problem}
-\large
-A state senate needs to schedule its committee meetings. Every senator must attend every meeting of their committees.
+\normalsize
+A state senate must schedule four committee meetings. Each senator must attend every meeting of their committees, so committees that share a senator must meet at different times.
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.49\textwidth}
+\centering
+\begin{tabular}{cl}
+\toprule
+Committee & Senators\\
+\midrule
+$A$ & Lee, Patel\\
+$B$ & Patel, Kim\\
+$C$ & Kim, Lee, Morgan\\
+$D$ & Morgan, Rivera\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{.47\textwidth}
+\centering
+\begin{tikzpicture}[scale=.82]
+\coordinate (a) at (-1,1);
+\coordinate (b) at (1,1);
+\coordinate (c) at (0,-.2);
+\coordinate (d) at (0,-1.5);
+\draw[edge] (a)--(b)--(c)--(a) (c)--(d);
+\foreach \v/\label in {a/A,b/B,c/C,d/D}
+  \node[lab] at (\v) {$\label$};
+\end{tikzpicture}
+\par\smallskip
+An edge joins committees sharing a senator.
+\end{column}
+\end{columns}
 \Question{What is the fewest number of meeting times needed?}
-Make one vertex for each committee and join committees that share a senator. Meetings given the same time correspond to vertices with the same color.
+\end{frame}
+\begin{frame}{Solving the Scheduling Problem with Colors}
+\normalsize
+Give each meeting time a color. Committees joined by an edge must receive different colors.
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=.95]
+\coordinate (a) at (-1,1);
+\coordinate (b) at (1,1);
+\coordinate (c) at (0,-.2);
+\coordinate (d) at (0,-1.5);
+\draw[edge] (a)--(b)--(c)--(a) (c)--(d);
+\node[lab,fill=RamRed!30] at (a) {$A$};
+\node[lab,fill=RamBlue!30] at (b) {$B$};
+\node[lab,fill=MapGreen!35] at (c) {$C$};
+\node[lab,fill=RamRed!30] at (d) {$D$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.51\textwidth}
+Time 1 \(\quad A,D\) \quad (red)\\
+Time 2 \(\quad B\) \quad (blue)\\
+Time 3 \(\quad C\) \quad (green)
+\par\medskip
+$A,B,C$ form a triangle, so they need three different times. $D$ can meet at the same time as $A$.
+\end{column}
+\end{columns}
+\begin{block}{Answer}
+Three meeting times are necessary and sufficient.
+\end{block}
 \end{frame}
 \begin{frame}[plain]{}
 \centering\vfill
@@ -81,8 +140,8 @@ Make one vertex for each committee and join committees that share a senator. Mee
 
 \begin{frame}{Definition: Proper Vertex Coloring}
 \normalsize
-\Def{Proper $k$-coloring}{Assign each vertex one of $k$ available colors so that adjacent vertices get different colors. A graph is $k$-colorable if such an assignment exists.}
-\Def{Chromatic number}{The chromatic number $\chi(G)$ is the smallest $k$ for which $G$ is $k$-colorable.}
+\Def{Definition: Proper $k$-coloring}{A proper $k$-coloring is an assignment of one of $k$ colors to each vertex so that adjacent vertices receive different colors. A graph is $k$-colorable if such a coloring exists.}
+\Def{Definition: Chromatic number}{The chromatic number $\chi(G)$ is the smallest $k$ for which $G$ is $k$-colorable.}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.38\textwidth}
 \centering
@@ -95,18 +154,52 @@ Make one vertex for each committee and join committees that share a senator. Mee
 \end{tikzpicture}
 \end{column}
 \begin{column}{.58\textwidth}
-This coloring shows that $C_5$ is $3$-colorable. Can two colors suffice?
+This coloring of the 5-cycle $C_5$ shows that it is $3$-colorable. Can two colors suffice?
 \end{column}
 \end{columns}
 \end{frame}
 \begin{frame}{Examples: Complete Graphs and Paths}
-\large
-\Example{$\chi(K_n)=n$: every two vertices are adjacent.}
-\Example{For $n\ge2$, $\chi(P_n)=2$: alternate two colors along the path. At least two are needed because there is an edge.}
-\gap A nonempty edgeless graph has chromatic number $1$.
+\normalsize
+\begin{block}{Example 1 \quad Complete graphs}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.66\textwidth}
+Let $K_n$ be the complete graph on $n$ vertices. Then $\chi(K_n)=n$ because every two vertices are adjacent. The picture shows $K_4$.
+\end{column}
+\begin{column}{.30\textwidth}
+\centering
+\begin{tikzpicture}[scale=.75]
+\coordinate (a) at (0,1.5);
+\coordinate (b) at (-1.2,-.5);
+\coordinate (c) at (1.2,-.5);
+\coordinate (d) at (0,.25);
+\draw[edge] (a)--(b)--(c)--cycle (d)--(a) (d)--(b) (d)--(c);
+\foreach \v/\col in {a/RamRed,b/RamBlue,c/MapGreen,d/MapGold}
+  \node[lab,fill=\col!35] at (\v) {};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{block}
+\begin{block}{Example 2 \quad Paths}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.66\textwidth}
+Let $P_n$ be the path on $n$ vertices. For $n\ge2$, $\chi(P_n)=2$. Alternate two colors along the path. The picture shows $P_5$.
+\end{column}
+\begin{column}{.30\textwidth}
+\centering
+\begin{tikzpicture}[scale=.82]
+\foreach \i in {1,...,5} \coordinate (p\i) at ({(\i-1)*.9},0);
+\draw[edge] (p1)--(p2)--(p3)--(p4)--(p5);
+\foreach \i in {1,3,5} \node[lab,fill=RamRed!35] at (p\i) {};
+\foreach \i in {2,4} \node[lab,fill=RamBlue!35] at (p\i) {};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{block}
+\begin{block}{Remark}A nonempty edgeless graph has chromatic number $1$.\end{block}
 \end{frame}
 \begin{frame}{Coloring Cycles}
 \large
+Let $C_n$ be the cycle on $n$ vertices, where $n\ge3$.
 \begin{center}\begin{tikzpicture}[scale=1]
 \coordinate (v1) at (0.000,1.500);
 \coordinate (v2) at (-1.299,0.750);
@@ -148,22 +241,61 @@ This coloring shows that $C_5$ is $3$-colorable. Can two colors suffice?
 \node[lab,fill=RamBlue!25] at (v4) {4};
 \node[lab,fill=MapGreen!25] at (v5) {5};
 \end{tikzpicture}\end{center}
-\Thm{Cycle chromatic numbers}{For $n\ge3$,\[\chi(C_n)=\begin{cases}2,&n\text{ even},\\3,&n\text{ odd}.\end{cases}\]}
+\Thm{Theorem: Cycle chromatic numbers}{For $n\ge3$,\[\chi(C_n)=\begin{cases}2,&n\text{ even},\\3,&n\text{ odd}.\end{cases}\]}
 \end{frame}
 \begin{frame}{Theorem: Two Colors and Bipartite Graphs}
-\large
-\Thm{Equivalent conditions}{A graph is $2$-colorable exactly when it is bipartite. This is also equivalent to having no odd cycle.}
-\Proof{The two color classes are independent sets, so they form a bipartition. Conversely, color the two parts differently.\gap A cycle in a bipartite graph alternates between the two parts and is therefore even.}
+\small
+\Def{Definition: Bipartite graph}{A bipartite graph is a graph whose vertices can be divided into two sets so that every edge joins a vertex in one set to a vertex in the other.}
+\Thm{Theorem}{For a graph $G$, (i) $G$ is bipartite if and only if it is $2$-colorable, and (ii) $G$ is bipartite if and only if it has no odd cycle.}
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\foreach \v/\x/\y in {a/0/1.1,b/0/-1.1,c/-1.1/0,d/0/0,e/1.1/0}
+  \coordinate (\v) at (\x,\y);
+\foreach \v in {c,d,e} \draw[edge] (a)--(\v)--(b);
+\foreach \v in {a,b,c,d,e} \node[dot] at (\v) {};
+\node[below,font=\small] at (0,-1.4) {Bipartite graph};
+\draw[->,thick] (1.6,0)--node[above,font=\small]{Color the parts} (4.4,0);
+\begin{scope}[xshift=6cm]
+\foreach \v/\x/\y in {a/0/1.1,b/0/-1.1,c/-1.1/0,d/0/0,e/1.1/0}
+  \coordinate (\v) at (\x,\y);
+\foreach \v in {c,d,e} \draw[edge] (a)--(\v)--(b);
+\foreach \v in {a,b} \node[lab,fill=RamRed!35] at (\v) {};
+\foreach \v in {c,d,e} \node[lab,fill=RamBlue!35] at (\v) {};
+\node[below,font=\small] at (0,-1.4) {Proper 2-coloring};
+\end{scope}
+\end{tikzpicture}
+\end{center}
 \end{frame}
-\begin{frame}{Proof Continued: No Odd Cycle Gives Two Colors}
-\large
-\Proof{Work in one connected component and choose a root $r$. Color a vertex by the parity of its distance from $r$.\gap Suppose an edge joined two vertices of the same parity. Their root paths, after removing a common initial portion, together with that edge contain an odd cycle.\gap Thus every edge joins opposite colors. Repeat in each component.\hfill$\square$}
+\begin{frame}{Proof: Two Colors and Bipartite Graphs}
+\normalsize
+\begin{block}{Proof of (i)}
+The two color classes of a proper $2$-coloring form a bipartition. Conversely, give each part of a bipartite graph its own color.
+\end{block}
+\begin{block}{Proof of (ii)}
+In a bipartite graph, each step along a cycle moves to the other part. Returning to the starting part takes an even number of steps, so every cycle is even.
+\par\medskip
+Conversely, suppose there is no odd cycle. In each connected component, choose a root and divide the vertices according to whether their distance from it is even or odd. An edge within either part would give an odd cycle using shortest paths from the root. Thus the two parts form a bipartition. \hfill$\square$
+\end{block}
 \end{frame}
 \begin{frame}{Color Classes and Independent Sets}
-\large
-\Def{Color class}{All vertices assigned one particular color. Every color class is independent.}
-\gap A $k$-coloring partitions $V(G)$ into at most $k$ independent sets.
-\gap Equivalently, coloring asks how few independent sets are needed to cover the vertices.
+\normalsize
+\Def{Definition: Color class}{A color class is the set of all vertices assigned the same color in a proper coloring. No two vertices in that class are adjacent, so the class is an independent set.}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.53\textwidth}
+In this path, the red class is $\{a,c\}$ and the blue class is $\{b,d\}$. Each class is an independent set.
+\end{column}
+\begin{column}{.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=.9]
+\draw[edge] (0,0)--(1,0)--(2,0)--(3,0);
+\node[lab,fill=RamRed!35] at (0,0) {$a$};
+\node[lab,fill=RamBlue!35] at (1,0) {$b$};
+\node[lab,fill=RamRed!35] at (2,0) {$c$};
+\node[lab,fill=RamBlue!35] at (3,0) {$d$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\Remark{A proper $k$-coloring divides $V(G)$ into at most $k$ independent sets.}
 \end{frame}
 \begin{frame}[plain]{}
 \centering\vfill
@@ -171,15 +303,36 @@ This coloring shows that $C_5$ is $3$-colorable. Can two colors suffice?
 \vfill\end{frame}
 
 \begin{frame}{Definition: Clique Number}
-\large
-\Def{Clique}{A set of pairwise adjacent vertices.}
-\Def{Clique number}{The maximum size of a clique is $\omega(G)$.}
-\Thm{Lower bound}{\[\chi(G)\ge\omega(G).\]}
-Every vertex of a clique must have a different color.
+\normalsize
+\Def{Definition: Clique}{A clique is a set of vertices in which every pair of distinct vertices is adjacent.}
+\Def{Definition: Clique number}{The clique number $\omega(G)$ is the largest number of vertices in a clique of $G$.}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.55\textwidth}
+The red vertices form a clique of size 3. The fourth vertex is adjacent only to $c$, so $\omega(G)=3$.
+\end{column}
+\begin{column}{.40\textwidth}
+\centering
+\begin{tikzpicture}[scale=.85]
+\coordinate (a) at (0,1.3);
+\coordinate (b) at (-1.1,-.6);
+\coordinate (c) at (1.1,-.6);
+\coordinate (d) at (2.5,-.6);
+\fill[RamRed!12] (a)--(b)--(c)--cycle;
+\draw[edge,draw=RamRed] (a)--(b)--(c)--cycle;
+\draw[edge] (c)--(d);
+\foreach \v in {a,b,c} \node[lab,fill=RamRed!30] at (\v) {$\v$};
+\node[lab] at (d) {$d$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
 \end{frame}
 \begin{frame}{A Clique Bound Need Not Be Exact}
-\large
-\begin{center}\begin{tikzpicture}[scale=1]
+\normalsize
+\begin{block}{Fact}
+Every vertex of a clique must have a different color. Hence
+\[\chi(G)\ge\omega(G).\]
+\end{block}
+\begin{center}\begin{tikzpicture}[scale=.72]
 \coordinate (v1) at (0.000,1.500);
 \coordinate (v2) at (-1.427,0.464);
 \coordinate (v3) at (-0.882,-1.214);
@@ -197,50 +350,158 @@ Every vertex of a clique must have a different color.
 \node[lab,fill=MapGreen!25] at (v5) {5};
 \end{tikzpicture}\end{center}
 For $C_5$, the largest clique has size $2$, but $\chi(C_5)=3$.
-\gap A graph can require more colors than any one clique does.
+\Remark{A graph can require more colors than any one clique does.}
 \end{frame}
 \begin{frame}{A Lower Bound from Independence Number}
-\large
-\Thm{Independence bound}{For a graph with $n$ vertices,\[\chi(G)\ge\left\lceil\frac{n}{\alpha(G)}\right\rceil.\]}
-\Proof{Each color class has at most $\alpha(G)$ vertices. With $k$ classes, $n\le k\alpha(G)$. Rearrange and use integrality.\hfill$\square$}
+\normalsize
+\Def{Definition: Independence number}{An independent set is a set of vertices with no edges between them. The independence number $\alpha(G)$ is the largest number of vertices in an independent set of $G$.}
+\Thm{Theorem: Independence bound}{For a graph with $n$ vertices,\[\chi(G)\ge\left\lceil\frac{n}{\alpha(G)}\right\rceil.\]}
+\Proof{Each color class has at most $\alpha(G)$ vertices. With $k$ classes, $n\le k\alpha(G)$. So $k\ge n/\alpha(G)$. Since $k$ is a whole number, it must be at least $n/\alpha(G)$ rounded up. Hence $\chi(G)\ge\lceil n/\alpha(G)\rceil$.\hfill$\square$}
 \end{frame}
 \begin{frame}{Greedy Coloring}
 \large
-\Def{Greedy algorithm}{Order the vertices $v_1,\ldots,v_n$. At step $i$, give $v_i$ the smallest positive integer not already used on its colored neighbors.}
-\gap The output is always a proper coloring.
-\gap The number of colors can depend on the ordering.
+\Def{Definition: Greedy algorithm}{The greedy coloring algorithm orders the vertices $v_1,\ldots,v_n$. At step $i$, it gives $v_i$ the smallest positive integer not already used on its colored neighbors.}
+\Remark{The output is always a proper coloring. The number of colors can depend on the ordering.}
 \end{frame}
+\newcommand{\GreedyPath}[4]{%
+\draw[edge] (0,0)--(.68,.48)--(1.36,0)--(2.04,.48);
+\node[lab,minimum size=4.5mm,font=\scriptsize,fill=#1] at (0,0) {$a$};
+\node[lab,minimum size=4.5mm,font=\scriptsize,fill=#2] at (.68,.48) {$b$};
+\node[lab,minimum size=4.5mm,font=\scriptsize,fill=#3] at (1.36,0) {$c$};
+\node[lab,minimum size=4.5mm,font=\scriptsize,fill=#4] at (2.04,.48) {$d$};}
 \begin{frame}{Greedy Coloring: A Bad Order}
-\large
-Let $P_4$ have edges $ab,bc,cd$. Use the order $a,d,b,c$.
-\begin{center}\begin{tabular}{ccl}\toprule Step&Vertex&Assigned color\\\midrule1&$a$&1\\2&$d$&1\\3&$b$&2\\4&$c$&3\\\bottomrule\end{tabular}\end{center}
-\gap The graph needs only two colors, but this ordering makes greedy use three.
+\normalsize
+The path $P_4$ has edges $ab,bc,cd$. Color the vertices in the order $a,d,b,c$.
+\par\medskip
+\begin{block}{Greedy coloring, one vertex at a time}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}
+\GreedyPath{RamRed!35}{white}{white}{white}
+\node[font=\small\bfseries] at (1.02,1.15) {1. Color $a$};
+\node[anchor=north,align=center,text width=2.65cm,font=\small] at (1.02,-.4) {Red\\No colored neighbors};
+\end{scope}
+\draw[->,thick] (2.43,.24)--(2.78,.24);
+\begin{scope}[xshift=3.2cm]
+\GreedyPath{RamRed!35}{white}{white}{RamRed!35}
+\node[font=\small\bfseries] at (1.02,1.15) {2. Color $d$};
+\node[anchor=north,align=center,text width=2.65cm,font=\small] at (1.02,-.4) {Red\\No colored neighbors};
+\end{scope}
+\draw[->,thick] (5.63,.24)--(5.98,.24);
+\begin{scope}[xshift=6.4cm]
+\GreedyPath{RamRed!35}{RamBlue!35}{white}{RamRed!35}
+\node[font=\small\bfseries] at (1.02,1.15) {3. Color $b$};
+\node[anchor=north,align=center,text width=2.65cm,font=\small] at (1.02,-.4) {Blue\\$a$ is red};
+\end{scope}
+\draw[->,thick] (9.03,.24)--(9.38,.24);
+\begin{scope}[xshift=9.6cm]
+\GreedyPath{RamRed!35}{RamBlue!35}{MapGreen!40}{RamRed!35}
+\node[font=\small\bfseries] at (1.02,1.15) {4. Color $c$};
+\node[anchor=north,align=center,text width=2.65cm,font=\small] at (1.02,-.4) {Green\\$b$ is blue, $d$ is red};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{block}
+This order uses three colors. Alternating colors along the path uses only two.
 \end{frame}
 \begin{frame}{Theorem: The Maximum-Degree Bound}
-\large
-\Thm{Greedy bound}{\[\chi(G)\le\Delta(G)+1.\]}
+\normalsize
+\Def{Definition: Maximum degree}{The maximum degree $\Delta(G)$ is the largest degree of any vertex of $G$. The degree of a vertex is the number of edges incident with it.}
+\Thm{Theorem: Greedy bound}{For a graph $G$,\[\chi(G)\le\Delta(G)+1.\]}
 \Proof{When a vertex is colored, at most $\Delta(G)$ of its neighbors have already been colored. They forbid at most $\Delta(G)$ colors, leaving one of the first $\Delta(G)+1$ colors available.\hfill$\square$}
 \end{frame}
 \begin{frame}{A Better Bound from a Good Ordering}
-\large
-\Thm{Ordering bound}{If every vertex has at most $d$ earlier neighbors in an ordering, greedy coloring uses at most $d+1$ colors.}
-\gap One way to find such an ordering is to repeatedly delete a vertex of degree at most $d$, then reverse the deletion order.
-\gap The degree condition must hold in every remaining subgraph.
+\normalsize
+\Thm{Theorem: Ordering bound}{If every vertex has at most $d$ earlier neighbors in an ordering, greedy coloring uses at most $d+1$ colors.}
+\begin{block}{Example \quad Delete vertices from $P_4$ with $d=1$}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\tikzset{ov/.style={circle,draw=black,fill=white,minimum size=4.8mm,inner sep=1pt,font=\scriptsize},
+         gone/.style={ov,fill=RamRed!25,draw=RamRed}}
+\draw[edge] (0,0)--(.55,0)--(1.1,0)--(1.65,0);
+\node[gone] at (0,0) {$a$};
+\foreach \x/\v in {.55/b,1.1/c,1.65/d} \node[ov] at (\x,0) {$\v$};
+\node[font=\small,anchor=north,align=center] at (.825,-.35) {Delete $a$\\degree 1};
+\draw[->,thick] (2,0)--(2.7,0);
+\begin{scope}[xshift=3.1cm]
+\draw[edge] (0,0)--(.55,0)--(1.1,0);
+\node[gone] at (0,0) {$b$};
+\node[ov] at (.55,0) {$c$};
+\node[ov] at (1.1,0) {$d$};
+\node[font=\small,anchor=north,align=center] at (.55,-.35) {Delete $b$\\degree 1};
+\end{scope}
+\draw[->,thick] (4.55,0)--(5.25,0);
+\begin{scope}[xshift=5.65cm]
+\draw[edge] (0,0)--(.55,0);
+\node[gone] at (0,0) {$c$};
+\node[ov] at (.55,0) {$d$};
+\node[font=\small,anchor=north,align=center] at (.275,-.35) {Delete $c$\\degree 1};
+\end{scope}
+\draw[->,thick] (6.6,0)--(7.3,0);
+\begin{scope}[xshift=7.7cm]
+\node[gone] at (0,0) {$d$};
+\node[font=\small,anchor=north,align=center] at (0,-.35) {Delete $d$\\degree 0};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Reverse the deletion order to color $d,c,b,a$. Each vertex then has at most one earlier neighbor, so greedy uses at most two colors.
+\end{block}
+\Remark{At each deletion, check the degree in the remaining graph.}
 \end{frame}
 \begin{frame}{Brooks' Theorem}
-\large
-\Thm{Brooks}{If $G$ is connected and is neither a complete graph nor an odd cycle, then\[\chi(G)\le\Delta(G).\]}
-\gap Complete graphs and odd cycles show why exceptions are needed.
-\gap This is a stronger theorem than the greedy bound; we state it without its full proof.
+\normalsize
+Brooks' theorem strengthens the greedy bound $\chi(G)\le\Delta(G)+1$ for connected graphs. We state it without proof.
+\Thm{Brooks' Theorem}{If $G$ is connected and is neither a complete graph nor an odd cycle, then\[\chi(G)\le\Delta(G).\]}
+\Remark{Both exceptions can require $\Delta(G)+1$ colors.
+\begin{center}
+\begin{tikzpicture}[scale=.64, every node/.style={font=\small}]
+\begin{scope}[xshift=-2.8cm]
+\coordinate (a) at (-.85,-.55);
+\coordinate (b) at (.85,-.55);
+\coordinate (c) at (0,.95);
+\coordinate (d) at (0,-.05);
+\foreach \u/\v in {a/b,a/c,b/c,a/d,b/d,c/d} \draw[edge] (\u)--(\v);
+\foreach \v/\col in {a/RamRed,b/RamBlue,c/MapGreen,d/MapGold} \node[lab,fill=\col!35,minimum size=4.5mm,inner sep=1pt] at (\v) {};
+\node[anchor=north] at (0,-1.15) {$K_4:\ \chi=4=\Delta+1$};
+\end{scope}
+\begin{scope}[xshift=2.8cm]
+\foreach \i in {1,...,5} \coordinate (p\i) at ({90+72*(\i-1)}:1);
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/1} \draw[edge] (p\i)--(p\j);
+\foreach \i/\col in {1/RamRed,2/RamBlue,3/RamRed,4/RamBlue,5/MapGreen} \node[lab,fill=\col!35,minimum size=4.5mm,inner sep=1pt] at (p\i) {};
+\node[anchor=north] at (0,-1.15) {$C_5:\ \chi=3=\Delta+1$};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
 \end{frame}
 \begin{frame}{Definition: Critical Graph}
-\large
-\Def{$k$-critical}{A graph $G$ with $\chi(G)=k$ such that every proper subgraph has chromatic number less than $k$.}
-\gap Every graph of chromatic number $k$ contains a $k$-critical subgraph: keep deleting vertices or edges whenever doing so preserves the chromatic number.
+\normalsize
+\Def{Definition: $k$-critical graph}{A $k$-critical graph is a graph $G$ with $\chi(G)=k$ such that every proper subgraph has chromatic number less than $k$.}
+\Remark{Every graph of chromatic number $k$ contains a $k$-critical subgraph. Delete vertices or edges as long as the chromatic number stays $k$.}
+\begin{center}
+\resizebox{!}{2.75cm}{\begin{tikzpicture}[>=Stealth]
+\foreach \i in {1,...,5} \coordinate (g\i) at ({90+72*(\i-1)}:0.92);
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/1} \draw[edge] (g\i)--(g\j);
+\coordinate (leaf) at (0,1.65);
+\draw[draw=RamRed,line width=1.25pt] (g1)--(leaf);
+\foreach \i in {1,...,5} \node[lab,fill=RamBlue!15,minimum size=4mm,inner sep=1pt] at (g\i) {};
+\node[lab,draw=RamRed,fill=RamRed!20,minimum size=4mm,inner sep=1pt] at (leaf) {};
+\node[anchor=west,font=\small,text=RamRed] at (.15,1.65) {$v$};
+\node[anchor=north] at (0,-1.05) {$G:\ \chi(G)=3$};
+\draw[->,thick] (1.5,.25)--(4.1,.25) node[midway,above,font=\small] {Delete $v$};
+\begin{scope}[xshift=5.6cm]
+\foreach \i in {1,...,5} \coordinate (h\i) at ({90+72*(\i-1)}:0.92);
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/1} \draw[edge] (h\i)--(h\j);
+\foreach \i in {1,...,5} \node[lab,fill=RamBlue!15,minimum size=4mm,inner sep=1pt] at (h\i) {};
+\node[anchor=north] at (0,-1.05) {$H=G-v:\ \chi(H)=3$};
+\end{scope}
+\end{tikzpicture}}
+\end{center}
+Here $k=3$. Removing any edge or vertex from $H=C_5$ makes it bipartite, so $H$ is $3$-critical.
 \end{frame}
 \begin{frame}{Critical Graphs Have Large Minimum Degree}
-\large
-\Thm{Critical-degree bound}{A $k$-critical graph satisfies $\delta(G)\ge k-1$.}
+\normalsize
+\Def{Definition: Minimum degree}{The minimum degree $\delta(G)$ is the smallest degree of any vertex of $G$.}
+\Thm{Theorem: Critical-degree bound}{A $k$-critical graph satisfies $\delta(G)\ge k-1$.}
 \Proof{If some vertex $v$ had degree at most $k-2$, color $G-v$ with at most $k-1$ colors. At most $k-2$ colors appear on the neighbors of $v$, so a color remains for $v$.\gap This produces a $(k-1)$-coloring of $G$, a contradiction.\hfill$\square$}
 \end{frame}
 \begin{frame}{Combining Upper and Lower Bounds}
@@ -279,8 +540,8 @@ Each country becomes a vertex. Only shared boundary segments give edges: $A$ and
 \begin{frame}{The Four Color Theorem}
 \large
 \Thm{Theorem 1.46 (Four Color Theorem)}{Every simple planar graph is $4$-colorable.}
-\gap Appel and Haken announced a computer-assisted proof in 1976. The embedding of $K_4$ below shows that three colors cannot always suffice.
-\begin{center}\begin{tikzpicture}[scale=1]
+\Remark{Appel and Haken announced a computer-assisted proof in 1976. The embedding of $K_4$ below shows that three colors cannot always suffice.}
+\begin{center}\begin{tikzpicture}[scale=.72]
 \coordinate (v1) at (-2.000,-1.300);
 \coordinate (v2) at (2.000,-1.300);
 \coordinate (v3) at (0.000,1.600);
@@ -306,14 +567,13 @@ $K_4$ shows that four colors are sometimes necessary.
 \begin{frame}{Toward Five Colors}
 \large
 The same induction immediately works if $\deg(v)\le4$.
-\gap If $\deg(v)=5$ but two neighbors have the same color, it also works.
+\begin{block}{Remark}If $\deg(v)=5$ but two neighbors have the same color, it also works.\end{block}
 \Question{What if the five neighbors use all five colors? Can we change part of the coloring?}
 \end{frame}
 \begin{frame}{Definition: A Two-Color Component}
 \large
-\Def{Two-color component}{Take the subgraph induced by vertices with two chosen colors. A connected component of this subgraph is often called a Kempe component.}
-\gap Interchanging the two colors throughout one component preserves properness.
-\gap Edges within the component still have different endpoint colors; edges leaving it cannot cause a conflict in those two colors.
+\Def{Definition: Two-color component}{A two-color component (or Kempe component) is a connected component of the subgraph induced by the vertices of two chosen colors.}
+\Remark{Interchanging the two colors throughout one component preserves properness. Edges within the component still have different endpoint colors. Edges leaving it cannot cause a conflict in those two colors.}
 \end{frame}
 \begin{frame}{Theorem: Five Colors Suffice}
 \normalsize
@@ -365,7 +625,7 @@ Thus $w_4$ is outside the $2,4$ component of $w_2$. Interchange colors $2$ and $
 
 \begin{frame}{Definition: Chromatic Polynomial}
 \normalsize
-\Def{Chromatic polynomial}{For a positive integer $k$, $P_G(k)$ counts proper colorings whose colors come from the labeled set $\{1,\ldots,k\}$. A coloring may leave some available colors unused.}
+\Def{Definition: Chromatic polynomial}{The chromatic polynomial $P_G(k)$ counts the proper colorings of $G$ using colors from $\{1,\ldots,k\}$ for each positive integer $k$. A coloring may leave some available colors unused.}
 \Example{For an edge $uv$, choose any of the $k$ colors for $u$ and any of the $k-1$ other colors for $v$. Thus $P_{K_2}(k)=k(k-1)$.}
 \end{frame}
 \begin{frame}{First Chromatic Polynomials}
@@ -379,12 +639,12 @@ Thus $w_4$ is outside the $2,4$ component of $w_2$. Interchange colors $2$ and $
 \end{frame}
 \begin{frame}{The Chromatic Polynomial of a Tree}
 \large
-\Thm{Tree formula}{For every tree $T$ with $n$ vertices,\[P_T(k)=k(k-1)^{n-1}.\]}
+\Thm{Theorem: Tree formula}{For every tree $T$ with $n$ vertices,\[P_T(k)=k(k-1)^{n-1}.\]}
 \Proof{Root the tree and order parents before children. The root has $k$ choices. Each other vertex need only avoid its parent's color, leaving $k-1$ choices. Unique root paths ensure that there are no other earlier neighbors.\hfill$\square$}
 \end{frame}
 \begin{frame}{Deletion and Contraction}
 \normalsize
-\Def{Deletion and contraction}{For $e=uv$, $G-e$ drops that edge. The graph $G/e$ merges $u,v$ into one vertex, drops $e$, and combines any duplicate edges.}
+\Def{Definition: Deletion and contraction}{The deletion $G-e$ of an edge $e=uv$ removes that edge. The contraction $G/e$ merges $u,v$ into one vertex, drops $e$, and combines any duplicate edges.}
 \begin{center}
 \begin{tikzpicture}[scale=.82]
 \begin{scope}
@@ -429,7 +689,7 @@ Thus $P_{G-e}(k)=P_G(k)+P_{G/e}(k)$.}
 \large
 Delete one edge of $K_3$. The result is $P_3$; contraction produces $K_2$.
 \begin{align*}P_{K_3}(k)&=k(k-1)^2-k(k-1)\\&=k(k-1)(k-2).\end{align*}
-\gap This agrees with assigning three different colors to three mutually adjacent vertices.
+\begin{block}{Remark}This agrees with assigning three different colors to three mutually adjacent vertices.\end{block}
 \end{frame}
 \begin{frame}{Example: A Four-Cycle}
 \large
@@ -439,7 +699,7 @@ Deleting an edge of $C_4$ gives $P_4$; contracting it gives $K_3$.
 \end{frame}
 \begin{frame}{The Chromatic Polynomial of a Cycle}
 \large
-\Thm{Cycle formula}{For $n\ge3$,\[P_{C_n}(k)=(k-1)^n+(-1)^n(k-1).\]}
+\Thm{Theorem: Cycle formula}{For $n\ge3$,\[P_{C_n}(k)=(k-1)^n+(-1)^n(k-1).\]}
 \Proof{The formula holds for $n=3$. For $n\ge4$, deletion--contraction gives\[P_{C_n}(k)=k(k-1)^{n-1}-P_{C_{n-1}}(k).\]Insert the induction hypothesis and simplify.\hfill$\square$}
 \end{frame}
 \begin{frame}{Why It Is a Polynomial}
@@ -450,8 +710,7 @@ Deleting an edge of $C_4$ gives $P_4$; contracting it gives $K_3$.
 \large
 For a simple graph of order $n$ and size $m$,
 \[P_G(k)=k^n-mk^{n-1}+\text{terms of lower degree}.\]
-\gap The chromatic number is the smallest positive integer $k$ for which $P_G(k)>0$.
-\gap Different graphs can have the same chromatic polynomial: all trees on $n$ vertices do.
+\Remark{The chromatic number is the smallest positive integer $k$ for which $P_G(k)>0$. Different graphs can have the same chromatic polynomial. For example, all trees on $n$ vertices do.}
 \end{frame}
 \begin{frame}{Practice: Chromatic Polynomials}
 \large

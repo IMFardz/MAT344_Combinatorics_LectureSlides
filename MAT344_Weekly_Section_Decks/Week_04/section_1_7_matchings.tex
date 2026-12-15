@@ -104,7 +104,7 @@ $4$ & $A$
 
 \begin{frame}{Matchings}
 \normalsize
-\Def{Matching}{A matching is a set of edges with no shared endpoints. A vertex is saturated by $M$ if it is an endpoint of an edge in $M$, and unsaturated otherwise.}
+\Def{Definition: Matching}{A matching is a set of edges with no shared endpoints. A vertex is saturated by $M$ if it is an endpoint of an edge in $M$, and unsaturated otherwise.}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.46\textwidth}
 \centering
@@ -135,19 +135,19 @@ The red edges form $M=\{a1,b2\}$. They saturate $a,b,1,2$ and leave $c,3$ unsatu
 \end{frame}
 \begin{frame}{Maximal and maximum matchings}
 \large
-\Def{Two different conditions}{A matching is \textbf{maximal} if no edge can be added to it. It is \textbf{maximum} if no matching has more edges.}
+\begin{block}{Definitions: Maximal and maximum matching}A matching is \textbf{maximal} if no edge can be added to it. It is \textbf{maximum} if no matching has more edges.\end{block}
 \gap In the path $v_1v_2v_3v_4$, the matching $\{v_2v_3\}$ is maximal. The matching $\{v_1v_2,v_3v_4\}$ is maximum.
 \end{frame}
 \begin{frame}{Perfect matchings}
 \large
-\Def{Perfect matching}{A matching that saturates every vertex is a \textbf{perfect matching}.}
+\Def{Definition: Perfect matching}{A matching that saturates every vertex is a \textbf{perfect matching}.}
 \gap A perfect matching in a graph of order $n$ has $n/2$ edges. Thus $n$ must be even.
 \gap Even order alone is not sufficient: the star $K_{1,3}$ has no perfect matching.
 \end{frame}
 \begin{frame}{Alternating and augmenting paths}
 \large
-\Def{Alternating path}{Relative to a matching $M$, an alternating path has edges alternately outside and inside $M$.}
-\Def{Augmenting path}{An alternating path whose two endpoints are unsaturated is an \textbf{$M$-augmenting path}. Its first and last edges are outside $M$.}
+\Def{Definition: Alternating path}{Relative to a matching $M$, an alternating path has edges alternately outside and inside $M$.}
+\Def{Definition: Augmenting path}{An alternating path whose two endpoints are unsaturated is an \textbf{$M$-augmenting path}. Its first and last edges are outside $M$.}
 \end{frame}
 \begin{frame}{Finding an augmenting path}
 \large
@@ -197,7 +197,7 @@ The red edges form $M=\{a1,b2\}$. They saturate $a,b,1,2$ and leave $c,3$ unsatu
 \end{frame}
 \begin{frame}{Berge's theorem}
 \large
-\Thm{Berge}{A matching $M$ is maximum if and only if there is no $M$-augmenting path.}
+\Thm{Berge's theorem}{A matching $M$ is maximum if and only if there is no $M$-augmenting path.}
 \Proof{An augmenting path permits a flip that increases the matching size. Therefore a maximum matching has no augmenting path.\gap For the converse, compare $M$ with a larger matching $M'$.}
 \end{frame}
 \begin{frame}{Berge's theorem: the converse}
@@ -214,7 +214,7 @@ Cycles contribute equally to the two matchings. Since $|M'|>|M|$, some path star
 
 \begin{frame}{Neighbors of a set}
 \large
-\Def{Neighborhood}{For a bipartite graph with parts $X,Y$ and a set $S\subseteq X$, let
+\Def{Definition: Neighborhood}{The neighborhood of $S\subseteq X$ in a bipartite graph with parts $X,Y$ is
 \[N(S)=\{y\in Y:xy\in E(G)\text{ for some }x\in S\}.\]}
 \gap To saturate $S$, its vertices need $|S|$ distinct partners in $N(S)$.
 \end{frame}
@@ -242,9 +242,9 @@ Cycles contribute equally to the two matchings. Since $|M'|>|M|$, some path star
 \end{frame}
 \begin{frame}{Hall's marriage theorem}
 \large
-\Thm{Hall}{A bipartite graph with parts $X,Y$ has a matching saturating $X$ if and only if
+\Thm{Hall's theorem}{A bipartite graph with parts $X,Y$ has a matching saturating $X$ if and only if
 \[|N(S)|\geq |S|\qquad\text{for every }S\subseteq X.\]}
-\gap This condition must hold for every subset, not just for $X$ itself or for individual vertices.
+\begin{block}{Remark}This condition must hold for every subset, not just for $X$ itself or for individual vertices.\end{block}
 \end{frame}
 \begin{frame}{Hall's theorem: necessity}
 \large
@@ -283,12 +283,12 @@ contradicting Hall's condition.\hfill$\square$}
 \end{frame}
 \begin{frame}{Systems of distinct representatives}
 \large
-\Def{SDR}{Given sets $A_1,\ldots,A_n$, a \textbf{system of distinct representatives} is a choice $a_i\in A_i$ such that the chosen elements are all distinct.}
+\Def{Definition: System of distinct representatives}{Given sets $A_1,\ldots,A_n$, a \textbf{system of distinct representatives} is a choice $a_i\in A_i$ such that the chosen elements are all distinct.}
 \gap Make a bipartite graph with one vertex for each set and one for each possible element. Join a set to its elements.
 \end{frame}
 \begin{frame}{Hall's theorem for sets}
 \large
-\Thm{SDR form}{The sets $A_1,\ldots,A_n$ have an SDR if and only if, for every $I\subseteq\{1,\ldots,n\}$,
+\Thm{Hall's theorem (SDR form)}{The sets $A_1,\ldots,A_n$ have an SDR if and only if, for every $I\subseteq\{1,\ldots,n\}$,
 \[\left|\bigcup_{i\in I}A_i\right|\geq |I|.\]}
 \Example{$A_1=\{1,2\}$, $A_2=\{2,3\}$, $A_3=\{1\}$ have the SDR $(2,3,1)$.}
 \end{frame}
@@ -316,15 +316,15 @@ contradicting Hall's condition.\hfill$\square$}
 
 \begin{frame}{Vertex covers}
 \large
-\Def{Vertex cover}{A \textbf{vertex cover} is a set of vertices meeting every edge. Let $\tau(G)$ be its minimum size, and let $\nu(G)$ be the maximum matching size.}
+\Def{Definition: Vertex cover}{A \textbf{vertex cover} is a set of vertices meeting every edge. Let $\tau(G)$ be its minimum size, and let $\nu(G)$ be the maximum matching size.}
 \gap Every cover must meet every edge of a matching, using a different vertex for each edge. Therefore
 \[\nu(G)\leq\tau(G).\]
 \end{frame}
 \begin{frame}{The K\"onig--Egerv\'ary theorem}
 \large
-\Thm{K\"onig--Egerv\'ary}{For every bipartite graph $G$,
+\Thm{K\"onig--Egerv\'ary theorem}{For every bipartite graph $G$,
 \[\nu(G)=\tau(G).\]}
-\gap The bipartite hypothesis matters. In $K_3$, a maximum matching has size $1$, while a minimum vertex cover has size $2$.
+\begin{block}{Remark}The bipartite hypothesis matters. In $K_3$, a maximum matching has size $1$, while a minimum vertex cover has size $2$.\end{block}
 \end{frame}
 \begin{frame}{Constructing a minimum cover}
 \large
@@ -342,7 +342,7 @@ We will show that $C$ covers every edge and contains exactly one endpoint of eve
 \end{frame}
 \begin{frame}{Independent Zeros}
 \normalsize
-\Def{Independent zeros}{A collection of zero entries is independent if no two occur in the same row or the same column.}
+\Def{Definition: Independent zeros}{A collection of independent zeros is a set of zero entries with no two in the same row or column.}
 \Thm{Theorem 1.56}{The largest number of independent zeros equals the smallest number of row and column lines that cover all zeros.}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.36\textwidth}
@@ -368,7 +368,7 @@ Add a source $s$ and sink $t$ to a bipartite graph with parts $X,Y$.
 \item Give each edge capacity $1$.
 \item An integral flow of value $k$ specifies a matching of size $k$.
 \end{itemize}
-\Thm{Max-flow min-cut}{The maximum flow value equals the minimum cut capacity. With integer capacities, there is an integral maximum flow.}
+\Thm{Max-flow min-cut theorem}{The maximum flow value equals the minimum cut capacity. With integer capacities, there is an integral maximum flow.}
 This gives another route to bipartite matching algorithms and theorems.
 \end{frame}
 \begin{frame}[plain]{}
@@ -384,7 +384,7 @@ This gives another route to bipartite matching algorithms and theorems.
 \end{frame}
 \begin{frame}{Tutte's theorem}
 \large
-\Def{Odd components}{Write $\Omega(H)$ for the number of connected components of $H$ having odd order.}
+\Def{Definition: Number of odd components}{The number of odd components $\Omega(H)$ is the number of connected components of $H$ having odd order.}
 \Thm{Theorem 1.59 (Tutte's theorem)}{A graph $G$ has a perfect matching if and only if
 \[\Omega(G-S)\leq |S|\qquad\text{for every }S\subseteq V(G).\]}
 \end{frame}
@@ -397,7 +397,7 @@ This gives another route to bipartite matching algorithms and theorems.
 \Example{Take three triangles and a new vertex $v$, joined to one vertex of each triangle.}
 \gap The graph has $10$ vertices. Deleting $S=\{v\}$ leaves three odd components:
 \[\Omega(G-S)=3>1=|S|.\]
-\gap Hence the graph has no perfect matching, despite having even order.
+\begin{block}{Remark}Hence the graph has no perfect matching, despite having even order.\end{block}
 \end{frame}
 \begin{frame}{Tutte's theorem: sufficiency setup}
 \normalsize

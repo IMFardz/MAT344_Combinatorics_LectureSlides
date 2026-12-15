@@ -689,8 +689,8 @@ First, a coloring on eight vertices gives the lower bound. Then we use $R(2,4)=4
 \begin{frame}{The Upper Bound for $R(3,4)$}
 \normalsize
 Color the edges of $K_9$ red or blue. Consider a vertex $v$.
-\Def{At least four red neighbors}{Among four red neighbors there is either a red edge or a blue $K_4$. The red edge makes a red triangle with $v$.}
-\Def{At least six blue neighbors}{Among six blue neighbors there is either a red triangle or a blue triangle. The blue triangle makes a blue $K_4$ with $v$.}
+\begin{block}{Observation: Four red neighbors}Among four red neighbors there is either a red edge or a blue $K_4$. The red edge makes a red triangle with $v$.\end{block}
+\begin{block}{Observation: Six blue neighbors}Among six blue neighbors there is either a red triangle or a blue triangle. The blue triangle makes a blue $K_4$ with $v$.\end{block}
 \end{frame}
 \begin{frame}{The Remaining Case: Degree Parity}
 \large
@@ -706,7 +706,7 @@ The sum of red degrees would be $9\cdot3$, which is odd. This contradicts the ha
 \large
 \Thm{Theorem}{For $p,q\geq2$,
 \[R(p,q)\leq R(p-1,q)+R(p,q-1).\]}
-\gap This inequality proves that all classical Ramsey numbers are finite by induction on $p+q$.
+\begin{block}{Remark}This inequality proves that all classical Ramsey numbers are finite by induction on $p+q$.\end{block}
 \end{frame}
 \begin{frame}{Proof of the recurrence bound}
 \large
@@ -723,7 +723,7 @@ The sum of red degrees would be $9\cdot3$, which is odd. This contradicts the ha
 \large
 \[R(3,4)\leq R(2,4)+R(3,3)=4+6=10.\]
 \[R(4,4)\leq 2R(3,4)\leq20.\]
-\gap These are upper bounds. The recurrence need not give the exact value.
+\begin{block}{Remark}These are upper bounds. The recurrence need not give the exact value.\end{block}
 \gap A parity argument sometimes improves the bound by $1$.
 \end{frame}
 \begin{frame}{The parity refinement}
@@ -735,7 +735,7 @@ The sum of red degrees would be $9\cdot3$, which is odd. This contradicts the ha
 \begin{frame}{The diagonal case}
 \large
 \[R(k,k)\leq\binom{2k-2}{k-1}<4^{k-1}\qquad(k\geq2).\]
-\gap The proof gives a finite bound, but exact values become difficult quickly.
+\begin{block}{Remark}The proof gives a finite bound, but exact values become difficult quickly.\end{block}
 \Question{Can we also show that diagonal Ramsey numbers grow rapidly?}
 \end{frame}
 \begin{frame}{A random-coloring argument}
@@ -756,7 +756,7 @@ then $R(k,k)>n$.}
 \end{frame}
 \begin{frame}{More than two colors}
 \large
-\Def{Multicolor Ramsey number}{$R(k_1,\ldots,k_r)$ is the least $n$ such that every $r$-coloring of $E(K_n)$ has a $K_{k_i}$ in color $i$ for some $i$.}
+\Def{Definition: Multicolor Ramsey number}{The multicolor Ramsey number $R(k_1,\ldots,k_r)$ is the least $n$ such that every $r$-coloring of $E(K_n)$ has a $K_{k_i}$ in color $i$ for some $i$.}
 \gap The same neighborhood argument proves finiteness, using induction on the sum of the parameters.
 \gap The two-color version is the main tool in this section.
 \end{frame}
@@ -767,8 +767,8 @@ then $R(k,k)>n$.}
 
 \begin{frame}{Graph Ramsey numbers}
 \large
-\Def{Graph Ramsey number}{For graphs $G,H$, let $R(G,H)$ be the least $n$ such that every red--blue coloring of $K_n$ has a red copy of $G$ or a blue copy of $H$.}
-\gap Copies are subgraphs, not necessarily induced subgraphs.
+\Def{Definition: Graph Ramsey number}{The graph Ramsey number $R(G,H)$ is the least $n$ such that every red--blue coloring of $K_n$ has a red copy of $G$ or a blue copy of $H$.}
+\begin{block}{Remark}Copies are subgraphs, not necessarily induced subgraphs.\end{block}
 \[R(G,H)\leq R(|V(G)|,|V(H)|).\]
 \end{frame}
 \begin{frame}{An immediate lower bound}
@@ -810,7 +810,7 @@ Apply Theorem 1.68 to $(K_n,T_m)$ and exchange red and blue. This gives the lowe
 \end{frame}
 \begin{frame}{A tree embedding lemma}
 \normalsize
-\Thm{Tree embedding lemma}{Every graph with minimum degree at least $m-1$ contains every tree of order $m$.}
+\Thm{Lemma: Tree embedding}{Every graph with minimum degree at least $m-1$ contains every tree of order $m$.}
 \Proof{Delete a leaf $u$ with neighbor $v$ and embed the smaller tree by induction. The image of $v$ has at least $m-1$ neighbors, and at most $m-2$ are used by the embedding. Send $u$ to an unused neighbor.}
 \centering
 \begin{tikzpicture}[scale=.76,>=Stealth]

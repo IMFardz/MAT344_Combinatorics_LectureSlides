@@ -53,11 +53,7 @@
 \begin{frame}[plain]\large \begin{center}{\Huge\bfseries Today\textquotesingle s lecture}\par\vspace{.5cm}\end{center}\begin{columns}[c,onlytextwidth]\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{1. Double Decks}};\node[topic,below=.38cm of a]{\textbf{3. Changing Money}};\end{tikzpicture}\end{column}\begin{column}{.48\textwidth}\begin{tikzpicture}\node[topic](a){\textbf{2. Counting with Repetition}};\node[topic,below=.38cm of a]{\textbf{4. Examples and Exercises}};\end{tikzpicture}\end{column}\end{columns}\end{frame}
 \begin{frame}{Ordinary Generating Functions}
 \normalsize
-\Def{Ordinary generating function}{For a sequence $a_0,a_1,a_2,\ldots$, put
-\[
-A(x)=\sum_{k\ge0}a_kx^k,\qquad [x^k]A(x)=a_k.
-\]
-The notation $[x^k]$ extracts the coefficient of $x^k$.}
+\Def{Definition: Ordinary generating function}{The ordinary generating function of $a_0,a_1,a_2,\ldots$ is \[A(x)=\sum_{k\ge0}a_kx^k.\] The notation $[x^k]A(x)=a_k$ extracts the coefficient of $x^k$.}
 \Example{For subsets of $\{a,b,c\}$, each element contributes $1$ if omitted and $x$ if included. Thus
 \[
 (1+x)^3=1+3x+3x^2+x^3.
@@ -96,9 +92,9 @@ For three card types,
 \end{frame}
 \begin{frame}{Formal power series}
 \large
-\gap Here $x$ is a bookkeeping symbol. We compare coefficients rather than evaluate the series at a real number.
+\begin{block}{Remark}Here $x$ is a bookkeeping symbol. We compare coefficients rather than evaluate the series at a real number.\end{block}
 \gap An infinite series is useful when the coefficient of each fixed power can be determined by finitely many relevant choices.
-\gap Analytic convergence is a separate question.
+\begin{block}{Remark}Analytic convergence is a separate question.\end{block}
 \end{frame}
 \begin{frame}{Addition and multiplication}
 \large
@@ -180,7 +176,7 @@ The three rows sum to $3{,}748{,}160$ five-card hands.
 \end{frame}
 \begin{frame}{The Generalized Binomial Theorem}
 \normalsize
-\Def{Generalized binomial coefficient}{For real $\alpha$ and integer $k\ge0$, let $\displaystyle\binom{\alpha}{k}=\alpha^{\underline{k}}/k!$, with $\binom{\alpha}{0}=1$.}
+\Def{Definition: Generalized binomial coefficient}{For real $\alpha$ and integer $k\ge0$, let $\displaystyle\binom{\alpha}{k}=\alpha^{\underline{k}}/k!$, with $\binom{\alpha}{0}=1$.}
 \Thm{Theorem 2.7 (Generalized binomial theorem)}{For $|x|<1$,
 \[
 (1+x)^\alpha=\sum_{k\ge0}\binom{\alpha}{k}x^k.
@@ -276,10 +272,10 @@ For denominations $1,5,10,25,50,100$, the generating function is
 \end{frame}
 \begin{frame}{A recurrence for changing money}
 \normalsize
-\Def{Pennies, nickels, and dimes}{Let $n_k$ count ways to make $k$ cents using pennies and nickels, and let $d_k$ also allow dimes. Then
+\begin{block}{Example: Pennies, nickels, and dimes}Let $n_k$ count ways to make $k$ cents using pennies and nickels, and let $d_k$ also allow dimes. Then
 \[
 d_k=n_k+d_{k-10}.
-\]}
+\]\end{block}
 The first term uses no dime. For the second, remove one dime, leaving a collection worth $k-10$ cents that can still include dimes.
 
 \medskip

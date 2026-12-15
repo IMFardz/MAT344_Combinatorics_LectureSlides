@@ -83,7 +83,7 @@ A half-turn fixes the alternating coloring because opposite vertices already agr
 
 \begin{frame}{Section 2.7.2: Burnside's lemma}
 \normalsize
-\Def{Fixed colorings and stabilizers}{For a symmetry $\pi\in G$, let $C_\pi=\{c\in C:\pi\cdot c=c\}$. For a coloring $c\in C$, let $G_c=\{\pi\in G:\pi\cdot c=c\}$.}
+\Def{Definition: Fixed colorings and stabilizers}{The fixed colorings of a symmetry $\pi\in G$ form the set $C_\pi=\{c\in C:\pi\cdot c=c\}$. The stabilizer of a coloring $c\in C$ is $G_c=\{\pi\in G:\pi\cdot c=c\}$.}
 \Thm{Lemma 2.8 (Orbit--stabilizer)}{$|G_c|\,|\operatorname{Orb}(c)|=|G|$.}
 \Thm{Theorem 2.9 (Burnside's lemma)}{The number $N$ of orbits of a finite set $C$ under a finite group $G$ is
 \[
@@ -132,15 +132,15 @@ With two available colors, rotation classes number
 \[\frac{2^4+2^2+2\cdot2}{4}=6.\]
 With three available colors, they number
 \[\frac{3^4+3^2+2\cdot3}{4}=24.\]
-\gap The colors are labeled; a symmetry moves positions, not color names.
+\begin{block}{Remark}The colors are labeled; a symmetry moves positions, not color names.\end{block}
 \end{frame}
 \begin{frame}{Reflections of the square}
 \normalsize
 A four-bead necklace may be rotated or turned over. Its dihedral symmetries act on four positions at the vertices of a square.
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.49\textwidth}
-\Def{Vertex-axis reflection}{It fixes two positions and swaps the other two.}
-\Def{Midpoint-axis reflection}{It swaps two pairs of positions.}
+\begin{block}{Example: Vertex-axis reflection}It fixes two positions and swaps the other two.\end{block}
+\begin{block}{Example: Midpoint-axis reflection}It swaps two pairs of positions.\end{block}
 \end{column}
 \begin{column}{.47\textwidth}
 \centering
@@ -225,7 +225,7 @@ Burnside for $D_4$ gives $(6+2+4+4)/8=2$. The location of the two red vertices d
 \end{frame}
 \begin{frame}{Necklaces with $n$ positions}
 \large
-\Def{Rotations only}{Let $C_n$ act on $n$ cyclic positions by rotation. In this calculation the allowed symmetries are rotations.}
+\begin{block}{Example: Rotations only}Let $C_n$ act on $n$ cyclic positions by rotation. In this calculation the allowed symmetries are rotations.\end{block}
 \gap Rotation by $j$ positions has $\gcd(n,j)$ cycles, taking $\gcd(n,0)=n$.
 \[\text{Number of rotation classes}=\frac1n\sum_{j=0}^{n-1}k^{\gcd(n,j)}.\]
 \end{frame}
@@ -238,7 +238,7 @@ Burnside for $D_4$ gives $(6+2+4+4)/8=2$. The location of the two red vertices d
 \Thm{Formula}{For prime $p$, the number of $k$-color necklaces is
 \[\frac{k^p+(p-1)k}{p}.\]}
 \gap The identity has $p$ cycles, and every nonidentity rotation has one cycle.
-\gap Since the count is integral, $p$ divides $k^p-k$.
+\begin{block}{Remark}Since the count is integral, $p$ divides $k^p-k$.\end{block}
 \end{frame}
 \begin{frame}{Coloring the faces of a cube}
 \large

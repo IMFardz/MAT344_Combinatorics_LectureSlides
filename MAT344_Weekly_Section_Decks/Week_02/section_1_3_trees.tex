@@ -75,10 +75,10 @@
 
 \begin{frame}{Definition: Trees and Forests}
 \large
-\begin{block}{Tree}
+\begin{block}{Definition: Tree}
 A \textbf{tree} is a connected graph with no cycles.
 \end{block}
-\begin{block}{Forest}
+\begin{block}{Definition: Forest}
 A \textbf{forest} is a graph whose connected components are trees. Equivalently, it is an acyclic graph.
 \end{block}
 \medskip
@@ -145,7 +145,7 @@ A \textbf{forest} is a graph whose connected components are trees. Equivalently,
 
 \begin{frame}{Definition: Leaves}
 \large
-\begin{block}{Leaf}
+\begin{block}{Definition: Leaf}
 A vertex of degree $1$ in a tree is called a \textbf{leaf}.
 \end{block}
 \begin{center}\begin{tikzpicture}[scale=1]
@@ -573,7 +573,7 @@ Since $\deg_G(w)\ge k$ and only $k-1$ other vertices lie in the copy, $w$ has a 
 
 \begin{frame}{Definition: Spanning Tree}
 \large
-\begin{block}{Spanning tree}
+\begin{block}{Definition: Spanning tree}
 A \textbf{spanning tree} of $G$ is a subgraph $T$ that is a tree and satisfies $V(T)=V(G)$.
 \end{block}
 \par\medskip Every connected graph has a spanning tree: delete cycle edges until no cycle remains.\par\bigskip A spanning tree on $n$ vertices always has $n-1$ edges.\par\bigskip A disconnected graph has no spanning tree.
@@ -603,10 +603,10 @@ A cycle would be unnecessary: removing one of its edges preserves connectivity a
 
 \begin{frame}{Definition: Minimum Weight Spanning Tree}
 \large
-\begin{block}{Weighted graph}
-A weight function assigns a number $w(e)\ge0$ to each edge $e$.
+\begin{block}{Definition: Weighted graph}
+A weighted graph is a graph with a weight $w(e)\ge0$ assigned to each edge $e$.
 \end{block}
-\begin{block}{Minimum weight spanning tree}
+\begin{block}{Definition: Minimum weight spanning tree}
 A spanning tree $T$ is a \textbf{minimum weight spanning tree} if it minimizes\[w(T)=\sum_{e\in E(T)}w(e)\]among all spanning trees of $G$.
 \end{block}
 \par\medskip Different spanning trees can achieve the same minimum.
@@ -1147,14 +1147,14 @@ The \textbf{Matrix Tree Theorem} answers this more general question. Proved by K
 \begin{frame}[t]{Definitions: Degree Matrix and Cofactor}
 \normalsize
 To state the Matrix Tree Theorem, we need two definitions. Recall that $A$ denotes the adjacency matrix.
-\begin{block}{Degree matrix}
+\begin{block}{Definition: Degree matrix}
 For vertices $v_1,\ldots,v_n$, define the $n\times n$ matrix $D$ by
 \[
 [D]_{i,j}=\begin{cases}\deg(v_i),&i=j,\\0,&i\ne j.\end{cases}
 \]
 Thus $D$ lists the vertex degrees on its diagonal and is zero elsewhere.
 \end{block}
-\begin{block}{Cofactor}
+\begin{block}{Definition: Cofactor}
 For an $n\times n$ matrix $B$, its $(i,j)$ cofactor is $(-1)^{i+j}\det B(i\mid j)$, where $B(i\mid j)$ is obtained by deleting row $i$ and column $j$.
 \end{block}
 \end{frame}
@@ -1184,7 +1184,7 @@ Finally, we explain why all cofactors have the same value.
 
 \begin{frame}[t]{Step 1: Give Each Edge a Direction}
 Let $G$ have $n$ vertices and $m$ edges. Choose a direction for each edge; these directions are only a bookkeeping device.
-\begin{block}{Signed incidence matrix $M$}
+\begin{block}{Definition: Signed incidence matrix $M$}
 The column for an edge $u\longrightarrow v$ has $-1$ in row $u$, $+1$ in row $v$, and zeros elsewhere.
 \end{block}
 \begin{columns}[c,onlytextwidth]

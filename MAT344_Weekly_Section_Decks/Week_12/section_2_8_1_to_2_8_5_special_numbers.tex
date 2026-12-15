@@ -59,7 +59,7 @@
 \begin{frame}{Section 2.8.1: Integer partitions}
 \normalsize
 How many ways can we stack $n$ identical poker chips in unlabeled piles?
-\Def{Partition of an integer}{A partition of $n$ is a sum of positive integers, its parts, listed in weakly decreasing order. Let $p(n)$ be the number of partitions. The empty partition gives $p(0)=1$.}
+\Def{Definition: Partition of an integer}{A partition of $n$ is a sum of positive integers, its parts, listed in weakly decreasing order. Let $p(n)$ be the number of partitions. The empty partition gives $p(0)=1$.}
 \centering
 \begin{tikzpicture}[x=.24cm,y=.32cm]
 \foreach \offset/\parts/\label in {0/{5}/{5},1.6/{4,1}/{4+1},3.2/{3,2}/{3+2},4.8/{3,1,1}/{3+1+1},6.4/{2,2,1}/{2+2+1},8/{2,1,1,1}/{2+1+1+1},9.6/{1,1,1,1,1}/{1+1+1+1+1}} {
@@ -76,8 +76,8 @@ The seven ways to stack five chips give $p(5)=7$.
 \end{frame}
 \begin{frame}{Partitions and compositions}
 \large
-\Def{Composition}{A composition of $n$ is an ordered list of positive integers with sum $n$.}
-\gap Thus $3+2$ and $2+3$ are different compositions but the same partition.
+\Def{Definition: Composition}{A composition of $n$ is an ordered list of positive integers with sum $n$.}
+\begin{block}{Remark}Thus $3+2$ and $2+3$ are different compositions but the same partition.\end{block}
 \gap For $n\geq1$, there are $2^{n-1}$ compositions: choose where to cut a row of $n$ ones, using any subset of the $n-1$ gaps.
 \end{frame}
 \begin{frame}{Ferrers diagrams}
@@ -87,7 +87,7 @@ The seven ways to stack five chips give $p(5)=7$.
 \end{frame}
 \begin{frame}{Conjugate partitions}
 \normalsize
-\Def{Conjugation}{Reflect a Ferrers diagram across its diagonal, interchanging rows and columns. The new row lengths form the conjugate partition.}
+\Def{Definition: Conjugate partition}{The conjugate of a partition is the partition obtained by reflecting its Ferrers diagram across the diagonal, interchanging rows and columns.}
 \begin{center}
 \begin{tikzpicture}[x=.35cm,y=.35cm,>=Stealth]
 \foreach \xx/\parts/\label in {0/{5,3,3,1}/{(5,3,3,1)},14/{4,3,3,1,1}/{(4,3,3,1,1)}} {
@@ -111,7 +111,7 @@ Conjugating twice returns to the original diagram.
 \end{frame}
 \begin{frame}{Partitions with exactly $k$ parts}
 \large
-\Def{Notation}{Let $p_k(n)$ be the number of partitions of $n$ into exactly $k$ positive parts. Set $p_0(0)=1$, and use zero for impossible parameters.}
+\begin{block}{Notation}Let $p_k(n)$ be the number of partitions of $n$ into exactly $k$ positive parts. Set $p_0(0)=1$, and use zero for impossible parameters.\end{block}
 \Thm{Recurrence}{For $n,k\geq1$,
 \[p_k(n)=p_{k-1}(n-1)+p_k(n-k).\]}
 \end{frame}
@@ -194,9 +194,7 @@ Three copies of $3$ become $6+3$, and five copies of $1$ become $4+1$. The disti
 
 \begin{frame}{Section 2.8.2: Stirling cycle numbers}
 \large
-\Def{Definition}{The unsigned Stirling cycle number
-\[\cyc nk\]
-counts permutations of $[n]$ with exactly $k$ cycles, including fixed points.}
+\Def{Definition: Unsigned Stirling cycle number}{The unsigned Stirling cycle number \[\cyc nk\] counts permutations of $[n]$ with exactly $k$ cycles, including fixed points.}
 \gap Cycles are unordered, and writing a cycle from a different starting point does not change it.
 \end{frame}
 \begin{frame}{An example with three elements}
@@ -245,7 +243,7 @@ $n\backslash k$&1&2&3&4&5\\\hline
 \end{frame}
 \begin{frame}{Rising factorials}
 \large
-\Def{Notation}{\[\rise xn=x(x+1)\cdots(x+n-1),\qquad\rise x0=1.\]}
+\begin{block}{Notation}\[\rise xn=x(x+1)\cdots(x+n-1),\qquad\rise x0=1.\]\end{block}
 \Thm{Identity}{\[\rise xn=\sum_{k=0}^n\cyc nkx^k.\]}
 \end{frame}
 \begin{frame}{Proof of the rising-factorial identity}
@@ -263,10 +261,8 @@ Since $P_0(x)=1$, induction gives
 
 \begin{frame}{Section 2.8.3: Stirling set numbers}
 \large
-\Def{Definition}{The Stirling set number
-\[\stir nk\]
-counts partitions of the set $[n]$ into $k$ nonempty, unlabeled blocks.}
-\gap Here the elements being partitioned are distinct. This differs from partitioning the integer $n$ into part sizes.
+\Def{Definition: Stirling set number}{The Stirling set number \[\stir nk\] counts partitions of $[n]$ into $k$ nonempty, unlabeled blocks.}
+\begin{block}{Remark}Here the elements being partitioned are distinct. This differs from partitioning the integer $n$ into part sizes.\end{block}
 \end{frame}
 \begin{frame}{A set-partition example}
 \large
@@ -338,7 +334,7 @@ Row sum & $n!$ & $B_n$
 
 \begin{frame}{Section 2.8.4: Bell numbers}
 \large
-\Def{Bell number}{The Bell number $B_n$ counts all partitions of an $n$-element set. Thus
+\Def{Definition: Bell number}{The Bell number $B_n$ counts all partitions of an $n$-element set. Thus
 \[B_n=\sum_{k=0}^n\stir nk.\]}
 \[B_0,B_1,B_2,B_3,B_4,B_5=1,1,2,5,15,52.\]
 \end{frame}
@@ -353,11 +349,11 @@ Row sum & $n!$ & $B_n$
 B_4&=\binom30B_0+\binom31B_1+\binom32B_2+\binom33B_3\\
 &=1+3+6+5=15.
 \end{align*}
-\gap This recurrence computes Bell numbers without first constructing the entire Stirling table.
+\begin{block}{Remark}This recurrence computes Bell numbers without first constructing the entire Stirling table.\end{block}
 \end{frame}
 \begin{frame}{Exponential generating functions}
 \large
-\Def{Definition}{The exponential generating function of $(a_n)$ is
+\Def{Definition: Exponential generating function}{The exponential generating function of $(a_n)$ is
 \[\widehat A(x)=\sum_{n\geq0}a_n\frac{x^n}{n!}.\]}
 \gap The factorial denominators are useful for objects built on labeled sets. Binomial convolution becomes multiplication of exponential generating functions.
 \end{frame}
@@ -382,8 +378,8 @@ The finite sum over $k$ then gives $eB_n$.}
 \begin{frame}{Section 2.8.5: Eulerian numbers}
 \normalsize
 Arrange organ pipes of distinct heights in a row. How many orders have exactly $k$ rises?
-\Def{Ascent}{An ascent of $a_1\cdots a_n$ is an index $i$ with $a_i<a_{i+1}$.}
-\Def{Eulerian number}{The number of permutations of $[n]$ with exactly $k$ ascents is $\eul nk$.}
+\Def{Definition: Ascent}{An ascent of $a_1\cdots a_n$ is an index $i<n$ with $a_i<a_{i+1}$.}
+\Def{Definition: Eulerian number}{The Eulerian number $\eul nk$ counts permutations of $[n]$ with exactly $k$ ascents.}
 \Example{The heights $2,1,3$ have one ascent, from $1$ to $3$.}
 \end{frame}
 \begin{frame}{An Eulerian example}
@@ -430,18 +426,17 @@ Ascents & Count & Permutations\\\hline
 $n\backslash k$&0&1&2&3&4\\\hline
 1&1\\2&1&1\\3&1&4&1\\4&1&11&11&1\\5&1&26&66&26&1
 \end{tabular}\end{center}
-\gap Each row sums to $n!$, since every permutation has some number of ascents.
+\begin{block}{Remark}Each row sums to $n!$, since every permutation has some number of ascents.\end{block}
 \end{frame}
 \begin{frame}{Eulerian symmetry}
 \large
 \Thm{Identity}{\[\eul nk=\eul n{n-1-k}.\]}
 \Proof{Replace each value $a_i$ by $n+1-a_i$. Every ascent becomes a descent and every descent becomes an ascent. This operation is its own inverse.}
-\gap The extreme entries are both $1$, corresponding to decreasing and increasing permutations.
+\begin{block}{Remark}The extreme entries are both $1$, corresponding to decreasing and increasing permutations.\end{block}
 \end{frame}
 \begin{frame}{Eulerian polynomials}
 \large
-\Def{Definition}{For $n\geq1$, set
-\[A_n(x)=\sum_{k=0}^{n-1}\eul nkx^k.\]}
+\Def{Definition: Eulerian polynomial}{The Eulerian polynomial for $n\ge1$ is \[A_n(x)=\sum_{k=0}^{n-1}\eul nkx^k.\]}
 \Thm{Recurrence}{\[A_n(x)=(1+(n-1)x)A_{n-1}(x)+x(1-x)A'_{n-1}(x).\]}
 \gap Multiply the Eulerian-number recurrence by $x^k$ and sum over $k$.
 \end{frame}

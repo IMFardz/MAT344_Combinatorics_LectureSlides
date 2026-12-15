@@ -145,7 +145,7 @@ A \textbf{walk} is a finite sequence $v_0,e_1,v_1,\ldots,e_k,v_k$, where each ed
 \par\medskip
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.53\textwidth}
-\begin{block}{Trails, circuits, paths, and cycles}
+\begin{block}{Definitions: Trails, circuits, paths, and cycles}
 A \textbf{trail} is a walk with no repeated edge.
 \par\medskip
 A \textbf{circuit} is a closed trail containing at least one edge.
@@ -156,7 +156,7 @@ A \textbf{cycle} is a circuit with no repeated vertex except that its first and 
 \end{block}
 \end{column}
 \begin{column}{.44\textwidth}
-\begin{block}{Eulerian routes and graphs}
+\begin{block}{Definitions: Eulerian routes and graphs}
 An \textbf{Eulerian trail} is a trail that uses every edge of the graph.
 \par\medskip
 An \textbf{Eulerian circuit} is a circuit that uses every edge of the graph.
@@ -558,7 +558,7 @@ Neither game sold well, but the puzzle gave graph theory a lasting question: \te
 
 \begin{frame}{Definitions: Hamiltonian Paths and Cycles}
 \small
-\begin{block}{Definitions}
+\begin{block}{Definitions: Hamiltonian paths and cycles}
 A \textbf{Hamiltonian path} in a graph $G$ is a path that contains every vertex of $G$. A graph is \textbf{traceable} if it contains a Hamiltonian path.
 \par\smallskip
 A \textbf{Hamiltonian cycle} in a graph $G$ is a cycle that contains every vertex of $G$. A graph is \textbf{Hamiltonian} if it contains a Hamiltonian cycle.
@@ -724,10 +724,10 @@ Let $|V(G)|=n\ge3$. If\[\deg(x)+\deg(y)\ge n\]for every pair of nonadjacent vert
 
 \begin{frame}{Independent Sets and Independence Numbers}
 \normalsize
-\begin{block}{Independent set}
+\begin{block}{Definition: Independent set}
 A set of vertices is independent if its vertices are pairwise nonadjacent.
 \end{block}
-\begin{block}{Independence number}
+\begin{block}{Definition: Independence number}
 The independence number $\alpha(G)$ is the largest size of an independent set in $G$.
 \end{block}
 \begin{columns}[T,onlytextwidth]
@@ -761,7 +761,7 @@ The independence number $\alpha(G)$ is the largest size of an independent set in
 
 \begin{frame}{Vertex Connectivity}
 \normalsize
-\begin{block}{Vertex connectivity}
+\begin{block}{Definition: Vertex connectivity}
 The vertex connectivity $\kappa(G)$ is the minimum number of vertices whose removal disconnects $G$ or leaves a single vertex.
 \end{block}
 \begin{center}
@@ -944,10 +944,10 @@ For the Petersen graph,
 
 \begin{frame}{Forbidden Induced Subgraphs}
 \normalsize
-\begin{block}{$H$-free}
+\begin{block}{Definition: $H$-free graph}
 A graph $G$ is $H$-free if no induced subgraph of $G$ is isomorphic to $H$.
 \end{block}
-\begin{block}{$\mathcal S$-free}
+\begin{block}{Definition: $\mathcal S$-free graph}
 A graph $G$ is $\mathcal S$-free if it is $H$-free for every $H\in\mathcal S$.
 \end{block}
 \begin{columns}[c,onlytextwidth]
@@ -1150,10 +1150,10 @@ The net $N$
 
 \begin{frame}{Detour Order and Detour Paths}
 \normalsize
-\begin{block}{Detour order}
+\begin{block}{Definition: Detour order}
 The detour order $\tau(G)$ is the number of vertices in a longest path of $G$.
 \end{block}
-\begin{block}{Detour path}
+\begin{block}{Definition: Detour path}
 A path in $G$ with $\tau(G)$ vertices is a detour path.
 \end{block}
 \begin{columns}[c,onlytextwidth]
@@ -1369,7 +1369,7 @@ Every $7$-connected claw-free graph is Hamiltonian.
 
 \begin{frame}{An $(a,b)$-Partition}
 \normalsize
-\begin{block}{$(a,b)$-partition}
+\begin{block}{Definition: $(a,b)$-partition}
 For positive integers $a,b$, an $(a,b)$-partition splits $V(G)$ into sets $A,B$ with $\tau(G[A])\le a$ and $\tau(G[B])\le b$. Here $G[A]$ and $G[B]$ are the induced subgraphs.
 \end{block}
 \centering
@@ -1393,7 +1393,7 @@ Meets both bounds.
 
 \begin{frame}{The Path Partition Conjecture}
 \large
-\begin{block}{$\tau$-partitionable}
+\begin{block}{Definition: $\tau$-partitionable graph}
 A graph $G$ is $\tau$-partitionable if it has an $(a,b)$-partition for every pair of positive integers $a,b$ with $a+b=\tau(G)$.
 \end{block}
 The partition can depend on $(a,b)$.

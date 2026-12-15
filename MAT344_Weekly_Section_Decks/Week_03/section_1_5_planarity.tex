@@ -123,7 +123,7 @@ Can the nine routes be redrawn so that they meet only at their destinations or a
 \node[lab] at (v4) {4};
 \end{tikzpicture}\end{center}
 The graph is still $K_4$: every pair of vertices is adjacent.
-\gap We have changed the drawing, not the graph.
+\begin{block}{Remark}We have changed the drawing, not the graph.\end{block}
 \end{frame}
 \begin{frame}[plain]{}
 \centering\vfill
@@ -132,9 +132,9 @@ The graph is still $K_4$: every pair of vertices is adjacent.
 
 \begin{frame}{Definition: Planar Graph and Plane Graph}
 \normalsize
-\Def{Definition: Planar graph}{A graph is planar if it can be drawn in the plane with edges meeting only at their common endpoints.}
-\Def{Definition: Planar embedding}{A crossing-free drawing of a graph is a planar embedding of it.}
-\Def{Definition: Plane graph}{A graph together with a particular planar embedding.}
+\Def{Definition: Planar graph}{A planar graph is a graph that can be drawn in the plane with edges meeting only at their common endpoints.}
+\Def{Definition: Planar embedding}{A planar embedding of a graph is a crossing-free drawing of it.}
+\Def{Definition: Plane graph}{A plane graph is a graph together with a particular planar embedding.}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.36\textwidth}
 \centering
@@ -199,9 +199,9 @@ $K_4$ is a planar graph. The figure shows one planar embedding of it.
 \end{frame}
 \begin{frame}{Definition: Regions and Boundaries}
 \small
-\Def{Definition: Region (face)}{A connected component of the plane left after removing the embedded graph. The unbounded component is also a region.}
-\Def{Definition: Boundary of a region}{The vertices and edges of the drawing that touch the region. An edge lies on the boundary if the region is on at least one side of it.}
-\Def{Definition: Boundary length}{Write $b(R)$ for the length of the boundary of region $R$. Count edge sides along the boundary. If the region lies on both sides of an edge, that edge counts twice.}
+\Def{Definition: Region (face)}{A region (or face) is a connected component of the plane left after removing the embedded graph. The unbounded component is also a region.}
+\Def{Definition: Boundary of a region}{The boundary of a region consists of the vertices and edges of the drawing that touch the region. An edge lies on the boundary if the region is on at least one side of it.}
+\Def{Definition: Boundary length}{The boundary length $b(R)$ of a region $R$ is the number of edge sides along its boundary. If the region lies on both sides of an edge, that edge counts twice.}
 \Def{Definition: Bridge}{A bridge is an edge whose removal increases the number of connected components. In a plane graph, it has the same region on both sides.}
 \end{frame}
 \begin{frame}{Counting the Regions of the Cube}
@@ -242,7 +242,7 @@ There are $8$ vertices, $12$ edges, and $6$ regions, including the outside.
 \begin{frame}{Why Boundary Edges Must Be Counted with Multiplicity}
 \large
 \Example{A tree with $q$ edges has just one region. Each edge has both sides on that region, so its boundary length is $2q$.}
-\gap Each edge has two sides. They may belong to two different regions or to the same region.
+\begin{block}{Remark}Each edge has two sides. They may belong to two different regions or to the same region.\end{block}
 \[\sum_{R} b(R)=2q.\]
 \end{frame}
 \begin{frame}[plain]{}
@@ -296,16 +296,16 @@ Thus $n-q+r=2$.\hfill$\square$}
 \large
 \Question{A connected plane graph has $n=12$ vertices and $q=18$ edges. How many regions $r$ does it have?}
 \[r=2-n+q=2-12+18=8.\]
-\gap If another crossing-free drawing of the same graph looks very different, it still has eight regions.
+\begin{block}{Remark}If another crossing-free drawing of the same graph looks very different, it still has eight regions.\end{block}
 \end{frame}
 \begin{frame}{Disconnected Plane Graphs}
 \large
-\Thm{Extension}{If a plane graph has $c$ connected components, then\[n-q+r=1+c.\]}
+\Thm{Extension of Euler's formula}{If a plane graph has $c$ connected components, then\[n-q+r=1+c.\]}
 \Proof{Join the components by $c-1$ new edges without crossings. Each new edge is a bridge and creates no new region. Apply Euler's formula to the resulting connected graph:\[n-(q+c-1)+r=2.\]Rearrange.\hfill$\square$}
 \end{frame}
 \begin{frame}{Counting Edge Sides}
 \normalsize
-\Thm{Boundary identity}{For a plane graph with $q$ edges, summing the boundary lengths over all regions $R$ gives\[\sum_R b(R)=2q.\]}
+\Thm{Lemma: Boundary identity}{For a plane graph with $q$ edges, summing the boundary lengths over all regions $R$ gives\[\sum_R b(R)=2q.\]}
 \Proof{Each edge is counted twice, once for each of its two sides. The two sides may border the same region. Hence the sum is $2q$.\hfill$\square$}
 \end{frame}
 \begin{frame}{Minimum Boundary Length}
@@ -591,13 +591,13 @@ A planar drawing of the new graph would give one of $K_5$ by suppressing $z$.
 \end{frame}
 \begin{frame}{Definition: Subdivision}
 \large
-\Def{Definition: Subdivision}{Replace an edge $uv$ by a path from $u$ to $v$, inserting new vertices of degree two. Repeating this operation gives a subdivision of the graph.}
+\Def{Definition: Subdivision}{A subdivision is obtained by replacing an edge $uv$ by a path from $u$ to $v$, inserting new vertices of degree two. Repeating this operation gives a subdivision of the graph.}
 \begin{center}\begin{tikzpicture}\node[lab](u)at(0,0){$u$};\node[lab](v)at(2,0){$v$};\draw[edge](u)--(v);\node at(3,0){$\longrightarrow$};\node[lab](a)at(4,0){$u$};\node[v](b)at(5,0){};\node[v](c)at(6,0){};\node[lab](d)at(7,0){$v$};\draw[edge](a)--(b)--(c)--(d);\end{tikzpicture}\end{center}
 \Thm{Theorem 1.39}{A graph $G$ is planar if and only if every subdivision of $G$ is planar.}
 \end{frame}
 \begin{frame}{Homeomorphic Graphs}
 \large
-\Def{Definition: Homeomorphic}{Two graphs are homeomorphic if they have isomorphic subdivisions.}
+\Def{Definition: Homeomorphic graphs}{Two graphs are homeomorphic if they have isomorphic subdivisions.}
 \gap For example, a graph with a single edge $uv$ and a graph with the path $u-w-v$ are homeomorphic. Subdividing $uv$ by inserting $w$ makes the two graphs identical.
 \gap More generally, we can recognize the same pattern of connections even when some edges have been replaced by paths.
 \end{frame}
@@ -605,7 +605,7 @@ A planar drawing of the new graph would give one of $K_5$ by suppressing $z$.
 \large
 \Thm{Theorem 1.40 (Kuratowski's theorem)}{A finite graph is planar exactly when it contains no subgraph that is a subdivision of $K_5$ or $K_{3,3}$.}
 \gap To find such a subgraph, choose the vertices and edges that form the subdivision. If the original graph has extra edges between those vertices, we may ignore them.
-\gap The theorem says that finding either subdivision proves the graph is nonplanar. If neither occurs, the graph is planar. We will not prove this second direction here.
+\begin{block}{Remark}The theorem says that finding either subdivision proves the graph is nonplanar. If neither occurs, the graph is planar. We will not prove this second direction here.\end{block}
 \end{frame}
 \begin{frame}{Why the Forbidden Subdivisions Obstruct Planarity}
 \large
